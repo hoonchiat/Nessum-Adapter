@@ -41,6 +41,7 @@ jobs:
           python3 hardware/gen_options.py
           python3 hardware/v2/gen_board.py   # also runs the ERC (fails on errors)
           git diff --exit-code hardware/
+          test -z "$(git status --porcelain hardware/)"   # no new or removed outputs either
 
   firmware-arm:
     name: Firmware (Cortex-M7 build)

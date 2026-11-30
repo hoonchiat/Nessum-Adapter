@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.3 - sheet 6: Line interface</title>
+<title>Nessum Adapter v2.0 rev 0.4 - sheet 7: Line interface</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1620" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -115,19 +115,23 @@
 <text x="1240.0" y="538" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L4</text>
 <text x="1240.0" y="553" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CM choke (option)</text>
 <line x1="1158" y1="590" x2="1180" y2="590" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1186" y="594" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1</text>
-<line x1="1158" y1="612" x2="1180" y2="612" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1186" y="616" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3</text>
-<line x1="1300" y1="590" x2="1322" y2="590" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1294" y="594" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2</text>
-<line x1="1300" y1="612" x2="1322" y2="612" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1294" y="616" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4</text>
+<text x="1186" y="594" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">A in</text>
+<text x="1176" y="586" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1</text>
 <polygon points="1158,590 1150,581 1084.4,581 1084.4,599 1150,599" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1146" y="594" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">LINE_A_C</text>
+<line x1="1158" y1="612" x2="1180" y2="612" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1186" y="616" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">B in</text>
+<text x="1176" y="608" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">3</text>
 <polygon points="1158,612 1150,603 1084.4,603 1084.4,621 1150,621" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1146" y="616" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">LINE_B_C</text>
+<line x1="1300" y1="590" x2="1322" y2="590" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1294" y="594" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">A out</text>
+<text x="1304" y="586" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2</text>
 <polygon points="1322,590 1330,581 1381.2,581 1381.2,599 1330,599" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1334" y="594" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">LINE_A</text>
+<line x1="1300" y1="612" x2="1322" y2="612" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1294" y="616" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">B out</text>
+<text x="1304" y="608" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4</text>
 <polygon points="1322,612 1330,603 1381.2,603 1381.2,621 1330,621" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1334" y="616" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">LINE_B</text>
 <text x="1270" y="538" font-size="10" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">DNP</text>
@@ -165,14 +169,17 @@
 <text x="1235.0" y="713" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">GDT 90 V</text>
 <line x1="1158" y1="750" x2="1180" y2="750" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="1186" y="754" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">A</text>
-<line x1="1158" y1="772" x2="1180" y2="772" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1186" y="776" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">B</text>
-<line x1="1290" y1="750" x2="1312" y2="750" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1284" y="754" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">G</text>
+<text x="1176" y="746" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1</text>
 <polygon points="1158,750 1150,741 1098.8,741 1098.8,759 1150,759" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1146" y="754" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">LINE_A</text>
+<line x1="1158" y1="772" x2="1180" y2="772" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1186" y="776" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">B</text>
+<text x="1176" y="768" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">3</text>
 <polygon points="1158,772 1150,763 1098.8,763 1098.8,781 1150,781" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1146" y="776" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">LINE_B</text>
+<line x1="1290" y1="750" x2="1312" y2="750" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1284" y="754" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">G</text>
+<text x="1294" y="746" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2</text>
 <polygon points="1312,750 1320,741 1378.4,741 1378.4,759 1320,759" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1324" y="754" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">CHASSIS</text>
 <text x="1260" y="698" font-size="10" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">DNP</text>
@@ -198,18 +205,19 @@
 <text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. C3/C4 100 nF ≥ 100 V block 24 V DC and 50/60 Hz and must survive the D1 clamp (~65 V).</text>
 <text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. D1 SMBJ40CA: 40 V standoff. 24 V AC +10 % peaks at 37.3 V, so a 36 V part would leak (R-L1).</text>
 <text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. L4 CM choke (DNP, R94/R95 fitted) for EMC tuning; D3 3-electrode GDT (DNP) for outdoor runs.</text>
-<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. Use the ×1 channel (2–28 MHz). EN50561-1 (brief) covers in-home mains PLC; field wiring needs its own</text>
-<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   EMC plan (CISPR 32 conducted on the line port) — R-L3.</text>
+<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   L4/D3 pin numbers are generic: confirm against the chosen parts.</text>
+<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. Use the ×1 channel (2–28 MHz). EN50561-1 (brief) covers in-home mains PLC; field wiring needs its own</text>
+<text x="42" y="1150" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   EMC plan (CISPR 32 conducted on the line port) — R-L3.</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.3 — Line interface</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.4 — Line interface</text>
 <text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · hub + AX88772C + LAN8720A + CP2102N</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
-<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 6 / 7</text>
+<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 7 / 8</text>
 <text x="1404" y="1154" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Not for layout</text>
 </svg>

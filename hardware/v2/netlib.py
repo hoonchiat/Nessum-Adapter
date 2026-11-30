@@ -9,9 +9,11 @@ flag naming its net, so a net connects across sheets wherever the same name
 appears. Power nets get red flags or a power symbol, GND a ground symbol or a dark
 flag, and "NC" a cross.
 
-Pin numbers: connectors show real pin numbers. ICs show functional pin names only;
-the numbers come from each datasheet at rev A (several datasheets are under NDA or
-behind registration, see docs/v2/REVIEW.md).
+Pin numbers: every IC entry is (name, net, pins), pins being the datasheet pin
+number(s) as a string ("1", "15, 22, 37, 48", "28-35", "EP"). The netlist is keyed by
+pin number, and erc() checks that each numbered IC lists every one of its pins exactly
+once (connected or NC). The only exception is the MLKHN2601DM, whose pinout is under
+NDA: its entries are (name, net) and it is reported as a functional symbol.
 """
 
 import csv
@@ -23,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import schlib as S  # noqa: E402
 
 POWER_NETS = {"VBUS", "VBUS_F", "+3V3", "+3V3_AX_A", "+3V3_PHY_A", "+3V3_NS_A", "NS_1V8", "NS_0V9",
-              "AX_VCORE", "PHY_VDDCR", "HUB_CRFILT"}
+              "AX_V18", "PHY_VDDCR", "HUB_CRFILT", "HUB_PLLFILT"}
 GROUND_NETS = {"GND", "CHASSIS"}
 DNP_RED = "#b3261e"
 
@@ -33,6 +35,11 @@ class Part:
         self.ref, self.value, self.package, self.function = ref, value, package, function
         self.fitted, self.note, self.sheet = fitted, note, sheet
         self.pins = {}          # pin -> net
+        self.pin_names = {}     # pin number -> datasheet pin name
+        self.pin_count = None   # numbered ICs: pins 1..pin_count (+ "EP") must all be listed
+        self.ep = False
+        self.functional = False  # symbol without datasheet pin numbers (NDA)
+        self.datasheet = ""
 
 
 class Design:
@@ -47,11 +54,13 @@ class Design:
         self.parts[ref] = p
         return p
 
-    def connect(self, ref, pin, net):
+    def connect(self, ref, pin, net, name=None):
         p = self.parts[ref]
         if pin in p.pins and p.pins[pin] != net:
             raise ValueError(f"{ref}.{pin} connected to both {p.pins[pin]} and {net}")
         p.pins[pin] = net
+        if name:
+            p.pin_names[pin] = name
 
     # ------------------------------------------------------------------ checks / output
     def nets(self):
@@ -74,7 +83,31 @@ class Design:
         for net in ("+3V3", "GND"):
             if net not in self.nets():
                 errors.append(f"missing power net {net}")
+        for p in self.parts.values():
+            if p.pin_count is None:
+                continue
+            want = {str(i) for i in range(1, p.pin_count + 1)} | ({"EP"} if p.ep else set())
+            have = set(p.pins)
+            if want - have:
+                errors.append(f"{p.ref} ({p.value}): pins not on the symbol: {_fmt_pins(want - have)}")
+            if have - want:
+                errors.append(f"{p.ref} ({p.value}): pins outside the package: {_fmt_pins(have - want)}")
         return errors
+
+    def functional_parts(self):
+        return [p.ref for p in self.parts.values() if p.functional]
+
+    def write_pins(self, path):
+        """Pin table of every numbered IC: ref, pin, datasheet name, net, datasheet."""
+        with open(path, "w", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["ref", "value", "pin", "pin_name", "net", "datasheet"])
+            for p in sorted(self.parts.values(), key=lambda p: _ref_key(p.ref)):
+                if p.pin_count is None:
+                    continue
+                for pin in sorted(p.pins, key=_pin_key):
+                    w.writerow([p.ref, p.value, pin, p.pin_names.get(pin, ""), p.pins[pin], p.datasheet])
+        print(f"wrote {path}")
 
     def write_bom(self, path):
         """One line per group of identical parts (value, package, function, fitted)."""
@@ -97,14 +130,14 @@ class Design:
     def write_netlist(self, path):
         with open(path, "w", newline="") as f:
             w = csv.writer(f, lineterminator="\n")
-            w.writerow(["net", "ref", "pin"])
+            w.writerow(["net", "ref", "pin", "pin_name"])
             for net, members in sorted(self.nets().items()):
-                for ref, pin in sorted(members, key=lambda m: (_ref_key(m[0]), m[1])):
-                    w.writerow([net, ref, pin])
+                for ref, pin in sorted(members, key=lambda m: (_ref_key(m[0]), _pin_key(m[1]))):
+                    w.writerow([net, ref, pin, self.parts[ref].pin_names.get(pin, "")])
             for p in sorted(self.parts.values(), key=lambda p: _ref_key(p.ref)):
-                for pin, net in sorted(p.pins.items()):
-                    if net == "NC":
-                        w.writerow(["NC", p.ref, pin])
+                for pin in sorted(p.pins, key=_pin_key):
+                    if p.pins[pin] == "NC":
+                        w.writerow(["NC", p.ref, pin, p.pin_names.get(pin, "")])
         print(f"wrote {path}")
 
 
@@ -113,6 +146,31 @@ def _ref_key(ref):
     head = ref.rstrip("0123456789")
     num = ref[len(head):]
     return (head, int(num) if num else 0)
+
+
+def _pin_key(pin):
+    head = pin.rstrip("0123456789")
+    num = pin[len(head):]
+    return (head != "", head, int(num) if num else 0)
+
+
+def _fmt_pins(pins):
+    return ", ".join(sorted(pins, key=_pin_key))
+
+
+def expand_pins(spec):
+    """'15, 22, 37' -> ['15', '22', '37']; '28-35' -> 28..35; 'S1-S4' -> S1..S4; 'A4 A9' -> both."""
+    out = []
+    for tok in spec.replace(",", " ").split():
+        if "-" in tok:
+            a, b = tok.split("-", 1)
+            ha, hb = a.rstrip("0123456789"), b.rstrip("0123456789")
+            if ha != hb or not a[len(ha):] or not b[len(hb):]:
+                raise ValueError(f"bad pin range {tok!r}")
+            out += [f"{ha}{i}" for i in range(int(a[len(ha):]), int(b[len(hb):]) + 1)]
+        else:
+            out.append(tok)
+    return out
 
 
 D = Design()
@@ -165,19 +223,64 @@ def dnp_mark(x, y):
 
 
 # ---------------------------------------------------------------------- parts
+def _num_w(s):
+    return 5.8 * len(s) + 8
+
+
 def chip(x, y, w, ref, value, package, function, left, right, fitted=True, note="", name=None,
-         bottom_note=None):
-    """IC: left/right are lists of (pin, net) or None for a gap. Returns the symbol height."""
+         bottom_note=None, pins=None, ep=False, datasheet=""):
+    """IC symbol. left/right: lists of (name, net, pin_numbers) or None for a gap.
+
+    pins: package pin count; with it, every pin 1..pins (and "EP" if ep) must appear
+    exactly once. Entries without numbers, (name, net), mark a functional symbol (NDA).
+    Returns (part, height)."""
     p = D.part(ref, value, package, function, fitted, note)
-    lnames = [e[0] if e else "" for e in left]
-    rnames = [e[0] if e else "" for e in right]
-    pins, h = S.ic(x, y, w, ref, name or value, lnames, rnames, bottom_note=bottom_note)
-    for e, side in [(e, "left") for e in left] + [(e, "right") for e in right]:
+    p.pin_count, p.ep, p.datasheet = pins, ep, datasheet
+    entries = [(e, "left", i) for i, e in enumerate(left)] + [(e, "right", i) for i, e in enumerate(right)]
+    numbered = [e for e, _, _ in entries if e and len(e) > 2]
+    if numbered and len(numbered) != sum(1 for e, _, _ in entries if e):
+        raise ValueError(f"{ref}: mix of numbered and unnumbered pins")
+    p.functional = not numbered
+    if pins is not None and p.functional:
+        raise ValueError(f"{ref}: pin count given but no pin numbers")
+    stub = {side: max([S.STUB] + [_num_w(e[2]) for e, sd, _ in entries if e and len(e) > 2 and sd == side])
+            for side in ("left", "right")}
+    rows = max(len(left), len(right))
+    h = rows * S.PITCH + 36
+    S.rect(x, y, w, h, fill=S.IC_FILL, width=2, rx=4)
+    S.text(x + w / 2, y - 22, ref, size=15, anchor="middle", weight="bold")
+    S.text(x + w / 2, y - 7, name or value, size=12, anchor="middle", fill=S.MUTED)
+    seen = set()
+    for e, side, i in entries:
         if not e:
             continue
-        pin, net = e
-        D.connect(ref, pin, net)
-        flag(*pins[pin], net, side)
+        pname, net = e[0], e[1]
+        py = y + 30 + i * S.PITCH
+        L = stub[side]
+        if side == "left":
+            S.line(x - L, py, x, py, color=S.INK, width=1.4)
+            S.text(x + 6, py + 4, pname, size=11)
+            end = (x - L, py)
+        else:
+            S.line(x + w, py, x + w + L, py, color=S.INK, width=1.4)
+            S.text(x + w - 6, py + 4, pname, size=11, anchor="end")
+            end = (x + w + L, py)
+        if len(e) > 2:
+            nums = expand_pins(e[2])
+            for n in nums:
+                if n in seen:
+                    raise ValueError(f"{ref}: pin {n} listed twice")
+                seen.add(n)
+                D.connect(ref, n, net, pname)
+            if side == "left":
+                S.text(x - 4, py - 4, e[2], size=9, anchor="end", fill=S.MUTED)
+            else:
+                S.text(x + w + 4, py - 4, e[2], size=9, fill=S.MUTED)
+        else:
+            D.connect(ref, pname, net, pname)
+        flag(*end, net, side)
+    if bottom_note:
+        S.text(x + w / 2, y + h + 36, bottom_note, size=10, anchor="middle", fill=S.MUTED)
     if not fitted:
         dnp_mark(x + w - 30, y - 22)
     return p, h
@@ -286,7 +389,8 @@ def connector(x, y, ref, value, package, function, pins, side="right", fitted=Tr
             S.line(x - S.STUB, py, x, py, color=S.INK, width=1.4)
             S.text(x + 6, py + 4, label, size=11)
             end = (x - S.STUB, py)
-        D.connect(ref, num, net)
+        for n in expand_pins(num):
+            D.connect(ref, n, net, name)
         flag(*end, net, side)
     if not fitted:
         dnp_mark(x + w - 28, y - 22)

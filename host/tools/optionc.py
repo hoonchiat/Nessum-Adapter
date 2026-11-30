@@ -12,9 +12,9 @@ Used by factory_program.py and factory_ui.py with ``--backend c``. Pieces:
 * EthtoolEeprom: reads and writes the AX88772C's EEPROM through the kernel's
   ethtool EEPROM ioctls (the asix driver implements them). Standard library only,
   no ethtool binary needed. Writing needs root / CAP_NET_ADMIN.
-* Ax88772cEeprom: where the MAC lives in that EEPROM.
-  **LAYOUT_VERIFIED is False**: the offsets must be confirmed against the AX88772C
-  datasheet before production. Until then the factory tools refuse to run unless
+* Ax88772cEeprom: where the MAC lives in that EEPROM. The layout is verified against
+  the AX88772C datasheet (LAYOUT_VERIFIED, docs/v2/REVIEW.md R-F2). The gate stays for
+  future layouts: while it is False the factory tools refuse to run unless
   ``--engineering`` is given.
 * NessumIc / Sc1320aUart / Mlkhn2601Uart: the Nessum IC's key and lock operations
   over the CP2102N. **Neither command set is available yet** (v1 spec §9 S4; v2 spec
@@ -34,17 +34,22 @@ import nessumctl
 AX88772C_ID = ("0b95", "772b")
 CP2102N_ID = ("10c4", "ea60")
 
-# ---------------------------------------------------------------- TBD from datasheets
+# ---------------------------------------------------------------- AX88772C EEPROM layout
 # AX88772C EEPROM (93C56/93C66, x16): byte offset of the 6-byte node ID (MAC).
-# Words 04h-06h = byte offset 0x08, bytes in order: this is where the in-kernel asix
-# driver itself reads the MAC for 0b95:772b (FLAG_EEPROM_MAC, Linux 6.1/6.6), and
-# ethtool's EEPROM access maps word i to bytes 2i, 2i+1 (docs/v2/REVIEW.md R-E5).
-# Still to confirm against the AX88772C datasheet: whether a checksum word must be
-# updated, and where the bMaxPower field is (must be <= 100 mA behind the on-board
-# bus-powered hub, R-U1). The post-replug check in the station (the MAC the kernel
-# reports after re-enumeration) catches a wrong layout either way.
+# Words 04h-06h = byte offset 0x08, bytes in order. Verified (docs/v2/REVIEW.md R-E5, R-F2):
+# * AX88772C datasheet V1.31, section 4 / Table 5: MAC Address 0 is the low byte of word
+#   04h, MAC Address 5 the high byte of word 06h (4.1.3).
+# * The EEPROM checksum (word 18h, low byte) = 0xFF - SUM(words 07h..0Eh): it does not
+#   cover the MAC, so writing the MAC alone leaves a valid image valid.
+# * Linux 6.1/6.6 asix: for 0b95:772b (FLAG_EEPROM_MAC) the driver reads words 04h-06h at
+#   bind and writes them into the chip's node ID (AX_CMD_WRITE_NODE_ID) in its reset path,
+#   so the MAC takes effect even on a blank image (ROM defaults, datasheet 4.2).
+# * ethtool's EEPROM access maps word i to bytes 2i (low), 2i+1 (high).
+# No power field has to be written: the USB2422 reports self-powered, so Linux gives each
+# hub port 500 mA (R-U1, rev 0.4). The post-replug check in the station (the MAC the kernel
+# reports after re-enumeration) still catches a wrong layout.
 LAYOUT = {"mac_offset": 0x08, "mac_byte_order": "as-is"}
-LAYOUT_VERIFIED = False
+LAYOUT_VERIFIED = True
 
 SC1320A_PENDING = ("SC1320A UART command set not available yet (spec §9 S4): implement "
                    "Sc1320aUart in host/tools/optionc.py once Socionext provides it")

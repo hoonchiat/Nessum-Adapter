@@ -111,11 +111,10 @@ options. The **option C backend is implemented** in
 1. **SC1320A command set (S4).** `optionc.Sc1320aUart` is the only class to fill in
    (`version`, `is_locked`, `set_key`, `key_matches`, `lock`). Until then it stops with
    a clear message *before* any MAC is reserved, so no addresses are wasted.
-2. **AX88772C EEPROM layout.** The MAC offset (`optionc.LAYOUT`, currently 0x08 from
-   the AX88772-family map) and byte order must be confirmed against the AX88772C
-   datasheet, including whether a checksum must be updated. Until
-   `optionc.LAYOUT_VERIFIED` is set, the tools refuse to run unless `--engineering` is
-   given. The station shows this as a warning.
+2. **AX88772C EEPROM layout: done.** The MAC offset (`optionc.LAYOUT`, 0x08) and byte
+   order are confirmed against the AX88772C datasheet V1.31 (§4, Table 5). The checksum
+   (word 18h) covers words 07h–0Eh only, so a MAC write does not change it.
+   `optionc.LAYOUT_VERIFIED` is now True ([v2 review](v2/REVIEW.md) R-E5, R-F2).
 3. **First real-hardware run.** The ethtool EEPROM ioctls, discovery and udev helper
    are tested against a simulated `/sys` and EEPROM, not yet on a real AX88772C.
 

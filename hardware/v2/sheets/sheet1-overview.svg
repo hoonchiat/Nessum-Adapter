@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.3 - sheet 1: Overview, block diagram, sheet index</title>
+<title>Nessum Adapter v2.0 rev 0.4 - sheet 1: Overview, block diagram, sheet index</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1620" height="470" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -10,7 +10,7 @@
 <text x="135.0" y="172" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 2</text>
 <rect x="270" y="120" width="170" height="90" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="355.0" y="140" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB2422 hub (U7)</text>
-<text x="355.0" y="158" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">bus-powered, 2 ports</text>
+<text x="355.0" y="158" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2 ports, non-removable</text>
 <text x="355.0" y="172" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 3</text>
 <rect x="500" y="70" width="190" height="90" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="595.0" y="90" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">AX88772C (U1)</text>
@@ -22,20 +22,23 @@
 <text x="595.0" y="282" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 3</text>
 <rect x="780" y="70" width="190" height="90" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="875.0" y="90" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">LAN8720AI (U11)</text>
-<text x="875.0" y="108" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RMII PHY, 50 MHz REF_CLK</text>
-<text x="875.0" y="122" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 4</text>
+<text x="875.0" y="108" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RMII PHY, REF_CLK in</text>
+<text x="875.0" y="122" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 5</text>
+<rect x="780" y="330" width="190" height="60" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
+<text x="875.0" y="350" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">50 MHz osc (Y2)</text>
+<text x="875.0" y="368" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">REF_CLK → U11 + U2 · sheet 5</text>
 <rect x="1060" y="120" width="190" height="140" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="1155.0" y="140" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM (U2)</text>
 <text x="1155.0" y="158" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Gen4-BPL Nessum</text>
 <text x="1155.0" y="172" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Multihop · 800 Ω RX</text>
 <text x="1155.0" y="186" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RISC-V, AES-128</text>
-<text x="1155.0" y="200" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 5</text>
+<text x="1155.0" y="200" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sheet 6</text>
 <rect x="1060" y="330" width="190" height="70" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="1155.0" y="350" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">SPI flash (U10)</text>
-<text x="1155.0" y="368" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2–4 MB firmware · sheet 5</text>
+<text x="1155.0" y="368" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2–4 MB firmware · sheet 6</text>
 <rect x="1300" y="120" width="160" height="90" rx="6" fill="#fff8dc" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="1380.0" y="140" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Line interface</text>
-<text x="1380.0" y="158" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">T1 · C3/C4 · D1 · sheet 6</text>
+<text x="1380.0" y="158" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">T1 · C3/C4 · D1 · sheet 7</text>
 <rect x="1490" y="120" width="140" height="90" rx="6" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.8"/>
 <text x="1560.0" y="140" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">J2 field pair</text>
 <text x="1560.0" y="158" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RS-485 pair or</text>
@@ -44,7 +47,7 @@
 <text x="200.0" y="350" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Power (sheet 2)</text>
 <text x="200.0" y="368" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">VBUS 5 V → U5 TLV62569 → +3V3 (2 A)</text>
 <text x="200.0" y="382" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1/U11/U2 analog via ferrites</text>
-<text x="200.0" y="396" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U2 makes its own 1.8 / 0.9 V</text>
+<text x="200.0" y="396" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1 1.8 V, U2 1.8/0.9 V on-chip</text>
 <line x1="220" y1="165" x2="270" y2="165" stroke="#1f5f99" stroke-width="2"/>
 <line x1="270" y1="165" x2="261.43111246631054" y2="170.15501371821463" stroke="#1f5f99" stroke-width="2"/>
 <line x1="270" y1="165" x2="261.43111246631054" y2="159.84498628178537" stroke="#1f5f99" stroke-width="2"/>
@@ -63,10 +66,16 @@
 <line x1="1060" y1="160" x2="1050.2406810420184" y2="162.18075525366336" stroke="#1f5f99" stroke-width="2"/>
 <line x1="1060" y1="160" x2="1053.5009979858128" y2="152.39980442228034" stroke="#1f5f99" stroke-width="2"/>
 <text x="1015" y="120" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RMII+MDIO</text>
-<line x1="690" y1="275" x2="1060" y2="225" stroke="#1f5f99" stroke-width="2"/>
-<line x1="1060" y1="225" x2="1052.1986459080779" y2="231.25610696299637" stroke="#1f5f99" stroke-width="2"/>
-<line x1="1060" y1="225" x2="1050.8179487260747" y2="221.0389478161722" stroke="#1f5f99" stroke-width="2"/>
-<text x="875.0" y="244.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">UART + RST/INT</text>
+<line x1="970" y1="350" x2="1060" y2="250" stroke="#1f5f99" stroke-width="2"/>
+<line x1="1060" y1="250" x2="1058.0994079712952" y2="259.8177263121572" stroke="#1f5f99" stroke-width="2"/>
+<line x1="1060" y1="250" x2="1050.4360249301496" y2="252.9206815751262" stroke="#1f5f99" stroke-width="2"/>
+<line x1="820" y1="330" x2="820" y2="160" stroke="#1f5f99" stroke-width="2"/>
+<line x1="820" y1="160" x2="825.1550137182146" y2="168.56888753368946" stroke="#1f5f99" stroke-width="2"/>
+<line x1="820" y1="160" x2="814.8449862817854" y2="168.56888753368946" stroke="#1f5f99" stroke-width="2"/>
+<line x1="690" y1="290" x2="1060" y2="240" stroke="#1f5f99" stroke-width="2"/>
+<line x1="1060" y1="240" x2="1052.1986459080779" y2="246.25610696299637" stroke="#1f5f99" stroke-width="2"/>
+<line x1="1060" y1="240" x2="1050.8179487260747" y2="236.0389478161722" stroke="#1f5f99" stroke-width="2"/>
+<text x="700" y="312" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">UART + RST/INT</text>
 <line x1="1155" y1="260" x2="1155" y2="330" stroke="#1f5f99" stroke-width="2"/>
 <line x1="1155" y1="330" x2="1149.8449862817854" y2="321.43111246631054" stroke="#1f5f99" stroke-width="2"/>
 <line x1="1155" y1="330" x2="1160.1550137182146" y2="321.43111246631054" stroke="#1f5f99" stroke-width="2"/>
@@ -83,7 +92,7 @@
 <text x="420" y="480" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Linux sees eth2 (asix, carrier = on-board PHY link) and /dev/nessum-mgmt (cp210x). No firmware of our own on the board.</text>
 <rect x="30" y="530" width="520" height="440" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="42" y="548" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SHEET INDEX</text>
-<rect x="50" y="570" width="470" height="182" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<rect x="50" y="570" width="470" height="204" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
 <text x="56" y="585" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">#</text>
 <text x="106" y="585" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet</text>
 <line x1="50" y1="590" x2="520" y2="590" stroke="#9aa4b1" stroke-width="1"/>
@@ -94,13 +103,15 @@
 <text x="56" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3</text>
 <text x="106" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB hub and management UART</text>
 <text x="56" y="673" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4</text>
-<text x="106" y="673" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB-Ethernet bridge and PHY-to-PHY link</text>
+<text x="106" y="673" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB-Ethernet bridge (AX88772C)</text>
 <text x="56" y="695" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5</text>
-<text x="106" y="695" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Nessum IC and firmware flash</text>
+<text x="106" y="695" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK</text>
 <text x="56" y="717" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6</text>
-<text x="106" y="717" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Line interface</text>
+<text x="106" y="717" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Nessum IC and firmware flash</text>
 <text x="56" y="739" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">7</text>
-<text x="106" y="739" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Test, programming, mechanical, configuration</text>
+<text x="106" y="739" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Line interface</text>
+<text x="56" y="761" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">8</text>
+<text x="106" y="761" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Test, programming, mechanical, configuration</text>
 <rect x="570" y="530" width="520" height="440" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="582" y="548" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">POWER BUDGET (estimate)</text>
 <rect x="590" y="570" width="480" height="204" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
@@ -114,8 +125,8 @@
 <text x="596" y="629" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">AX88772C + int. PHY</text>
 <text x="816" y="629" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">~0.45</text>
 <text x="936" y="629" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">estimate (R-P1)</text>
-<text x="596" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">LAN8720AI</text>
-<text x="816" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">~0.15</text>
+<text x="596" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">LAN8720AI + 50 MHz osc</text>
+<text x="816" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">~0.17</text>
 <text x="936" y="651" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">estimate</text>
 <text x="596" y="673" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB2422</text>
 <text x="816" y="673" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">~0.15</text>
@@ -132,11 +143,11 @@
 <text x="596" y="761" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Total</text>
 <text x="816" y="761" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">~1.2</text>
 <text x="936" y="761" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">≤ 2.5 W USB 2.0</text>
-<text x="590" y="790" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">≈ 0.24 A from VBUS. Measure on the first boards; set the hub's</text>
-<text x="590" y="805" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">bMaxPower to the measured total + margin (R-U1).</text>
+<text x="590" y="790" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">≈ 0.25 A from VBUS. Measure on the first boards. The hub reports</text>
+<text x="590" y="805" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">self-powered in its default configuration (R-U1, sheet 8).</text>
 <rect x="1110" y="530" width="540" height="440" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="1122" y="548" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">REVISIONS</text>
-<rect x="1130" y="570" width="500" height="166" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<rect x="1130" y="570" width="500" height="206" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
 <text x="1136" y="585" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Rev</text>
 <text x="1206" y="585" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date</text>
 <text x="1306" y="585" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Change</text>
@@ -149,37 +160,44 @@
 <text x="1306" y="625" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">checked against the Gen4-BPL brief</text>
 <text x="1136" y="645" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">0.3</text>
 <text x="1206" y="645" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2026-11-30</text>
-<text x="1306" y="645" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">assumption review (docs/v2/REVIEW.md):</text>
+<text x="1306" y="645" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">assumption review: PHY-to-PHY (R-E1),</text>
 <text x="1136" y="665" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="1206" y="665" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="1306" y="665" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHY-to-PHY instead of Reverse-RMII (R-E1),</text>
-<text x="1136" y="685" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="1206" y="685" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="1306" y="685" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">≤100 mA child descriptors (R-U1),</text>
+<text x="1306" y="665" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TVS 40 V (R-L1), buck (R-P2), 7 sheets</text>
+<text x="1136" y="685" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">0.4</text>
+<text x="1206" y="685" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2026-11-30</text>
+<text x="1306" y="685" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">datasheet pin numbers on every IC but U2</text>
 <text x="1136" y="705" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="1206" y="705" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="1306" y="705" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TVS 40 V (R-L1), buck for 4.4 V VBUS (R-P2),</text>
+<text x="1306" y="705" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">(NDA); pin-coverage ERC; fixes from the</text>
 <text x="1136" y="725" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="1206" y="725" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="1306" y="725" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">full 7-sheet set + BOM + netlist + ERC</text>
+<text x="1306" y="725" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">datasheets: USB2422 straps (R-U6), CP2102N</text>
+<text x="1136" y="745" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="1206" y="745" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="1306" y="745" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">(R-U7), AX88772C pins + EEPROM (R-E7),</text>
+<text x="1136" y="765" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="1206" y="765" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="1306" y="765" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">LAN8720A REF_CLK In (R-E6); 8 sheets</text>
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
-<text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. 7 sheets generated from one model (hardware/v2/netlib.py): sheets, bom-v2.csv and netlist-v2.csv.</text>
-<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. ERC on every run: no single-connection nets, no unconnected parts, no duplicate designators.</text>
-<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. Pin numbers: connectors only. IC pin numbers come from each datasheet at rev A (MLKHN2601DM: NDA;</text>
-<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   AX88772C: ASIX registration; USB2422, CP2102N, LAN8720A: public).</text>
-<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. Review of every assumption, with the fixes applied here: docs/v2/REVIEW.md.</text>
-<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. Not for layout until rev A (pin numbers, footprints, MegaChips reference design).</text>
+<text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. 8 sheets generated from one model (hardware/v2/netlib.py): sheets, BOM, netlist and pin table.</text>
+<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. ERC on every run: no single-connection nets, no unconnected parts, no duplicate designators, and</text>
+<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   every pin of every numbered IC on its symbol exactly once (connected or NC).</text>
+<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. Pin numbers from the downloaded datasheets on all ICs (sheet 8 lists them) except U2 MLKHN2601DM,</text>
+<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   whose pinout is under NDA (functional symbol).</text>
+<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. Review of every assumption, with the fixes applied here: docs/v2/REVIEW.md.</text>
+<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. Not for layout until rev A (U2 pinout, footprints, MegaChips reference design).</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.3 — Overview</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.4 — Overview</text>
 <text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · hub + AX88772C + LAN8720A + CP2102N</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
-<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 1 / 7</text>
+<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 1 / 8</text>
 <text x="1404" y="1154" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Not for layout</text>
 </svg>

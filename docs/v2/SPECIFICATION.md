@@ -1,19 +1,28 @@
 # USB 2.0 ↔ Nessum Adapter — v2.0 Specification (MegaChips MLKHN2601DM)
 
-**Document status:** Draft v2.0-0.3, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md))
+**Document status:** Draft v2.0-0.4, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
 **Based on:** [v1 specification](../SPECIFICATION.md) (Draft v0.6, option C)
 
 > **Checked against MegaChips' public Gen4-BPL product brief, not the full datasheet.**
 > The brief confirms the architecture (RMII MAC + UART, single 3.3 V, QFN64). It has no
 > pinout and no electrical tables, which presumably come with the datasheet from MegaChips
-> under NDA. Pin names on the schematic stay functional until then. The key-lock question
-> (M1/M2) is still the go/no-go for this no-microcontroller design.
+> under NDA. Its pin names on the schematic stay functional until then. The key-lock
+> question (M1/M2) is still the go/no-go for this no-microcontroller design.
 >
 > **Rev 0.3 fixes two problems** found by the [assumption review](REVIEW.md):
 > - **Ethernet link:** the AX88772C now uses its internal PHY, linked PHY-to-PHY to a
 >   LAN8720AI RMII PHY in front of the MLKHN2601DM. The in-kernel `asix` driver needs a
 >   real PHY, so Reverse-RMII cannot work (R-E1).
 > - **USB power:** both devices behind the bus-powered hub must declare ≤ 100 mA (R-U1).
+>
+> **Rev 0.4 adds datasheet pin numbers** to every IC except the MLKHN2601DM, and fixes
+> what the datasheets contradicted ([review](REVIEW.md#what-changed-in-rev-04)):
+> - LAN8720A REF_CLK In mode with a 50 MHz oscillator (REF_CLK Out is not RMII-compliant, R-E6);
+> - the AX88772C pinout and EEPROM map (R-E7, R-E5);
+> - the USB2422 straps (R-U6) and the CP2102N hook-up (R-U7).
+>
+> The USB2422 reports self-powered, so the ≤ 100 mA rule above is no longer needed;
+> what remains is a compliance gap (R-U1).
 
 ---
 
@@ -29,7 +38,8 @@ Nessum IC through its own PHY and a LAN8720AI RMII PHY, instead of Reverse-RMII.
 | Nessum IC | Socionext SC1320A | **MegaChips MLKHN2601DM**: Gen4-BPL, IEEE 1901-2020, **Multihop**, **800 Ω RX** (daisy chain) |
 | Bridge ↔ Nessum IC | AX88772C Reverse-RMII, MAC-to-MAC | **AX88772C internal PHY ↔ PHY-to-PHY (AC-coupled) ↔ U11 LAN8720AI ↔ RMII** (R-E1) |
 | `eth2` carrier | "always up" (in fact never up, R-E1) | follows the on-board PHY link: up when powered |
-| Child USB power descriptors | not specified | **≤ 100 mA** in the AX88772C EEPROM and the CP2102N configuration (R-U1) |
+| Child USB power descriptors | not specified | not needed for Linux: the USB2422 reports self-powered, 500 mA per port. The undeclared ~0.25 A is a compliance gap (R-U1) |
+| RMII REF_CLK | — | **Y2 50 MHz oscillator** → U11 CLKIN and U2 REF_CLK (REF_CLK In mode, R-E6) |
 | Line TVS | 36–40 V standoff | **40 V** (SMBJ40CA; 24 V AC +10 % peaks at 37.3 V, R-L1) |
 | Package | 7×7 mm QFN | **QFN64**: 4-layer board as before |
 | Supply | single +3V3 | **single +3V3**; the 1.8 V / 0.9 V core rails come from **on-chip DC-DC** (external L/C per datasheet) |
@@ -141,7 +151,7 @@ not planned.
 | A5 | Memory integrated | **Wrong: needs 2–4 MB external SPI flash** | **U10 fitted** |
 | A6 | Multihop variant | **Confirmed by the brief's guidance** for daisy-chain RS-485 (§3) | U2 = MLKHN2601DM |
 | A7 | Line driver integrated or named | **Resolved: integrated** | U6 removed |
-| A8 | REF_CLK and crystal | Crystal **31.25 MHz**. REF_CLK: **U11 sources 50 MHz** (rev 0.3) | Y3 31.25 MHz; Y2 50 MHz DNP kept as an option |
+| A8 | REF_CLK and crystal | Crystal **31.25 MHz**. REF_CLK: **Y2 50 MHz oscillator** (rev 0.4; U11 REF_CLK Out is not RMII-compliant, R-E6) | Y3 31.25 MHz; Y2 fitted |
 
 ## 5. Questions for MegaChips
 
@@ -155,7 +165,7 @@ not planned.
 | M6 | Interoperability with Socionext SC1320A nodes (also IEEE 1901-2020) and with MLKHN150x (HD-PLC3) nodes | Mixing v1 and v2 units |
 | M7 | Price at our volume, distribution, lead time, low-volume support, EVK | Go/no-go |
 | M8 | Full datasheet (pinout, I/O levels, DC-DC parts), reference design (coupling, T1), approved SPI flash list | Rev A schematic |
-| ~~M9~~ | ~~MAC-to-MAC RMII without a PHY~~ **Designed out in rev 0.3:** U11 LAN8720AI is a real RMII PHY (MDIO, 50 MHz REF_CLK). Still worth asking which PHYs the MegaChips firmware supports. | Confirm LAN8720A support |
+| ~~M9~~ | ~~MAC-to-MAC RMII without a PHY~~ **Designed out in rev 0.3:** U11 LAN8720AI is a real RMII PHY (MDIO; REF_CLK from Y2 since rev 0.4). Still worth asking which PHYs the MegaChips firmware supports. | Confirm LAN8720A support |
 
 ## 6. Datapath
 
@@ -177,26 +187,29 @@ which the brief does not show.
 
 ## 7. Hardware
 
-**Schematic set rev 0.3** (7 sheets), generated with BOM and netlist from one model
-by [`../../hardware/v2/gen_board.py`](../../hardware/v2/gen_board.py). An
-electrical-rule check runs on every generation.
+**Schematic set rev 0.4** (8 sheets), generated with BOM, netlist and pin table from one
+model by [`../../hardware/v2/gen_board.py`](../../hardware/v2/gen_board.py). An
+electrical-rule check runs on every generation. It includes pin coverage: every pin of
+every numbered IC must be on its symbol exactly once.
 
 | Sheet | Content |
 |---|---|
 | [1](../../hardware/v2/sheets/sheet1-overview.svg) | Overview: block diagram, sheet index, power budget, revisions |
 | [2](../../hardware/v2/sheets/sheet2-power.svg) | USB-C input, ESD, PTC, TLV62569 buck → +3V3, power LED, test points |
 | [3](../../hardware/v2/sheets/sheet3-usb-hub-mgmt.svg) | USB2422 hub (straps, crystal, reset) and CP2102N management UART |
-| [4](../../hardware/v2/sheets/sheet4-ethernet.svg) | AX88772C + EEPROM, PHY-to-PHY link, LAN8720AI RMII PHY |
-| [5](../../hardware/v2/sheets/sheet5-nessum.svg) | MLKHN2601DM, 31.25 MHz crystal, DC-DC parts, W25Q32JV firmware flash |
-| [6](../../hardware/v2/sheets/sheet6-line.svg) | AFE coupling (placeholder), T1, DC block, TVS, CM-choke and GDT options, J2 |
-| [7](../../hardware/v2/sheets/sheet7-test-config.svg) | Programming/debug pads, test points, mechanical, **configuration checklist** |
+| [4](../../hardware/v2/sheets/sheet4-usb-ethernet.svg) | AX88772C (all 64 pins), 93LC56C EEPROM, 25 MHz crystal, bias, 1.8 V rail, link LED |
+| [5](../../hardware/v2/sheets/sheet5-rmii-phy.svg) | PHY-to-PHY link, LAN8720AI RMII PHY, 50 MHz REF_CLK oscillator |
+| [6](../../hardware/v2/sheets/sheet6-nessum.svg) | MLKHN2601DM (functional symbol), 31.25 MHz crystal, DC-DC parts, W25Q32JV firmware flash |
+| [7](../../hardware/v2/sheets/sheet7-line.svg) | AFE coupling (placeholder), T1, DC block, TVS, CM-choke and GDT options, J2 |
+| [8](../../hardware/v2/sheets/sheet8-test-config.svg) | Programming/debug pads, test points, mechanical, **configuration checklist**, datasheet list |
 
 - **All sheets in one PDF:** [`schematic-v2.pdf`](../../hardware/v2/schematic-v2.pdf)
   (A3, from `make_pdf.sh`).
-- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 153 fitted and 13 DNP parts.
-- **Netlist:** [`netlist-v2.csv`](../../hardware/v2/netlist-v2.csv).
-- **Pin numbers:** connectors only. IC pin numbers are added at rev A from each datasheet.
-  The MLKHN2601DM datasheet is under NDA (M8).
+- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 161 fitted and 11 DNP parts.
+- **Netlist:** [`netlist-v2.csv`](../../hardware/v2/netlist-v2.csv), keyed by pin number.
+- **Pin numbers:** from the downloaded datasheets on every IC (list on sheet 8 and in
+  [`pins-v2.csv`](../../hardware/v2/pins-v2.csv)), except the MLKHN2601DM: its datasheet
+  is under NDA (M8). Y2, L4 and D3 use generic pinouts until their parts are chosen.
 
 ![v2.0 overview sheet](../images/schematic-v2.png)
 
@@ -206,15 +219,16 @@ electrical-rule check runs on every generation.
 |---|---|
 | MLKHN2601DM | **0.27 W** typical (brief) |
 | AX88772C incl. its PHY | ~0.45 W (estimate) |
-| LAN8720AI | ~0.15 W (estimate) |
+| LAN8720AI + 50 MHz oscillator | ~0.17 W (estimate) |
 | USB2422 | ~0.15 W (estimate) |
 | CP2102N, U10 flash, U4 EEPROM | ~0.05 W |
 | LEDs, buck loss (~10 %) | ~0.14 W |
-| **Total** | **~1.2 W ≈ 0.24 A from VBUS**, within the 2.5 W USB 2.0 budget |
+| **Total** | **~1.2 W ≈ 0.25 A from VBUS**, within the 2.5 W USB 2.0 budget |
 
-The PHY-to-PHY fix adds about 0.3 W. Linux budgets the hub's children at 100 mA each
-from their descriptors (R-U1). The actual draw of the whole board is what the hub's own
-descriptor should declare. Measure it on the first boards.
+The PHY-to-PHY fix adds about 0.3 W. The USB2422 runs its internal default
+configuration, which reports self-powered (2 mA), so Linux gives each child 500 mA and
+budgets none of the real draw (R-U1). Declaring the real draw needs a hub that can be
+configured as bus-powered. Measure it on the first boards.
 
 ## 9. Host software and factory tooling
 
@@ -240,13 +254,13 @@ descriptor should declare. Measure it on the first boards.
 2. **Eval set-up:**
    - a Gen4-BPL EVK pair;
    - a LAN8720A board on the EVK's RMII, linked PHY-to-PHY to an AX88772C board;
-   - a CP2102N on its UART, all behind a bus-powered hub (R-U1).
+   - a CP2102N on its UART, all behind a USB2422 (R-U1).
    Verify `asix` → `eth2` on the AM62x, and run `iperf3` across a Nessum link on a real
    RS-485 pair (daisy chain, 800 Ω) and on a 24 V cable. Note whether that 24 V wiring is
    daisy-chain or free topology (M3).
 3. **Factory backend:** implement `Mlkhn2601Uart` from the M4 command set. Decide how
    U10 gets its firmware. Then make a first run with `--hw v2`.
-4. **Schematic rev A:** real pin numbers from the datasheets, DC-DC parts, the MegaChips
+4. **Schematic rev A:** MLKHN2601DM pin numbers (M8), DC-DC parts, the MegaChips
    coupling network. Then layout, EMC pre-compliance (×1 channel), and key-lock
    verification from the host, including an attempt to read the key out of U10.
    The open review items are in [REVIEW.md](REVIEW.md#next-steps-in-order).

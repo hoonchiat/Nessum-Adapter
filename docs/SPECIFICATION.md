@@ -315,8 +315,8 @@ revisions. The USB adapter remains the plan for existing boards.
    AFE per vendor reference. Isolation and EMC review.
 3. **Phase 2, factory tooling.** The option C backend is implemented (discovery, EEPROM
    MAC write + read-back, re-plug verification, UI). Remaining: implement
-   `Sc1320aUart` from the S4 command set, confirm the AX88772C EEPROM layout and set
-   `LAYOUT_VERIFIED`, and do a first run on real hardware.
+   `Sc1320aUart` from the S4 command set, and do a first run on real hardware. (The
+   AX88772C EEPROM layout is confirmed and `LAYOUT_VERIFIED` is set: v2 review R-F2.)
 4. **Phase 3, validation.** Throughput/latency, hot-plug and suspend/resume on the host,
    key-lock verification (attempt read-back and change from the host), conducted
    emissions, safety pre-compliance.
