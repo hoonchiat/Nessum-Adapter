@@ -1,6 +1,6 @@
 # v2.0 Assumption Review
 
-**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.4 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
+**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.5 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
 
 Every assumption in the repository was reviewed: the specs, the schematics and BOMs,
 the factory tools and the Linux host files. For each one this records whether it holds,
@@ -11,6 +11,11 @@ schematic set. The rest are open, and each names what is needed to close it.
 MLKHN2601DM (NDA). It added pin numbers and found four more wrong assumptions (R-E6, R-E7,
 R-U6, R-U7). It also changed R-U1: the hub reports self-powered, so the ≤ 100 mA rule is
 not needed (see [What changed in rev 0.4](#what-changed-in-rev-04)).
+
+**Rev 0.5** takes a new requirement: the adapter is powered from an **external 24 V AC or
+DC supply**. An isolated flyback (TI LM5180) makes +5V. USB VBUS is only sensed, so the
+board really is a self-powered USB device. That closes R-U1, R-P2 and R-P3 and adds
+R-P4 and R-L7 (see [What changed in rev 0.5](#what-changed-in-rev-05)).
 
 ## Summary
 
@@ -30,6 +35,8 @@ Two assumptions were **wrong** and would have stopped the board working with sto
      default configuration, and that reports **self-powered**. Linux then gives each port
      500 mA, so the children configure whatever they declare. What remains is a
      USB-compliance gap: the board draws ~0.25 A from VBUS and declares almost none of it.
+   - **Rev 0.5, closed:** the board now runs from 24 V and draws nothing from VBUS, so
+     "self-powered" is true.
 
 Smaller fixes applied:
 - the TVS standoff (R-L1);
@@ -84,33 +91,35 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 | R-E4 | Linux carrier reflects the Nessum link | **Open** (trade-off) | With PHY-to-PHY the carrier is the on-board link, up whenever the board is powered | Improvement: if the MegaChips firmware can drop the U11 link (MDIO power-down, or NESSUM_PHY_RST_N via R51) while the PLC link is down, the Linux carrier would follow Nessum. Ask with M5. |
 | R-E5 | MAC sits at EEPROM byte offset 0x08, bytes in order (`optionc.LAYOUT`) | **OK (kernel + datasheet)** | Kernel: for 0b95:772b the driver sets `FLAG_EEPROM_MAC` and reads words 04h–06h; ethtool maps word *i* to bytes 2*i*, 2*i*+1. Datasheet §4.1.3, Table 5: MAC0 is the low byte of word 04h. The checksum (word 18h, low byte) covers words 07h–0Eh only, so a MAC write leaves it valid. | **Applied:** `LAYOUT_VERIFIED = True` in `optionc.py` (R-F2). |
 | **R-E6** | LAN8720A sources the 50 MHz REF_CLK from a 25 MHz crystal (rev 0.3, nINTSEL = 0) | **Wrong** | DS00002165B §3.7.4.2: "REF_CLK Out Mode is not part of the RMII Specification. Timing in this mode is not compliant"; it needs a timing analysis with the MAC, and we have no MLKHN2601DM timing data | **Applied:** REF_CLK In mode (nINTSEL = 1, R53 pull-up). Y2 50 MHz oscillator fitted, star-fed to U11 XTAL1/CLKIN (R55) and U2 REF_CLK (R56). XTAL2 NC (DS). Y5, C48/C49 removed. |
-| **R-E7** | AX88772C functional pinout (rev 0.3 symbol) | **Wrong in five places** | Datasheet V1.31 Table 1 | **Applied** (sheet 4, all 64 pins): (1) one EEDIO pin (40) drives U4 DI and reads U4 DO, not separate EEDI/EEDO; (2) two 12.1 kΩ 1 % bias resistors, RSET_BG (5) and RREF (58); (3) the on-chip regulator makes 1.8 V on V18F (51), which feeds VCCK, VCC18A and VCC18A_PLL and needs ≥ 3.3 µF (§6.1); (4) V_BUS (50) must see bus power; (5) SD, TEST0/1 and X1 to GND, X2 and TCLK_* NC. The link LED sits on MFA2/RMII_N (19), which is also the mode strap: it must read high at reset, so the LED hangs from +3V3. LQFP-64 has no exposed pad. |
+| **R-E7** | AX88772C functional pinout (rev 0.3 symbol) | **Wrong in five places** | Datasheet V1.31 Table 1 | **Applied** (sheet 5, all 64 pins): (1) one EEDIO pin (40) drives U4 DI and reads U4 DO, not separate EEDI/EEDO; (2) two 12.1 kΩ 1 % bias resistors, RSET_BG (5) and RREF (58); (3) the on-chip regulator makes 1.8 V on V18F (51), which feeds VCCK, VCC18A and VCC18A_PLL and needs ≥ 3.3 µF (§6.1); (4) V_BUS (50) must see bus power; (5) SD, TEST0/1 and X1 to GND, X2 and TCLK_* NC. The link LED sits on MFA2/RMII_N (19), which is also the mode strap: it must read high at reset, so the LED hangs from +3V3. LQFP-64 has no exposed pad. |
 
 ### USB, hub and power
 
 | ID | Assumption (where) | Status | Evidence | Fix / improvement |
 |---|---|---|---|---|
-| **R-U1** | The hub's children just work (not addressed anywhere) | **Wrong in rev 0.2 → compliance note in rev 0.4** | `hub.c`: a bus-powered hub gets `mA_per_port = unit_load` (100 mA); a self-powered one gets 500 mA. `generic.c` skips configurations whose `bMaxPower` exceeds that. USB2422 DS §4.1: only the internal default configuration (plus NON_REM straps) is available without an SMBus master, and with CFG_SEL = 0 the "hub descriptors indicate the hub as self-powered" (MAXPS = 01h, 2 mA). The AX88772C ROM default is self-powered too (DS §4.2). | Linux configures both children whatever they declare, so rev 0.3's ≤ 100 mA rule is **not needed**. Keep realistic values (CP2102N ≤ 100 mA). Open: the board takes ~0.25 A from VBUS while declaring ~2 mA, which fails USB-IF compliance. Fixing that needs a hub that can be strapped or OTP-programmed as bus-powered, or an SMBus configuration source; evaluate at rev A. |
+| **R-U1** | The hub's children just work (not addressed anywhere) | **Closed in rev 0.5** (wrong in rev 0.2, compliance note in rev 0.4) | `hub.c`: a bus-powered hub gets `mA_per_port = unit_load` (100 mA); a self-powered one gets 500 mA. `generic.c` skips configurations whose `bMaxPower` exceeds that. USB2422 DS §4.1: only the internal default configuration (plus NON_REM straps) is available without an SMBus master, and with CFG_SEL = 0 the "hub descriptors indicate the hub as self-powered" (MAXPS = 01h, 2 mA). The AX88772C ROM default is self-powered too (DS §4.2). | Linux configures both children whatever they declare, so rev 0.3's ≤ 100 mA rule is **not needed**. Keep realistic values (CP2102N ≤ 100 mA). Rev 0.4's open point (~0.25 A drawn from VBUS while declaring ~2 mA) is **gone in rev 0.5**: power comes from 24 V (R-P4), VBUS is only sensed (~0.2 mA), and the self-powered descriptors of the hub, the AX88772C and the CP2102N (configured self-powered) are all true. |
 | R-U2 | "CP2102N" (BOM) | **Fixed** | One distributor lists the A01 QFN-24 as end-of-life | **Applied:** CP2102N-A02-GQFN24 |
-| R-U3 | CP2102N GPIO.0 drives NESSUM_RST_N (option C sheet) | **Risk** | GPIOs default to modem/RS-485 functions unless configured; a low or floating reset holds the Nessum IC off | **Applied:** R60 pull-up + C62 delay; one-time configuration (push-pull, reset state high) in the sheet 8 checklist. Open: the station must check it (R-F1). |
+| R-U3 | CP2102N GPIO.0 drives NESSUM_RST_N (option C sheet) | **Risk** | GPIOs default to modem/RS-485 functions unless configured; a low or floating reset holds the Nessum IC off | **Applied:** R60 pull-up + C62 delay; one-time configuration (push-pull, reset state high) in the sheet 9 checklist. Open: the station must check it (R-F1). |
 | R-U4 | USB2422 straps select non-removable ports and the default configuration | **Closed by R-U6** | USB2422 DS §2.5, §4.1 | See R-U6. |
-| **R-U6** | USB2422 straps and pins (rev 0.3: NON_REM[1:0] = 11, CFG_SEL[1:0], HS_IND, TEST and VDDA33 pins, OCS pull-ups) | **Wrong** | DS Table 2-2: NON_REM[1:0] = 11 is **reserved**; 10 means ports 1 and 2 are non-removable. The USB2422 has one CFG_SEL (pin 14), and no HS_IND, TEST or VDDA33 pins (rev 0.3 used the USB251x pin set). OCS1/2_N have internal pull-ups. Pin 6 is NC (no trace). Pin 9 needs 1.0 µF, CRFILT needs 1.0 µF, PLLFILT ≤ 0.1 µF, RBIAS 12.0 kΩ 1 %. VBUS_DET wants a 2:1 divider (100k/100k). | **Applied** (sheet 3): R15 47k up on NON_REM1 (13), R14 47k down on NON_REM0 (17, which becomes SUSP_IND after reset and must not be tied to VDD33), R16 10k down on CFG_SEL (14). R17–R19 removed. C18 on PLLFILT, C14 1 µF on pin 9, R12 100k. |
-| **R-U7** | CP2102N hook-up (rev 0.3: 10 kΩ RSTb pull-up, 47k/100k VBUS divider, partial pin set) | **Wrong in part** | DS rev 1.1 §2.1: "a 1 kΩ pull-up on the RSTb pin is recommended"; 4.7 µF + 0.1 µF on each power pin; the self-powered diagram uses a 22.1k/47.5k VBUS divider (VBUS max VIO + 2.5 V). | **Applied** (sheet 3): R24 1k, R20/R21 22.1k/47.5k, C20/C21 and C25/C24 (4.7 µF + 0.1 µF) on VDD/VREGIN and VIO, every QFN24 pin drawn (RI, DTR, DSR, DCD, the NC pins). |
+| **R-U6** | USB2422 straps and pins (rev 0.3: NON_REM[1:0] = 11, CFG_SEL[1:0], HS_IND, TEST and VDDA33 pins, OCS pull-ups) | **Wrong** | DS Table 2-2: NON_REM[1:0] = 11 is **reserved**; 10 means ports 1 and 2 are non-removable. The USB2422 has one CFG_SEL (pin 14), and no HS_IND, TEST or VDDA33 pins (rev 0.3 used the USB251x pin set). OCS1/2_N have internal pull-ups. Pin 6 is NC (no trace). Pin 9 needs 1.0 µF, CRFILT needs 1.0 µF, PLLFILT ≤ 0.1 µF, RBIAS 12.0 kΩ 1 %. VBUS_DET wants a 2:1 divider (100k/100k). | **Applied** (sheet 4): R15 47k up on NON_REM1 (13), R14 47k down on NON_REM0 (17, which becomes SUSP_IND after reset and must not be tied to VDD33), R16 10k down on CFG_SEL (14). R17–R19 removed. C18 on PLLFILT, C14 1 µF on pin 9, R12 100k. |
+| **R-U7** | CP2102N hook-up (rev 0.3: 10 kΩ RSTb pull-up, 47k/100k VBUS divider, partial pin set) | **Wrong in part** | DS rev 1.1 §2.1: "a 1 kΩ pull-up on the RSTb pin is recommended"; 4.7 µF + 0.1 µF on each power pin; the self-powered diagram uses a 22.1k/47.5k VBUS divider (VBUS max VIO + 2.5 V). | **Applied** (sheet 4): R24 1k, R20/R21 22.1k/47.5k, C20/C21 and C25/C24 (4.7 µF + 0.1 µF) on VDD/VREGIN and VIO, every QFN24 pin drawn (RI, DTR, DSR, DCD, the NC pins). |
 | R-U5 | USB-C receptacle on the adapter (v1 sheets) | **Open** | The form factor (Q6) was never decided | Kept USB-C sink (R1/R2). A USB-A plug variant just drops R1/R2. |
 | R-P1 | Power "TBD, expected well inside the budget" | **Estimated** | Brief: MLKHN2601DM 0.27 W. PHY-to-PHY adds ~0.3 W (AX88772C PHY + LAN8720A). | ~1.2 W total ≈ 0.24 A from VBUS (sheet 1). Measure on first boards. |
-| R-P2 | "Buck 5 V → 3.3 V ≥ 1 A" (unspecified) | **Fixed** | USB 2.0 allows VBUS down to 4.40 V at a low-power device; many 5 V bucks need ≥ 4.5 V | **Applied:** TLV62569 (2.5–5.5 V, 100 % duty). Risk: 6 V absolute maximum vs. hot-plug ringing; measure. Fallback TPS62162 (3–17 V). |
-| R-P3 | 10 µF on VBUS (v1 sheets) | **OK, at the limit** | USB 2.0 limits VBUS capacitance at attach to 10 µF | C1 10 µF X5R (lower under DC bias) + C6 100 nF; don't add more on VBUS_F. |
+| R-P2 | "Buck 5 V → 3.3 V ≥ 1 A" (unspecified) | **Closed in rev 0.5** | USB 2.0 allows VBUS down to 4.40 V at a low-power device; many 5 V bucks need ≥ 4.5 V | TLV62569 kept. Its input is now the isolated +5V (±1.5 %), clamped by D17 (5.6 V) under its 6 V maximum: no USB hot-plug ringing reaches it. |
+| R-P3 | 10 µF on VBUS (v1 sheets) | **Closed in rev 0.5** | USB 2.0 limits VBUS capacitance at attach to 10 µF | VBUS now carries only C6 100 nF and the sense dividers. |
+| **R-P4** | The adapter is powered from USB VBUS (v1, v2 ≤ rev 0.4) | **Changed requirement (rev 0.5)** | New requirement: an external **24 V AC or DC** supply. 24 V AC transformers (HVAC especially) often earth one leg. The host earths USB GND through its own supply. A non-isolated bridge rectifier tied to USB GND would then short one rectifier diode through the USB cable, and in the DC case it would join the field and host grounds. | **Applied** (sheet 2): J5 (either polarity) → F2 PTC → L5/L6 → D8 SMBJ40CA → D10–D13 Schottky bridge → C80 220 µF → **U12 LM5180 isolated PSR flyback** (TI Design 1: 10–65 V in, 5 V 1 A, ≥ 1.5 kVrms transformer T2) → +5V → U5 → +3V3. The field side (VPRI, PGND) is isolated like the line side; a new ERC rule rejects any DC path from VPRI/PGND/LINE_* to the host GND. D18 (DNP) runs the board from VBUS on the bench. Open: T2 pin numbers (Würth's site refused the datasheet download), the input range in the system spec, and measuring ripple, efficiency and conducted noise. |
 
 ### Line interface
 
 | ID | Assumption (where) | Status | Evidence | Fix / improvement |
 |---|---|---|---|---|
 | **R-L1** | TVS "36–40 V standoff" (v1 spec §6, sheets) | **Wrong at the low end** | 24 V AC +10 % = 26.4 V rms → 37.3 V peak, above a 36 V standoff | **Applied:** SMBJ40CA (40 V standoff). C3/C4 rated 100 V, above its ~65 V clamp. |
-| R-L2 | AFE → transformer coupling "per vendor reference" | **Open** | The brief: line driver, band-pass filter and 800 Ω RX termination are on-chip; no reference schematic | Placeholder network R90–R93, C90/C91 (sheet 7). Replace with the MegaChips reference design (M8). |
+| R-L2 | AFE → transformer coupling "per vendor reference" | **Open** | The brief: line driver, band-pass filter and 800 Ω RX termination are on-chip; no reference schematic | Placeholder network R90–R93, C90/C91 (sheet 8). Replace with the MegaChips reference design (M8). |
 | R-L3 | EMC: "stay out of amateur/broadcast bands, pre-compliance" | **Open** | The brief cites EN 50561-1, which covers in-home power-line PLC, not RS-485 pairs or 24 V wiring | Use the ×1 channel (2–28 MHz) and plan conducted emissions on the line port (CISPR 32 route) for the target region. Fit L4 (CM choke, DNP) if needed. |
 | R-L4 | "Functional isolation" via T1 (no rating) | **Fixed** | Field wiring picks up surges and ground offsets | **Applied:** T1 ≥ 1.5 kV rms between windings, ≥ 2 mm creepage, copper-free slot under T1. |
 | R-L5 | One board variant for both media | **Open** | Brief: 800 Ω RX "mainly used in daisy chain networks", 200 Ω "for free topology" | MLKHN2601DM (800 Ω) for RS-485 pairs. A MLKHN2501DM (200 Ω) BOM variant for free-topology 24 V wiring; confirm pin compatibility and mixing rules (M3). |
-| R-L6 | Surge protection adequate for long runs | **Open** | No surge levels defined | D3 3-electrode GDT (DNP) drawn. Define IEC 61000-4-5 levels per installation class. |
+| R-L6 | Surge protection adequate for long runs | **Open** | No surge levels defined | D3 3-electrode GDT (DNP) drawn. Define IEC 61000-4-5 levels per installation class. Rev 0.5: the 24 V input (J5) needs the same levels; D8 + F2 + L5/L6 are its first stage. |
+| **R-L7** | The supply does not disturb the PLC signal (rev 0.5) | **Risk** | When the 24 V cable is also the Nessum medium, J5 sits on the PLC pair. A rectifier and bulk capacitor there short the 2–28 MHz signal, and the flyback's switching harmonics land on the same wiring. | **Applied:** L5/L6 in series with J5, ahead of D8, the bridge and C80. Open: L5/L6 must stay high-impedance (≫ the line impedance) over 2–28 MHz while carrying ≥ 1 A peak. One 100 µH part may self-resonate in the band, so a two-stage choke may be needed. Measure the conducted noise on J5 and the PLC throughput with J2 and J5 on one pair. Check against the MegaChips reference design (M8). |
 
 ### Nessum IC
 
@@ -163,16 +172,31 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 - **Sheets:** 8 instead of 7. The Ethernet sheet split into sheet 4 (AX88772C) and sheet 5
   (PHY-to-PHY, LAN8720AI, 50 MHz clock), so Nessum is sheet 6, line is 7, test/config is 8.
 
+## What changed in rev 0.5
+
+- **New requirement:** external 24 V AC or DC supply (R-P4). New sheet 2: J5, input
+  filter, Schottky bridge, LM5180 isolated flyback (U12, T2) → +5V. Sheet 3 (USB-C, buck)
+  now takes +5V; F1/FB1 are gone and VBUS is only sensed.
+- **Closed:** R-U1 (the board really is self-powered), R-P2, R-P3.
+- **New:** R-L7 (supply on the PLC pair), and an ERC rule that keeps the field side
+  (VPRI, PGND, LINE_*) off the host GND. Only T1, T2, the DNP Y-capacitor C85 and the
+  DNP GDT D3 may cross the barrier.
+- **Sheets:** 9. The new sheet 2 shifts the old sheets 2–8 to 3–9.
+- **Datasheet:** TI LM5180 SNVSB06D (pin numbers, Design 1 values). The T2 transformer
+  datasheet could not be downloaded, so its pins are symbolic.
+
 ## Next steps (in order)
 
 1. **MegaChips:** M1/M2 (key storage and lock, incl. U10 and JTAG), M4 (management path,
    possibly over Ethernet), M8 (datasheet, reference design).
 2. **Eval set-up:** MegaChips EVK + a LAN8720A board + an AX88772C board linked PHY-to-PHY
    (R-E3), on an AM62x with the stock kernel. Check that `eth2` binds, that the children
-   configure behind the USB2422 (R-U1), and that `iperf3` runs over a real RS-485 pair.
+   configure behind the USB2422, and that `iperf3` runs over a real RS-485 pair. Add an
+   LM5180 EVM on 24 V AC and DC, and on a 24 V cable that also carries the Nessum signal
+   (R-L7).
 3. **Rev A:**
    - U2 pin numbers and the MegaChips coupling network (M8, R-L2);
    - footprints, and the parts for Y2, L4 and D3;
-   - the bus-power declaration (R-U1);
+   - T2 pin numbers, and the L5/L6 choke choice for a shared 24 V / PLC pair (R-L7);
    - surge levels (R-L6) and a temperature requirement (R-N8);
    - W25Q32JV availability (some distributors list the SSIQ as NRND).

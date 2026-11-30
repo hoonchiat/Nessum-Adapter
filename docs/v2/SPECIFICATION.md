@@ -1,6 +1,6 @@
 # USB 2.0 ↔ Nessum Adapter — v2.0 Specification (MegaChips MLKHN2601DM)
 
-**Document status:** Draft v2.0-0.4, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
+**Document status:** Draft v2.0-0.5, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
 **Based on:** [v1 specification](../SPECIFICATION.md) (Draft v0.6, option C)
 
 > **Checked against MegaChips' public Gen4-BPL product brief, not the full datasheet.**
@@ -23,6 +23,11 @@
 >
 > The USB2422 reports self-powered, so the ≤ 100 mA rule above is no longer needed;
 > what remains is a compliance gap (R-U1).
+>
+> **Rev 0.5: powered from an external 24 V AC or DC supply** (J5, either polarity). An
+> isolated LM5180 flyback makes +5V, so the field side stays isolated from the host's USB
+> ground. USB VBUS is only sensed. The board is now truly self-powered, which closes
+> R-U1 (§8, [review](REVIEW.md#what-changed-in-rev-05)).
 
 ---
 
@@ -38,7 +43,8 @@ Nessum IC through its own PHY and a LAN8720AI RMII PHY, instead of Reverse-RMII.
 | Nessum IC | Socionext SC1320A | **MegaChips MLKHN2601DM**: Gen4-BPL, IEEE 1901-2020, **Multihop**, **800 Ω RX** (daisy chain) |
 | Bridge ↔ Nessum IC | AX88772C Reverse-RMII, MAC-to-MAC | **AX88772C internal PHY ↔ PHY-to-PHY (AC-coupled) ↔ U11 LAN8720AI ↔ RMII** (R-E1) |
 | `eth2` carrier | "always up" (in fact never up, R-E1) | follows the on-board PHY link: up when powered |
-| Child USB power descriptors | not specified | not needed for Linux: the USB2422 reports self-powered, 500 mA per port. The undeclared ~0.25 A is a compliance gap (R-U1) |
+| Board power | USB VBUS (bus-powered) | **external 24 V AC or DC** (J5, either polarity) → isolated LM5180 flyback → +5V → +3V3; USB VBUS sensed only (R-P4) |
+| USB power descriptors | not specified | **self-powered**, and now true: the hub, AX88772C and CP2102N all report self-powered (R-U1 closed) |
 | RMII REF_CLK | — | **Y2 50 MHz oscillator** → U11 CLKIN and U2 REF_CLK (REF_CLK In mode, R-E6) |
 | Line TVS | 36–40 V standoff | **40 V** (SMBJ40CA; 24 V AC +10 % peaks at 37.3 V, R-L1) |
 | Package | 7×7 mm QFN | **QFN64**: 4-layer board as before |
@@ -146,7 +152,7 @@ not planned.
 |---|---|---|---|
 | **A1** | RMII MAC for data + UART for commands | **Confirmed** (RMII/Ethernet MAC, UART ×3). The brief shows the MAC driving an Ethernet PHY. | **Rev 0.3:** RMII to U11 LAN8720AI (PHY-to-PHY to the AX88772C); CP2102N on a UART |
 | A2 | UART at 3.3 V logic, RX/TX only | Likely (3.3 V supply); I/O levels not stated | CP2102N via R22/R23 |
-| A3 | Power well inside the USB 2.0 budget | **Confirmed**: 0.27 W typical | U5 buck ≥ 1 A (ample) |
+| A3 | Power well inside the USB 2.0 budget | **Confirmed**: 0.27 W typical. Since rev 0.5 the board runs from 24 V, not USB | U5 buck ≥ 1 A (ample), fed by U12 |
 | A4 | Possible second rail | **Resolved: single 3.3 V**, on-chip DC-DC | U9 removed; DC-DC L/C per datasheet |
 | A5 | Memory integrated | **Wrong: needs 2–4 MB external SPI flash** | **U10 fitted** |
 | A6 | Multihop variant | **Confirmed by the brief's guidance** for daisy-chain RS-485 (§3) | U2 = MLKHN2601DM |
@@ -187,29 +193,32 @@ which the brief does not show.
 
 ## 7. Hardware
 
-**Schematic set rev 0.4** (8 sheets), generated with BOM, netlist and pin table from one
+**Schematic set rev 0.5** (9 sheets), generated with BOM, netlist and pin table from one
 model by [`../../hardware/v2/gen_board.py`](../../hardware/v2/gen_board.py). An
-electrical-rule check runs on every generation. It includes pin coverage: every pin of
-every numbered IC must be on its symbol exactly once.
+electrical-rule check runs on every generation. It includes pin coverage (every pin of
+every numbered IC on its symbol exactly once) and the isolation barrier (no DC path from
+the field nets VPRI, PGND and LINE_* to the host GND).
 
 | Sheet | Content |
 |---|---|
 | [1](../../hardware/v2/sheets/sheet1-overview.svg) | Overview: block diagram, sheet index, power budget, revisions |
-| [2](../../hardware/v2/sheets/sheet2-power.svg) | USB-C input, ESD, PTC, TLV62569 buck → +3V3, power LED, test points |
-| [3](../../hardware/v2/sheets/sheet3-usb-hub-mgmt.svg) | USB2422 hub (straps, crystal, reset) and CP2102N management UART |
-| [4](../../hardware/v2/sheets/sheet4-usb-ethernet.svg) | AX88772C (all 64 pins), 93LC56C EEPROM, 25 MHz crystal, bias, 1.8 V rail, link LED |
-| [5](../../hardware/v2/sheets/sheet5-rmii-phy.svg) | PHY-to-PHY link, LAN8720AI RMII PHY, 50 MHz REF_CLK oscillator |
-| [6](../../hardware/v2/sheets/sheet6-nessum.svg) | MLKHN2601DM (functional symbol), 31.25 MHz crystal, DC-DC parts, W25Q32JV firmware flash |
-| [7](../../hardware/v2/sheets/sheet7-line.svg) | AFE coupling (placeholder), T1, DC block, TVS, CM-choke and GDT options, J2 |
-| [8](../../hardware/v2/sheets/sheet8-test-config.svg) | Programming/debug pads, test points, mechanical, **configuration checklist**, datasheet list |
+| [2](../../hardware/v2/sheets/sheet2-power-input.svg) | **24 V AC/DC input** (J5, PTC, RF chokes, TVS, Schottky bridge, bulk) and **isolated LM5180 flyback** → +5V |
+| [3](../../hardware/v2/sheets/sheet3-usb-3v3.svg) | USB-C (VBUS sensed only), ESD, TLV62569 buck +5V → +3V3, power LED, test points |
+| [4](../../hardware/v2/sheets/sheet4-usb-hub-mgmt.svg) | USB2422 hub (straps, crystal, reset) and CP2102N management UART |
+| [5](../../hardware/v2/sheets/sheet5-usb-ethernet.svg) | AX88772C (all 64 pins), 93LC56C EEPROM, 25 MHz crystal, bias, 1.8 V rail, link LED |
+| [6](../../hardware/v2/sheets/sheet6-rmii-phy.svg) | PHY-to-PHY link, LAN8720AI RMII PHY, 50 MHz REF_CLK oscillator |
+| [7](../../hardware/v2/sheets/sheet7-nessum.svg) | MLKHN2601DM (functional symbol), 31.25 MHz crystal, DC-DC parts, W25Q32JV firmware flash |
+| [8](../../hardware/v2/sheets/sheet8-line.svg) | AFE coupling (placeholder), T1, DC block, TVS, CM-choke and GDT options, J2 |
+| [9](../../hardware/v2/sheets/sheet9-test-config.svg) | Programming/debug pads, test points, mechanical, **configuration checklist**, datasheet list |
 
 - **All sheets in one PDF:** [`schematic-v2.pdf`](../../hardware/v2/schematic-v2.pdf)
   (A3, from `make_pdf.sh`).
-- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 161 fitted and 11 DNP parts.
+- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 187 fitted and 13 DNP parts.
 - **Netlist:** [`netlist-v2.csv`](../../hardware/v2/netlist-v2.csv), keyed by pin number.
-- **Pin numbers:** from the downloaded datasheets on every IC (list on sheet 8 and in
+- **Pin numbers:** from the downloaded datasheets on every IC (list on sheet 9 and in
   [`pins-v2.csv`](../../hardware/v2/pins-v2.csv)), except the MLKHN2601DM: its datasheet
-  is under NDA (M8). Y2, L4 and D3 use generic pinouts until their parts are chosen.
+  is under NDA (M8). Y2, L4 and D3 use generic pinouts until their parts are chosen. T2's
+  pins are symbolic (P1/P2/S1/S2): Würth's site refused the datasheet download.
 
 ![v2.0 overview sheet](../images/schematic-v2.png)
 
@@ -223,12 +232,26 @@ every numbered IC must be on its symbol exactly once.
 | USB2422 | ~0.15 W (estimate) |
 | CP2102N, U10 flash, U4 EEPROM | ~0.05 W |
 | LEDs, buck loss (~10 %) | ~0.14 W |
-| **Total** | **~1.2 W ≈ 0.25 A from VBUS**, within the 2.5 W USB 2.0 budget |
+| **At +3V3 / +5V** | **~1.3 W** |
+| Flyback + bridge loss (~20 %; TI Design 1: 86 % at 24 V) | ~0.3–0.5 W |
+| **From the 24 V supply** | **~1.6–1.8 W ≈ 75 mA at 24 V DC** |
 
-The PHY-to-PHY fix adds about 0.3 W. The USB2422 runs its internal default
-configuration, which reports self-powered (2 mA), so Linux gives each child 500 mA and
-budgets none of the real draw (R-U1). Declaring the real draw needs a hub that can be
-configured as bus-powered. Measure it on the first boards.
+**Supply input (rev 0.5):**
+
+| Item | Requirement |
+|---|---|
+| Input | 24 V AC 50/60 Hz or 24 V DC at J5, either polarity |
+| AC range | 20.4–26.4 V rms (−15 / +10 %); 37.3 V peak at +10 % |
+| DC range | 12–36 V (U12 UVLO 9.5 V on, 6.5 V off) |
+| Isolation | field side (J5, VPRI, PGND) ↔ host GND ≥ 1.5 kVrms functional, through T2 (same as T1 for the line) |
+| Protection | F2 PTC 0.5 A, D8 SMBJ40CA (clamp < 65 V = LM5180 VIN max) |
+| Shared pair | if the 24 V cable is also the Nessum medium, J5 and J2 may sit on one pair: L5/L6 must stay high-impedance over 2–28 MHz (R-L7) |
+
+**Why isolated:** 24 V AC transformers, HVAC ones especially, often earth one leg, and the
+host earths the USB ground. A non-isolated bridge would short one rectifier diode through
+the USB cable, and it would tie the field wiring to the host ground. The isolated flyback
+also keeps T1's line isolation meaningful. USB VBUS only feeds sense inputs (~0.2 mA), so
+the hub, AX88772C and CP2102N "self-powered" descriptors are now correct (R-U1 closed).
 
 ## 9. Host software and factory tooling
 
@@ -238,6 +261,8 @@ configured as bus-powered. Measure it on the first boards.
   `Mlkhn2601Uart`. Until MegaChips provides the command set (M4), it stops with a clear
   message **before any MAC address is reserved**. The station header shows the hardware
   version.
+- **Factory power (rev 0.5):** USB no longer powers the board. The station feeds each
+  unit 24 V DC at J5 while it programs over USB (D18, DNP, is for the bench only).
 - **U10 programming:** the SPI flash needs the MegaChips firmware image before or
   during production. Either pre-program it at the distributor, or program it in-circuit
   through a test-pad footprint. Add the pads at rev A once M8 says how MegaChips loads
@@ -254,7 +279,8 @@ configured as bus-powered. Measure it on the first boards.
 2. **Eval set-up:**
    - a Gen4-BPL EVK pair;
    - a LAN8720A board on the EVK's RMII, linked PHY-to-PHY to an AX88772C board;
-   - a CP2102N on its UART, all behind a USB2422 (R-U1).
+   - a CP2102N on its UART, all behind a USB2422;
+   - an LM5180 EVM on 24 V AC and DC, including a 24 V cable that also carries Nessum (R-L7).
    Verify `asix` → `eth2` on the AM62x, and run `iperf3` across a Nessum link on a real
    RS-485 pair (daisy chain, 800 Ω) and on a 24 V cable. Note whether that 24 V wiring is
    daisy-chain or free topology (M3).

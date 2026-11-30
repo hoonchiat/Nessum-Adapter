@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.4 - sheet 6: Nessum IC and firmware flash</title>
+<title>Nessum Adapter v2.0 rev 0.5 - sheet 7: Nessum IC and firmware flash</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1620" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -247,7 +247,7 @@
 <text x="60" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">datasheet (unknown). D7/R67: fit once</text>
 <text x="60" y="768" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">the firmware drives a link-LED GPIO.</text>
 <text x="60" y="790" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">UART1 + JTAG go to the debug pads J4</text>
-<text x="60" y="804" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">(sheet 8, DNP).</text>
+<text x="60" y="804" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">(sheet 9, DNP).</text>
 <line x1="1090" y1="130" x2="1100" y2="130" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1100" y1="120" x2="1100" y2="140" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="1104" y="118" width="12" height="24" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -561,11 +561,11 @@
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. MLKHN2601DM pin names are FUNCTIONAL placeholders: the brief has no pinout (datasheet under NDA, M8).</text>
 <text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Interfaces per the brief: RMII MAC, 3 UARTs, SPI flash I/F, JTAG, GPIO; single 3.3 V, on-chip DC-DC.</text>
-<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. RMII from U11 (sheet 5): REF_CLK from Y2 through R56; U2 is the MAC and the MDIO master.</text>
+<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. RMII from U11 (sheet 6): REF_CLK from Y2 through R56; U2 is the MAC and the MDIO master.</text>
 <text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. UART0 = command interface to the host (assumed; which UART is M4). UART1 + JTAG → J4 debug pads.</text>
 <text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. U10 holds the MegaChips firmware (2–4 MB). If the network key lands in U10 in clear, anyone who</text>
 <text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   reads U10 gets the common key — the key must live in OTP or be encrypted with an OTP key (M1).</text>
-<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. NESSUM_RST_N: R60/C62 power-on delay, driven by CP2102N GPIO.0 (sheet 3) and J3 pin 7.</text>
+<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. NESSUM_RST_N: R60/C62 power-on delay, driven by CP2102N GPIO.0 (sheet 4) and J3 pin 7.</text>
 <text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. U10 pins: Winbond W25Q32JV rev G (SOIC 208-mil, JEDEC order). Check availability at rev A (R-N8).</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
@@ -573,10 +573,10 @@
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.4 — Nessum IC and firmware flash</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · hub + AX88772C + LAN8720A + CP2102N</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.5 — Nessum IC and firmware flash</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
-<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 6 / 8</text>
+<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 7 / 9</text>
 <text x="1404" y="1154" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Not for layout</text>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.4 - sheet 3: USB hub and management UART</title>
+<title>Nessum Adapter v2.0 rev 0.5 - sheet 4: USB hub and management UART</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1000" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -230,7 +230,7 @@
 <text x="631" y="651" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100k</text>
 <line x1="620" y1="620" x2="620" y2="606" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="610" y1="606" x2="630" y2="606" stroke="#b3261e" stroke-width="2.4"/>
-<text x="620" y="600" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">VBUS_F</text>
+<text x="620" y="600" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">VBUS</text>
 <line x1="620" y1="660" x2="620" y2="672" stroke="#1f5f99" stroke-width="1.6"/>
 <polygon points="620,672 628,663 722.4,663 722.4,681 628,681" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="632" y="676" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">HUB_VBUS_DET</text>
@@ -477,7 +477,7 @@
 <text x="1451" y="601" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">22.1k 1%</text>
 <line x1="1440" y1="570" x2="1440" y2="556" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1430" y1="556" x2="1450" y2="556" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1440" y="550" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">VBUS_F</text>
+<text x="1440" y="550" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">VBUS</text>
 <line x1="1440" y1="610" x2="1440" y2="622" stroke="#1f5f99" stroke-width="1.6"/>
 <polygon points="1440,622 1448,613 1506.4,613 1506.4,631 1448,631" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="1452" y="626" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">CP_VBUS</text>
@@ -562,7 +562,7 @@
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. USB2422 supports only its internal default configuration plus the NON_REM straps (DS §4.1). With</text>
-<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   CFG_SEL = 0 the hub reports SELF-powered (MAXPS = 2 mA), so Linux gives each port 500 mA (R-U1).</text>
+<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   CFG_SEL = 0 it reports SELF-powered — true since rev 0.5 (24 V supply, sheet 2), R-U1 closed.</text>
 <text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. NON_REM[1:0] = 10 → ports 1 and 2 non-removable (11 is RESERVED, rev 0.3 had it wrong — R-U6).</text>
 <text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Pin 17 is NON_REM0 at reset and SUSP_IND after it: never tie it straight to VDD33 (DS).</text>
 <text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. No port power switching: PRTPWR1/2 NC (BC_EN1 internal pull-down = no charging), OCS1/2_N NC</text>
@@ -576,10 +576,10 @@
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.4 — USB hub and management UART</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · hub + AX88772C + LAN8720A + CP2102N</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.5 — USB hub and management UART</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
-<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 3 / 8</text>
+<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 4 / 9</text>
 <text x="1404" y="1154" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Not for layout</text>
 </svg>

@@ -24,9 +24,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import schlib as S  # noqa: E402
 
-POWER_NETS = {"VBUS", "VBUS_F", "+3V3", "+3V3_AX_A", "+3V3_PHY_A", "+3V3_NS_A", "NS_1V8", "NS_0V9",
+POWER_NETS = {"VBUS", "+5V", "VPRI", "+3V3", "+3V3_AX_A", "+3V3_PHY_A", "+3V3_NS_A", "NS_1V8", "NS_0V9",
               "AX_V18", "PHY_VDDCR", "HUB_CRFILT", "HUB_PLLFILT"}
-GROUND_NETS = {"GND", "CHASSIS"}
+GROUND_NETS = {"GND", "PGND", "CHASSIS"}
+# Nets that must never be DC-connected to the host GND (field side of the isolation barrier).
+FIELD_NETS = {"PGND", "VPRI", "LINE_A", "LINE_B"}
 DNP_RED = "#b3261e"
 
 
@@ -40,6 +42,7 @@ class Part:
         self.ep = False
         self.functional = False  # symbol without datasheet pin numbers (NDA)
         self.datasheet = ""
+        self.barrier = False     # crosses the isolation barrier on purpose (T1, T2, Y-cap, GDT)
 
 
 class Design:
@@ -83,6 +86,7 @@ class Design:
         for net in ("+3V3", "GND"):
             if net not in self.nets():
                 errors.append(f"missing power net {net}")
+        errors += self.isolation_errors()
         for p in self.parts.values():
             if p.pin_count is None:
                 continue
@@ -93,6 +97,36 @@ class Design:
             if have - want:
                 errors.append(f"{p.ref} ({p.value}): pins outside the package: {_fmt_pins(have - want)}")
         return errors
+
+    def barrier(self, *refs):
+        for r in refs:
+            self.parts[r].barrier = True
+
+    def isolation_errors(self):
+        """Nets joined by any part that is not a barrier part form one domain. The host
+        domain (GND) must not reach any FIELD_NETS net."""
+        parent = {}
+
+        def find(n):
+            parent.setdefault(n, n)
+            while parent[n] != n:
+                parent[n] = parent[parent[n]]
+                n = parent[n]
+            return n
+
+        for p in self.parts.values():
+            nets = [n for n in p.pins.values() if n != "NC"]
+            for n in nets:
+                find(n)
+            if p.barrier:
+                continue
+            for n in nets[1:]:
+                parent[find(n)] = find(nets[0])
+        if "GND" not in parent:
+            return []
+        host = find("GND")
+        return [f"isolation: field net {n} is DC-connected to the host GND"
+                for n in sorted(FIELD_NETS) if n in parent and find(n) == host]
 
     def functional_parts(self):
         return [p.ref for p in self.parts.values() if p.functional]
@@ -312,6 +346,14 @@ def two(kind, x, y, ref, value, package, function, net_a, net_b, vertical=True, 
     elif kind == "TVS":
         a, b = S.tvs_bidir(x, y, ref, label)
         vertical = True
+    elif kind in ("D", "Z", "SD"):
+        if pins == ("1", "2"):
+            pins = ("A", "K")
+        a, b = _diode(x, y, ref, label, vertical, kind, cathode_first=pins[0] == "K")
+    elif kind == "CP":
+        a, b = S.cap(x, y, ref, label, vertical=vertical)
+        S.text(a[0] - 12, a[1] + 12, "+", size=12, weight="bold")
+        pins = ("+", "-")
     else:
         raise ValueError(kind)
     D.connect(ref, pins[0], net_a)
@@ -327,6 +369,58 @@ def two(kind, x, y, ref, value, package, function, net_a, net_b, vertical=True, 
         if term_b:
             terminal(b, net_b, "right")
     return a, b
+
+
+def _diode(x, y, ref, val, vertical, kind, cathode_first=False):
+    """Diode between two terminals 40 px apart. kind: D (plain), SD (Schottky), Z (Zener).
+    The bar (cathode) is at the first terminal if cathode_first, else at the second."""
+    def bar_marks(bx, by, horiz):
+        # small hooks on the bar for Schottky / Zener
+        if kind == "SD":
+            if horiz:
+                S.line(bx, by - 8, bx + 4, by - 8, color=S.INK, width=1.6)
+                S.line(bx, by + 8, bx - 4, by + 8, color=S.INK, width=1.6)
+            else:
+                S.line(bx - 8, by, bx - 8, by - 4, color=S.INK, width=1.6)
+                S.line(bx + 8, by, bx + 8, by + 4, color=S.INK, width=1.6)
+        elif kind == "Z":
+            if horiz:
+                S.line(bx, by - 8, bx - 4, by - 11, color=S.INK, width=1.6)
+                S.line(bx, by + 8, bx + 4, by + 11, color=S.INK, width=1.6)
+            else:
+                S.line(bx - 8, by, bx - 11, by + 4, color=S.INK, width=1.6)
+                S.line(bx + 8, by, bx + 11, by - 4, color=S.INK, width=1.6)
+
+    if vertical:
+        S.line(x, y - 20, x, y - 8, color=S.INK)
+        S.line(x, y + 8, x, y + 20, color=S.INK)
+        if cathode_first:   # cathode on top: triangle points up
+            S.emit(f'<polygon points="{x - 8},{y + 8} {x + 8},{y + 8} {x},{y - 8}" fill="none" '
+                   f'stroke="{S.INK}" stroke-width="1.6"/>')
+            S.line(x - 8, y - 8, x + 8, y - 8, color=S.INK, width=2)
+            bar_marks(x, y - 8, False)
+        else:
+            S.emit(f'<polygon points="{x - 8},{y - 8} {x + 8},{y - 8} {x},{y + 8}" fill="none" '
+                   f'stroke="{S.INK}" stroke-width="1.6"/>')
+            S.line(x - 8, y + 8, x + 8, y + 8, color=S.INK, width=2)
+            bar_marks(x, y + 8, False)
+        S.text(x + 14, y - 2, ref, size=11, weight="bold")
+        S.text(x + 14, y + 11, val, size=10, fill=S.MUTED)
+        return (x, y - 20), (x, y + 20)
+    S.line(x - 20, y, x - 8, y, color=S.INK)
+    S.line(x + 8, y, x + 20, y, color=S.INK)
+    if cathode_first:       # cathode on the left: triangle points left
+        S.emit(f'<polygon points="{x + 8},{y - 8} {x + 8},{y + 8} {x - 8},{y}" fill="none" '
+               f'stroke="{S.INK}" stroke-width="1.6"/>')
+        S.line(x - 8, y - 8, x - 8, y + 8, color=S.INK, width=2)
+        bar_marks(x - 8, y, True)
+    else:
+        S.emit(f'<polygon points="{x - 8},{y - 8} {x - 8},{y + 8} {x + 8},{y}" fill="none" '
+               f'stroke="{S.INK}" stroke-width="1.6"/>')
+        S.line(x + 8, y - 8, x + 8, y + 8, color=S.INK, width=2)
+        bar_marks(x + 8, y, True)
+    S.text(x, y - 13, f"{ref} {val}", size=10, anchor="middle")
+    return (x - 20, y), (x + 20, y)
 
 
 def series(x, y, top, bottom, gap=110):

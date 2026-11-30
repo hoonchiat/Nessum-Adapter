@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.4 - sheet 8: Test, programming, mechanical, configuration</title>
+<title>Nessum Adapter v2.0 rev 0.5 - sheet 9: Test, programming, mechanical, configuration</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="560" height="500" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -133,7 +133,8 @@
 <circle cx="330" cy="780" r="4" fill="#1a1a1a"/>
 <text x="330" y="765" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FID3</text>
 <text x="50" y="830" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4-layer: signal / GND / +3V3 / signal. 90 Ω USB pairs, 100 Ω PHY-to-PHY pairs,</text>
-<text x="50" y="845" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">50 Ω single-ended RMII (&lt; 50 mm). Keep the isolation slot under T1 free of copper.</text>
+<text x="50" y="845" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">50 Ω single-ended RMII (&lt; 50 mm). Isolation slots under T1 and T2 free of copper;</text>
+<text x="50" y="860" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">field copper (VPRI/PGND, J5; LINE_*, J2) ≥ 2 mm from host copper (GND side).</text>
 <rect x="610" y="40" width="1040" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="622" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CONFIGURATION THE BOARD NEEDS (factory station / straps)</text>
 <text x="630" y="82" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Configuration checklist</text>
@@ -156,13 +157,13 @@
 <text x="1026" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">keep ROM default 1DFDh: SP=1, RWU=1, REF50_O=0, EPOM copper, PHY_ISO=1</text>
 <text x="636" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="826" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Power</text>
-<text x="1026" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">optional: real bMaxPower in both config descriptors (via words 03h / 14h) (R-U1)</text>
+<text x="1026" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ROM default self-powered is correct (24 V supply): nothing to write (R-U1)</text>
 <text x="636" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="826" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHY mode</text>
 <text x="1026" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">internal PHY: pin 19 strap high, NOT Reverse-RMII (R-E1)</text>
 <text x="636" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U8 CP2102N</text>
-<text x="826" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Max power</text>
-<text x="1026" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">realistic value (≤ 100 mA) (R-U1)</text>
+<text x="826" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Power mode</text>
+<text x="1026" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">self-powered (board runs from 24 V, R-U1)</text>
 <text x="636" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="826" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">GPIO.0 / GPIO.1</text>
 <text x="1026" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">push-pull, reset state high (NESSUM_RST_N) / input (INT)</text>
@@ -174,7 +175,7 @@
 <text x="1026" y="285" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10 (R15 47k up on pin 13, R14 47k down on pin 17): ports 1+2 fixed</text>
 <text x="636" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="826" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CFG_SEL</text>
-<text x="1026" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">0 (R16 10k down on pin 14): internal default; reports SELF-powered (R-U1)</text>
+<text x="1026" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">0 (R16 10k down on pin 14): internal default, self-powered — correct (R-U1)</text>
 <text x="636" y="321" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U11 LAN8720AI</text>
 <text x="826" y="321" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">nINTSEL / REGOFF</text>
 <text x="1026" y="321" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1 / 0 (R53 up / R52 down): REF_CLK In from Y2, 1.2 V reg. on (R-E6)</text>
@@ -191,57 +192,65 @@
 <text x="826" y="393" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Boot straps</text>
 <text x="1026" y="393" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">per datasheet (R65/R66, TBD)</text>
 <text x="630" y="462" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Power rails</text>
-<rect x="630" y="470" width="1020" height="132" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<rect x="630" y="470" width="1020" height="168" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
 <text x="636" y="485" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Rail</text>
 <text x="896" y="485" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Consumers</text>
 <line x1="630" y1="490" x2="1650" y2="490" stroke="#9aa4b1" stroke-width="1"/>
-<text x="636" y="503" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VBUS → VBUS_F (5 V)</text>
-<text x="896" y="503" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U5 buck, D2, U1 V_BUS, hub VBUS_DET divider, CP2102N VBUS divider</text>
-<text x="636" y="521" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3 (U5, 2 A)</text>
-<text x="896" y="521" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1, U2, U4, U7, U8, U10, U11, Y2, LEDs</text>
-<text x="636" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A / _PHY_A / _NS_A</text>
-<text x="896" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">analog supplies of U1 / U11 / U2 via FB2 / FB3 / FB4</text>
-<text x="636" y="557" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">AX_V18 (U1 V18F)</text>
-<text x="896" y="557" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1 VCCK, VCC18A, VCC18A_PLL (on-chip regulator, ≤ 150 mA)</text>
-<text x="636" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">PHY_VDDCR, HUB_CRFILT/PLLFILT</text>
-<text x="896" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">on-chip regulators of U11 / U7 (output capacitors only)</text>
-<text x="636" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8, NS_0V9</text>
-<text x="896" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM on-chip DC-DC outputs (L2/L3)</text>
-<text x="630" y="632" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Datasheets behind the pin numbers (pins-v2.csv)</text>
-<rect x="630" y="640" width="1020" height="227" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
-<text x="636" y="655" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Ref</text>
-<text x="706" y="655" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Pin numbers from</text>
-<line x1="630" y1="660" x2="1650" y2="660" stroke="#9aa4b1" stroke-width="1"/>
-<text x="636" y="672" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U1</text>
-<text x="706" y="672" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ASIX AX88772C V1.31 (2016), Table 1 + pin diagram</text>
-<text x="636" y="689" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4</text>
-<text x="706" y="689" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip 93AA/LC/C56A/B/C DS21794G, Table 3-1 (SOIC)</text>
-<text x="636" y="706" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U5</text>
-<text x="706" y="706" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI TLV62569 SLVSDG1C, Pin Functions (SOT23-5 DBV)</text>
-<text x="636" y="723" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U7</text>
-<text x="706" y="723" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip USB2422 DS00001726B, Table 2-2</text>
-<text x="636" y="740" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U8</text>
-<text x="706" y="740" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Silicon Labs CP2102N data sheet rev 1.1, Table 5.2 (QFN24)</text>
-<text x="636" y="757" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U10</text>
-<text x="706" y="757" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Winbond W25Q32JV rev G, §3.3 (SOIC 208-mil)</text>
-<text x="636" y="774" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U11</text>
-<text x="706" y="774" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip LAN8720A/LAN8720Ai DS00002165B, Figure 2-1 / Tables 2-1 to 2-7</text>
-<text x="636" y="791" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D2</text>
-<text x="706" y="791" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USBLC6-2SC6, UMW second-source sheet (ST original pin-compatible)</text>
-<text x="636" y="808" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Y2</text>
-<text x="706" y="808" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)</text>
-<text x="636" y="825" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L4</text>
-<text x="706" y="825" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
-<text x="636" y="842" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D3</text>
-<text x="706" y="842" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 3-electrode SMD GDT (confirm with the chosen part)</text>
-<text x="636" y="859" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U2</text>
-<text x="706" y="859" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">none: MLKHN2601DM pinout under NDA (functional symbol)</text>
+<text x="636" y="503" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">24 V AC/DC → VPRI (field)</text>
+<text x="896" y="503" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">J5 → F2 → L5/L6 → D10–D13 → C80: U12 LM5180 only (isolated by T2)</text>
+<text x="636" y="521" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+5V (U12, isolated)</text>
+<text x="896" y="521" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U5 buck (and D18 bench option from VBUS, DNP)</text>
+<text x="636" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VBUS (sense only)</text>
+<text x="896" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">D2, U1 V_BUS, hub VBUS_DET divider, CP2102N VBUS divider (~0.2 mA)</text>
+<text x="636" y="557" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3 (U5, 2 A)</text>
+<text x="896" y="557" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1, U2, U4, U7, U8, U10, U11, Y2, LEDs</text>
+<text x="636" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A / _PHY_A / _NS_A</text>
+<text x="896" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">analog supplies of U1 / U11 / U2 via FB2 / FB3 / FB4</text>
+<text x="636" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">AX_V18 (U1 V18F)</text>
+<text x="896" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1 VCCK, VCC18A, VCC18A_PLL (on-chip regulator, ≤ 150 mA)</text>
+<text x="636" y="611" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">PHY_VDDCR, HUB_CRFILT/PLLFILT</text>
+<text x="896" y="611" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">on-chip regulators of U11 / U7 (output capacitors only)</text>
+<text x="636" y="629" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8, NS_0V9</text>
+<text x="896" y="629" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM on-chip DC-DC outputs (L2/L3)</text>
+<text x="630" y="672" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Datasheets behind the pin numbers (pins-v2.csv)</text>
+<rect x="630" y="680" width="1020" height="261" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<text x="636" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Ref</text>
+<text x="706" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Pin numbers from</text>
+<line x1="630" y1="700" x2="1650" y2="700" stroke="#9aa4b1" stroke-width="1"/>
+<text x="636" y="712" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U1</text>
+<text x="706" y="712" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ASIX AX88772C V1.31 (2016), Table 1 + pin diagram</text>
+<text x="636" y="729" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4</text>
+<text x="706" y="729" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip 93AA/LC/C56A/B/C DS21794G, Table 3-1 (SOIC)</text>
+<text x="636" y="746" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U5</text>
+<text x="706" y="746" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI TLV62569 SLVSDG1C, Pin Functions (SOT23-5 DBV)</text>
+<text x="636" y="763" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U7</text>
+<text x="706" y="763" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip USB2422 DS00001726B, Table 2-2</text>
+<text x="636" y="780" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U8</text>
+<text x="706" y="780" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Silicon Labs CP2102N data sheet rev 1.1, Table 5.2 (QFN24)</text>
+<text x="636" y="797" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U10</text>
+<text x="706" y="797" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Winbond W25Q32JV rev G, §3.3 (SOIC 208-mil)</text>
+<text x="636" y="814" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U12</text>
+<text x="706" y="814" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)</text>
+<text x="636" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U11</text>
+<text x="706" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip LAN8720A/LAN8720Ai DS00002165B, Figure 2-1 / Tables 2-1 to 2-7</text>
+<text x="636" y="848" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D2</text>
+<text x="706" y="848" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USBLC6-2SC6, UMW second-source sheet (ST original pin-compatible)</text>
+<text x="636" y="865" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Y2</text>
+<text x="706" y="865" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)</text>
+<text x="636" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L4</text>
+<text x="706" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
+<text x="636" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D3</text>
+<text x="706" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 3-electrode SMD GDT (confirm with the chosen part)</text>
+<text x="636" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U2</text>
+<text x="706" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">none: MLKHN2601DM pinout under NDA (functional symbol)</text>
+<text x="636" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">T2</text>
+<text x="706" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable</text>
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. J3: program U10 in circuit with NESSUM_RST_N held low, or fit pre-programmed flash.</text>
 <text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. J4 (DNP): MLKHN2601DM UART1 + JTAG for engineering units only. JTAG must be disabled/locked in</text>
 <text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   production if the IC supports it (key protection, M2).</text>
-<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. H1/H2 bond CHASSIS (USB shield, GDT) to the enclosure; H3/H4 NPTH.</text>
+<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. H1/H2 bond CHASSIS (USB shield, GDT) to the enclosure; H3/H4 NPTH. PGND is never bonded to CHASSIS.</text>
 <text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. The configuration checklist is what the factory station must write and verify per unit.</text>
 <text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. pins-v2.csv lists every IC pin: number, datasheet name, net, and the datasheet it came from.</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
@@ -250,10 +259,10 @@
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.4 — Test, programming, mechanical, configuration</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · hub + AX88772C + LAN8720A + CP2102N</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.5 — Test, programming, mechanical, configuration</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
-<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 8 / 8</text>
+<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 9 / 9</text>
 <text x="1404" y="1154" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Not for layout</text>
 </svg>

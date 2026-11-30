@@ -9,8 +9,10 @@ wiring: an **RS-485 twisted pair** or a **low-power 24 V AC/DC cable**.
 > **Rev 0.3** applies the [assumption review](docs/v2/REVIEW.md): the AX88772C uses its
 > internal PHY, linked PHY-to-PHY to a LAN8720AI RMII PHY. Reverse-RMII does not work with
 > the in-kernel driver. **Rev 0.4** adds datasheet pin numbers to every IC except the
-> MLKHN2601DM (NDA), with the fixes the datasheets called for. The full **8-sheet
-> schematic set** is in [`hardware/v2/`](hardware/v2/) ([PDF](hardware/v2/schematic-v2.pdf)). The MLKHN2601DM is
+> MLKHN2601DM (NDA), with the fixes the datasheets called for. **Rev 0.5** powers the
+> adapter from an **external 24 V AC or DC supply** through an isolated flyback; USB VBUS
+> is only sensed. The full **9-sheet schematic set** is in [`hardware/v2/`](hardware/v2/)
+> ([PDF](hardware/v2/schematic-v2.pdf)). The MLKHN2601DM is
 > Gen4-BPL Nessum, IEEE 1901-2020, Multihop, 800 Ω RX for daisy-chained wiring, QFN64,
 > single 3.3 V, 0.27 W. MegaChips' product brief confirms the RMII MAC + UART datapath.
 > New on the board: a 2–4 MB SPI flash for the IC's firmware; no external line driver.
@@ -85,13 +87,14 @@ recorded in the [spec §2](docs/SPECIFICATION.md#2-assumptions--clarifications):
 
 ## Schematic
 
-**v2.0 rev 0.4:** 8 sheets in [`hardware/v2/sheets/`](hardware/v2/sheets/) (all in one
+**v2.0 rev 0.5:** 9 sheets in [`hardware/v2/sheets/`](hardware/v2/sheets/) (all in one
 [PDF](hardware/v2/schematic-v2.pdf)), with BOM [`bom-v2.csv`](hardware/v2/bom-v2.csv),
 netlist [`netlist-v2.csv`](hardware/v2/netlist-v2.csv) and pin table
 [`pins-v2.csv`](hardware/v2/pins-v2.csv). Every IC except the MLKHN2601DM (NDA) carries
 datasheet pin numbers. They are generated from one model by
 [`hardware/v2/gen_board.py`](hardware/v2/gen_board.py), with an electrical-rule check on
-every run, including pin coverage. Review of all assumptions: [`docs/v2/REVIEW.md`](docs/v2/REVIEW.md).
+every run, including pin coverage and the isolation barrier (24 V input and line vs. host
+ground). Review of all assumptions: [`docs/v2/REVIEW.md`](docs/v2/REVIEW.md).
 
 [![v2.0 overview sheet](docs/images/schematic-v2.png)](hardware/v2/sheets/sheet1-overview.svg)
 
@@ -138,8 +141,8 @@ confirmed the tools only run with `--engineering`. See
 | Path | Contents |
 |---|---|
 | [`docs/v2/SPECIFICATION.md`](docs/v2/SPECIFICATION.md) | **v2.0**: changes from v1, MLKHN2601DM facts, assumptions, questions for MegaChips, plan |
-| [`docs/v2/REVIEW.md`](docs/v2/REVIEW.md) | **v2.0** review of every assumption: evidence, fixes applied in rev 0.3 and 0.4, open items |
-| [`hardware/v2/`](hardware/v2/) | **v2.0** 8-sheet schematic set, PDF, BOM, netlist, pin table (`gen_board.py`, `netlib.py`) |
+| [`docs/v2/REVIEW.md`](docs/v2/REVIEW.md) | **v2.0** review of every assumption: evidence, fixes applied in rev 0.3–0.5, open items |
+| [`hardware/v2/`](hardware/v2/) | **v2.0** 9-sheet schematic set, PDF, BOM, netlist, pin table (`gen_board.py`, `netlib.py`) |
 | [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md) | v1: requirements, architecture (option C), IC selection, line interface, USB definition, open questions, plan |
 | [`docs/ALTERNATIVES.md`](docs/ALTERNATIVES.md) | Options A / B / C compared: drivers, link state, key and MAC lock, factory flow, Socionext decision questions |
 | [`hardware/options/`](hardware/options/) | **Option C** (selected) and option B schematics (`gen_options.py`) and BOMs |
