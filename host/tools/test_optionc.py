@@ -155,6 +155,23 @@ class ProgramTest(Base):
         self.assertIn("S4", msg)
         self.assertEqual(self.unit_rows(), [])
 
+    def test_mlkhn2601_pending_fails_before_reserving(self):
+        rc, msg, res = self.program(backend=self.backend(nessum_factory=optionc.Mlkhn2601Uart))
+        self.assertEqual((rc, res["outcome"]), (2, "error"))
+        self.assertIn("MLKHN2601DM", msg)
+        self.assertIn("M4", msg)
+        self.assertEqual(self.unit_rows(), [])
+
+    def test_hw_version_selects_nessum_ic(self):
+        self.assertIs(optionc.BackendC(sysfs=self.sys.root).nessum_factory, optionc.Mlkhn2601Uart)  # v2 default
+        self.assertIs(optionc.BackendC(sysfs=self.sys.root, hw="v1").nessum_factory, optionc.Sc1320aUart)
+        with self.assertRaises(ValueError):
+            optionc.BackendC(sysfs=self.sys.root, hw="v3")
+        p = fp.argparse.ArgumentParser()
+        fp.add_backend_args(p)
+        self.assertEqual(p.parse_args([]).hw, "v2")
+        self.assertIs(fp.make_backend(p.parse_args(["--hw", "v1"])).nessum_factory, optionc.Sc1320aUart)
+
     def test_key_verify_failure_retires_address(self):
         self.chips["/dev/ttyUSB0"] = {"corrupt_key": True}
         rc, msg, res = self.program()

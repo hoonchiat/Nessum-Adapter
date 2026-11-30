@@ -372,7 +372,7 @@ def print_label(log, printer, serial, needs_verify, size=(50, 25), title="Nessum
 def make_backend(args):
     if args.backend == "a":
         return BackendA(args.device)
-    return optionc.BackendC(sysfs=args.sysfs, engineering=args.engineering)
+    return optionc.BackendC(sysfs=args.sysfs, engineering=args.engineering, hw=args.hw)
 
 
 def add_backend_args(p):
@@ -380,6 +380,9 @@ def add_backend_args(p):
                    help="c = hub + AX88772C + CP2102N (selected design, default); a = RT1062 MCU")
     p.add_argument("-d", "--device", default=os.environ.get("NESSUM_DEVICE", nessumctl.DEFAULT_DEVICE),
                    help="option A: the MCU console tty")
+    p.add_argument("--hw", choices=sorted(optionc.NESSUM_ICS), default=optionc.HW_DEFAULT,
+                   help="option C hardware version: v1 = Socionext SC1320A, v2 = MegaChips MLKHN2601DM "
+                        f"(default {optionc.HW_DEFAULT})")
     p.add_argument("--engineering", action="store_true",
                    help="option C: allow the not-yet-verified AX88772C EEPROM layout (engineering units)")
     p.add_argument("--sysfs", default="/sys", help=argparse.SUPPRESS)

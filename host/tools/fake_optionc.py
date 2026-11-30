@@ -2,7 +2,8 @@
 
 FakeSysfs builds a /sys-like tree (USB devices under a hub, the asix net interface,
 the cp210x tty) in a temporary directory. FakeEeprom is the AX88772C's 93C56.
-FakeNessumIc stands in for the SC1320A until its command set is known.
+FakeNessumIc stands in for the Nessum IC (SC1320A on v1, MLKHN2601DM on v2) until
+its command set is known.
 """
 
 import os
@@ -80,7 +81,7 @@ class FakeEeprom:
 
 
 class FakeNessumIc(optionc.NessumIc):
-    """SC1320A stand-in; `chip` is a dict so state survives re-opening the port."""
+    """Nessum IC stand-in; `chip` is a dict so state survives re-opening the port."""
 
     def __init__(self, chip):
         self.chip = chip
@@ -95,7 +96,7 @@ class FakeNessumIc(optionc.NessumIc):
 
     def set_key(self, key):
         if self.chip["locked"]:
-            raise optionc.UnitError("SC1320A is locked")
+            raise optionc.UnitError("Nessum IC is locked")
         self.chip["key"] = key if not self.chip.get("corrupt_key") else b"\x00" * len(key)
 
     def key_matches(self, key):

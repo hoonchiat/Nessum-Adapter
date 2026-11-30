@@ -3,6 +3,10 @@
 **Document status:** Draft v0.6 (**option C selected**: USB hub + AX88772C + CP2102N, no microcontroller)
 **Last updated:** 2026-09-30
 
+> **Superseded for the Nessum IC by [v2.0](v2/SPECIFICATION.md)**, which keeps this
+> option C design and uses the MegaChips MLKHN2601DM instead of the SC1320A. Everything
+> here not about the Nessum IC still applies to v2.0.
+
 ---
 
 ## 1. Purpose

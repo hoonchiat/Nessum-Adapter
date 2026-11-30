@@ -1,4 +1,7 @@
-"""Option C device backend: USB2422 hub + AX88772C + CP2102N + SC1320A.
+"""Option C device backend: USB2422 hub + AX88772C + CP2102N + Nessum IC.
+
+The Nessum IC is the Socionext SC1320A on v1 hardware and the MegaChips MLKHN2601DM
+on v2.0 (docs/v2/SPECIFICATION.md); select it with ``--hw v1|v2`` (default v2).
 
 Used by factory_program.py and factory_ui.py with ``--backend c``. Pieces:
 
@@ -13,9 +16,9 @@ Used by factory_program.py and factory_ui.py with ``--backend c``. Pieces:
   **LAYOUT_VERIFIED is False**: the offsets must be confirmed against the AX88772C
   datasheet before production. Until then the factory tools refuse to run unless
   ``--engineering`` is given.
-* NessumIc / Sc1320aUart: the SC1320A key and lock operations over the CP2102N.
-  **The SC1320A UART command set is not available yet** (spec §9 S4), so
-  Sc1320aUart raises a clear error before any address is reserved.
+* NessumIc / Sc1320aUart / Mlkhn2601Uart: the Nessum IC's key and lock operations
+  over the CP2102N. **Neither command set is available yet** (v1 spec §9 S4; v2 spec
+  M4), so both raise a clear error before any address is reserved.
 * OptionCUnit: the per-unit operations factory_program.program_unit() drives.
 """
 
@@ -42,6 +45,8 @@ LAYOUT_VERIFIED = False
 
 SC1320A_PENDING = ("SC1320A UART command set not available yet (spec §9 S4): implement "
                    "Sc1320aUart in host/tools/optionc.py once Socionext provides it")
+MLKHN2601_PENDING = ("MLKHN2601DM UART command set not available yet (docs/v2/SPECIFICATION.md M4): "
+                     "implement Mlkhn2601Uart in host/tools/optionc.py once MegaChips provides it")
 
 
 class NotReady(RuntimeError):
@@ -195,12 +200,12 @@ class Ax88772cEeprom:
                             f"{bytes(got).hex()} != {want.hex()}")
 
 
-# ---------------------------------------------------------------- SC1320A
+# ---------------------------------------------------------------- Nessum IC
 class NessumIc:
     """Operations the factory needs from the Nessum IC. The key is never read back.
 
     key_matches() must verify the key WITHOUT reading it back: a fingerprint or
-    challenge command if the SC1320A offers one, or otherwise a functional test (for
+    challenge command if the IC offers one, or otherwise a functional test (for
     example the unit joining a golden node on the station that holds the common key).
     """
 
@@ -233,6 +238,24 @@ class Sc1320aUart(NessumIc):
         raise NotReady(SC1320A_PENDING)
 
     version = is_locked = set_key = key_matches = lock = _pending
+
+
+class Mlkhn2601Uart(NessumIc):
+    """MegaChips MLKHN2601DM (v2.0) over /dev/ttyUSB* (CP2102N). Waiting for the
+    command set (v2 spec M4); the UART itself is an assumption (A1)."""
+
+    def __init__(self, tty):
+        self.tty = tty
+
+    def _pending(self, *args):
+        raise NotReady(MLKHN2601_PENDING)
+
+    version = is_locked = set_key = key_matches = lock = _pending
+
+
+# Hardware version -> the Nessum IC on that board.
+NESSUM_ICS = {"v1": Sc1320aUart, "v2": Mlkhn2601Uart}
+HW_DEFAULT = "v2"
 
 
 # ---------------------------------------------------------------- per-unit operations
@@ -270,7 +293,7 @@ class OptionCUnit:
     def lock(self):
         self.nessum.lock()
         if not self.nessum.is_locked():
-            raise UnitError("SC1320A lock did not take effect")
+            raise UnitError("Nessum IC lock did not take effect")
 
     def finish(self):
         return "unplug and replug the adapter to apply and verify the MAC"
@@ -285,11 +308,14 @@ class BackendC:
     name = "c"
 
     def __init__(self, sysfs="/sys", engineering=False, eeprom_factory=EthtoolEeprom,
-                 nessum_factory=Sc1320aUart):
+                 nessum_factory=None, hw=HW_DEFAULT):
+        if hw not in NESSUM_ICS:
+            raise ValueError(f"unknown hardware version {hw!r} (choose from {', '.join(NESSUM_ICS)})")
         self.sysfs = sysfs
         self.engineering = engineering
+        self.hw = hw
         self.eeprom_factory = eeprom_factory
-        self.nessum_factory = nessum_factory
+        self.nessum_factory = nessum_factory or NESSUM_ICS[hw]
 
     def warnings(self):
         w = []

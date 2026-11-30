@@ -255,6 +255,7 @@ class Station:
             run = dict(self.run) if self.run else None
             st = {
                 "station": {"device": self.backend.describe(), "backend": self.backend.name,
+                            "hw": getattr(self.backend, "hw", None),
                             "present": self.present(), "key_fp": self.key_fp,
                             "log": os.path.abspath(self.log), "auto": self.auto, "busy": self.busy,
                             "lock_units": self.lock_units, "warnings": self.backend.warnings(),

@@ -326,7 +326,7 @@ function render(s) {
   $("devText").textContent = st.present ? "Adapter connected" : "No adapter";
   $("keyFp").textContent = st.key_fp;
   $("nolock").hidden = st.lock_units;
-  $("backend").textContent = (st.backend || "?").toUpperCase();
+  $("backend").textContent = (st.backend || "?").toUpperCase() + (st.hw ? " · hw " + st.hw : "");
   $("printerName").textContent = st.printer;
   $("autoPrintSw").checked = st.auto_print;
   const warns = $("warns"); warns.replaceChildren();
