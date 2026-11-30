@@ -19,14 +19,6 @@ from schlib import *  # noqa: F401,F403
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# The Nessum IC on the sheet. v1 uses the SC1320A; hardware/v2/gen_v2.py passes its own.
-SC1320A = {
-    "short": "SC1320A",
-    "name": "Socionext SC1320A",
-    "pin_note": "pin names are placeholders until the SC1320A datasheet",
-    "supply": "SC1320A: single +3V3",
-}
-
 
 def decoupling(groups):
     dx = 800
@@ -50,8 +42,8 @@ def crystal(x, y, ref, val, left_net, right_net):
         gnd(*cb)
 
 
-def bridge_and_nessum(option, nessum=SC1320A):
-    """AX88772C (U1) and the Nessum IC (U2) with the Reverse-RMII bus between them."""
+def bridge_and_nessum(option):
+    """AX88772C (U1) and SC1320A (U2) with the Reverse-RMII bus between them."""
     usb_p, usb_n = ("USB_DP", "USB_DN") if option == "B" else ("HUB_D1_DP", "HUB_D1_DN")
     u1_left = ["USB_DP", "USB_DM", "", "EECS", "EECK", "EEDI", "EEDO", "", "XTAL_IN", "XTAL_OUT",
                "", "RESET_N", "", "LED (activity)"]
@@ -73,7 +65,8 @@ def bridge_and_nessum(option, nessum=SC1320A):
                "RMII_TX_EN", "", "", "UART_RXD", "UART_TXD", "", "RESET_N", "INT / GPIO"]
     u2_right = ["AFE_TXP", "AFE_TXN", "", "AFE_RXP", "AFE_RXN", "", "", "", "", "",
                 "XTAL_IN", "XTAL_OUT"]
-    u2, u2h = ic(760, 470, 200, "U2", nessum["name"], u2_left, u2_right, bottom_note=nessum["pin_note"])
+    u2, u2h = ic(760, 470, 200, "U2", "Socionext SC1320A", u2_left, u2_right,
+                 bottom_note="pin names are placeholders until the SC1320A datasheet")
     pwr(760 + 200 - 14, 470, "+3V3")
     gnd(860, 470 + u2h)
     # Reverse-RMII: the bridge is the PHY side, so signals connect by name (no crossover).
@@ -90,8 +83,7 @@ def bridge_and_nessum(option, nessum=SC1320A):
     netlabel(*u2["UART_TXD"], "NESSUM_UART_TX", side="left")
     netlabel(*u2["RESET_N"], "NESSUM_RST_N", side="left")
     netlabel(*u2["INT / GPIO"], "NESSUM_INT", side="left")
-    y3a, y3b = xtal(u2["XTAL_IN"][0] + 40, (u2["XTAL_IN"][1] + u2["XTAL_OUT"][1]) / 2, "Y3",
-                    nessum.get("xtal", "per datasheet"))
+    y3a, y3b = xtal(u2["XTAL_IN"][0] + 40, (u2["XTAL_IN"][1] + u2["XTAL_OUT"][1]) / 2, "Y3", "per datasheet")
     wire(u2["XTAL_IN"], (u2["XTAL_IN"][0] + 10, u2["XTAL_IN"][1]), (u2["XTAL_IN"][0] + 10, y3a[1]), y3a)
     wire(u2["XTAL_OUT"], (y3b[0] + 6, u2["XTAL_OUT"][1]), (y3b[0] + 6, y3b[1]), y3b)
     return u1, u2
@@ -123,13 +115,9 @@ def test_pads(x, y, nets, title="J3", name="factory test pads"):
     return j
 
 
-def sheet(option, nessum=SC1320A, title=None, heading=None, subheading=None, notes=None, extras=None,
-          out=None, generator="gen_options.py", date="2026-09-30"):
-    """Draw option B or C. v2 (hardware/v2/gen_v2.py) reuses option C with its own Nessum IC,
-    titles, notes, an `extras(u1, u2)` hook for additional parts, output path and date."""
-    nic = nessum["short"]
-    title = title or {"B": "USB 2.0 to Nessum adapter - option B (AX88772C, key via factory fixture)",
-                      "C": "USB 2.0 to Nessum adapter - option C (hub + AX88772C + CP2102N)"}[option]
+def sheet(option):
+    title = {"B": "USB 2.0 to Nessum adapter - option B (AX88772C, key via factory fixture)",
+             "C": "USB 2.0 to Nessum adapter - option C (hub + AX88772C + CP2102N)"}[option]
     begin(title)
     section(30, 40, 700, 350, "USB-C · PROTECTION · 3V3 POWER")
     section(760, 40, 890, 350, "3V3 DISTRIBUTION · CLOCKS · DECOUPLING")
@@ -142,18 +130,18 @@ def sheet(option, nessum=SC1320A, title=None, heading=None, subheading=None, not
         text(1098, 1008, "USB HUB · USB-UART · EEPROM", size=12, weight="bold", fill=MUTED, anchor="end")
 
     draw_usb_power("USB 2.0 bus-powered: ≤ 500 mA @ 5 V. Load estimate TBD from the "
-                   + (f"AX88772C / {nic}" if option == "B" else f"hub / AX88772C / CP2102N / {nic}")
+                   + ("AX88772C / SC1320A" if option == "B" else "hub / AX88772C / CP2102N / SC1320A")
                    + " datasheets.")
 
     # ---- 3V3 distribution / clocks
-    groups = [("C10–C15", "U1 AX88772C", "per datasheet"), ("C20–C27", f"U2 {nic}", "per datasheet"),
+    groups = [("C10–C15", "U1 AX88772C", "per datasheet"), ("C20–C27", "U2 SC1320A", "per datasheet"),
               ("C32", "U4 EEPROM", "100nF")]
     if option == "C":
         groups += [("C40–C44", "U7 USB hub", "per datasheet"), ("C50–C51", "U8 CP2102N", "100nF + 1µF")]
     decoupling(groups)
     box(810, 250, 250, 118, "Core supplies", ["AX88772C" + (" / hub" if option == "C" else "")
                                               + ": internal regulator", "or external LDO per datasheet",
-                                              nessum["supply"], "CP2102N: internal oscillator" if option == "C"
+                                              "SC1320A: single +3V3", "CP2102N: internal oscillator" if option == "C"
                                               else "no MCU, no firmware"])
     crystal(1160, 300, "Y1", "per AX88772C", "AX_XI", "AX_XO")
     rect(1390, 262, 90, 70, fill="#fff", width=1.6, rx=4, dash="5 4")
@@ -162,15 +150,11 @@ def sheet(option, nessum=SC1320A, title=None, heading=None, subheading=None, not
     text(1435, 314, "(DNP option)", size=10, anchor="middle", fill=MUTED)
     wire((1480, 297), (1500, 297))
     netlabel(1500, 297, "RMII_REF_CLK", side="right")
-    if len(nic) <= 8:
-        text(1390, 352, f"Fit only if neither the AX88772C nor the {nic}", size=10, fill=MUTED)
-        text(1390, 366, "sources the 50 MHz RMII reference clock.", size=10, fill=MUTED)
-    else:  # longer part number: keep inside the sheet
-        text(1390, 352, "Fit only if neither the AX88772C nor the", size=10, fill=MUTED)
-        text(1390, 366, f"{nic} sources the RMII 50 MHz clock.", size=10, fill=MUTED)
+    text(1390, 352, "Fit only if neither the AX88772C nor the SC1320A", size=10, fill=MUTED)
+    text(1390, 366, "sources the 50 MHz RMII reference clock.", size=10, fill=MUTED)
 
     # ---- bridge + Nessum IC
-    u1, u2 = bridge_and_nessum(option, nessum)
+    u1, u2 = bridge_and_nessum(option)
     text(650, 900, "Linux: asix driver → eth2. Carrier is always up (no PHY link);",
          size=10, anchor="middle", fill=MUTED)
     text(650, 914, "the Nessum link state is " + ("not visible to the host." if option == "B"
@@ -189,10 +173,10 @@ def sheet(option, nessum=SC1320A, title=None, heading=None, subheading=None, not
         eeprom(190, 1040)
         test_pads(1000, 1026, ["NESSUM_UART_TX", "NESSUM_UART_RX", "NESSUM_RST_N", "+3V3", "GND"])
         text(500, 1030, "Fixture (pogo pins + USB-UART on the fixture):", size=10, fill=INK, weight="bold")
-        for i, s in enumerate([f"• loads the network key into the {nic} over its UART",
+        for i, s in enumerate(["• loads the network key into the SC1320A over its UART",
                                "• MAC is written into U4 over USB (ASIX SROM tool)",
                                "• in the field these pads are unconnected:",
-                               f"  the host has no path to the {nic} UART",
+                               "  the host has no path to the SC1320A UART",
                                "NESSUM_RST_N: 10k pull-up; NESSUM_INT: n.c.",
                                "LED_ACT → D4 + R16 1k (activity, not Nessum link)"]):
             text(510, 1048 + i * 15, s, size=10, fill=MUTED)
@@ -221,25 +205,22 @@ def sheet(option, nessum=SC1320A, title=None, heading=None, subheading=None, not
 
     # ---- notes + title
     common = ["1. Rev 0 = architecture schematic: every part and net, no pin numbers.",
-              f"2. {nic} / AX88772C / hub pin names are functional; exact names per datasheets.",
+              "2. SC1320A / AX88772C / hub pin names are functional; exact names per datasheets.",
               "3. Reverse-RMII: AX88772C is the PHY side, so RMII nets connect by name.",
               "4. MAC in U4 (93C56/66): no write-protect pin on supported parts → root can change it."]
     if option == "B":
-        default_notes = common + [f"5. Key lock depends ENTIRELY on the {nic} (see docs/ALTERNATIVES.md).",
+        notes = common + ["5. Key lock depends ENTIRELY on the SC1320A (see docs/ALTERNATIVES.md).",
                           "6. No firmware to write: AX88772C is fixed-function (asix driver)."]
     else:
-        default_notes = common + [f"5. Host can reach the {nic} UART: key lock must be enforced by the {nic}.",
+        notes = common + ["5. Host can reach the SC1320A UART: key lock must be enforced by the SC1320A.",
                           "6. R22/R23 (0Ω): remove to cut host access to the UART if it cannot be locked."]
-    if extras:
-        extras(u1, u2)
-    draw_notes(notes or default_notes)
-    draw_title_block(heading or {"B": "Option B — AX88772C, key via factory fixture (rev 0)",
-                                 "C": "Option C — USB hub + AX88772C + CP2102N (rev 0)"}[option],
-                     subheading or f"Host: TI AM62x (eth2) · no MCU · Nessum: {nic} · see docs/ALTERNATIVES.md",
-                     generator, date)
-    path = out or os.path.join(HERE, "options", f"schematic-option-{option.lower()}.svg")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    save(path)
+    draw_notes(notes)
+    draw_title_block({"B": "Option B — AX88772C, key via factory fixture (rev 0)",
+                      "C": "Option C — USB hub + AX88772C + CP2102N (rev 0)"}[option],
+                     "Host: TI AM62x (eth2) · no MCU · Nessum: SC1320A · see docs/ALTERNATIVES.md",
+                     "gen_options.py")
+    os.makedirs(os.path.join(HERE, "options"), exist_ok=True)
+    save(os.path.join(HERE, "options", f"schematic-option-{option.lower()}.svg"))
 
 
 if __name__ == "__main__":

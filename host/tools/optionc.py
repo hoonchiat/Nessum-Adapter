@@ -36,10 +36,13 @@ CP2102N_ID = ("10c4", "ea60")
 
 # ---------------------------------------------------------------- TBD from datasheets
 # AX88772C EEPROM (93C56/93C66, x16): byte offset of the 6-byte node ID (MAC).
-# Placeholder from the AX88772-family EEPROM map (words 04h-06h) - VERIFY against the
-# AX88772C datasheet, including byte order within each 16-bit word and whether a
-# checksum word must be updated. The post-replug check in the station (the MAC the
-# kernel reports after re-enumeration) catches a wrong layout either way.
+# Words 04h-06h = byte offset 0x08, bytes in order: this is where the in-kernel asix
+# driver itself reads the MAC for 0b95:772b (FLAG_EEPROM_MAC, Linux 6.1/6.6), and
+# ethtool's EEPROM access maps word i to bytes 2i, 2i+1 (docs/v2/REVIEW.md R-E5).
+# Still to confirm against the AX88772C datasheet: whether a checksum word must be
+# updated, and where the bMaxPower field is (must be <= 100 mA behind the on-board
+# bus-powered hub, R-U1). The post-replug check in the station (the MAC the kernel
+# reports after re-enumeration) catches a wrong layout either way.
 LAYOUT = {"mac_offset": 0x08, "mac_byte_order": "as-is"}
 LAYOUT_VERIFIED = False
 

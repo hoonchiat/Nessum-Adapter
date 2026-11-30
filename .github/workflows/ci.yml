@@ -33,12 +33,13 @@ jobs:
           sh -n host/linux/check-adapter.sh
           sh -n host/linux/options-bc/nessum-udev-id
           sh -n firmware/platform/rt1062/check/fetch-deps.sh
+          sh -n hardware/v2/make_pdf.sh
 
       - name: Schematic SVGs are up to date with their generators
         run: |
           python3 hardware/gen_schematic.py
           python3 hardware/gen_options.py
-          python3 hardware/v2/gen_v2.py
+          python3 hardware/v2/gen_board.py   # also runs the ERC (fails on errors)
           git diff --exit-code hardware/
 
   firmware-arm:

@@ -27,6 +27,8 @@ C  AM62x ─USB─► USB2422 hub ─┬─► AX88772C ──Reverse-RMII──
 
 **How the parts connect**
 
+> **Correction (2026-11-30, [v2 review R-E1](v2/REVIEW.md)):** the in-kernel `asix` driver (Linux 6.1/6.6) needs a real PHY on the AX88772C's MDIO bus and takes the carrier from it. Reverse-RMII MAC-to-MAC as described here therefore does **not** give a working `eth2`. v2.0 uses the AX88772C's internal PHY, linked PHY-to-PHY to an RMII PHY in front of the Nessum IC. Statements below about Reverse-RMII and "carrier always up" are kept as history.
+
 - **AX88772C Reverse-RMII:** the AX88772C's MFA/MFB bus can be strapped as a
   "Reverse-RMII" port. The AX88772C then acts as the *PHY side*, which gives a glueless
   MAC-to-MAC link to the SC1320A's RMII MAC. Because the bridge is the PHY side, the

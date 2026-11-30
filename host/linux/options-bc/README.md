@@ -19,7 +19,10 @@ driver and our own VID:PID).
 Differences the host software will see:
 
 - `ethtool -i eth2` reports driver `asix`.
-- **Carrier is always up at 100 Mbit/s full duplex.** Reverse-RMII has no PHY link, so
+- **Correction ([v2 review R-E1](../../../docs/v2/REVIEW.md)):** with Reverse-RMII the in-kernel
+  `asix` driver finds no PHY, so `eth2` does not come up. The v2.0 board uses the AX88772C's
+  internal PHY (PHY-to-PHY link); there the carrier follows that on-board link.
+- *(v1 text)* **Carrier is always up at 100 Mbit/s full duplex.** Reverse-RMII has no PHY link, so
   Linux cannot see whether the adapter has joined a Nessum network. Option C can read
   the real state over `/dev/nessum-mgmt` (SC1320A command set TBD). Option B cannot.
 - The MAC can be changed by root (`ethtool -E` on the asix EEPROM, or `ip link set

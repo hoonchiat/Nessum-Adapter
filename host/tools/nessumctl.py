@@ -28,7 +28,7 @@ DEFAULT_DEVICE = "/dev/nessum-mgmt"
 TIMEOUT_S = 3.0
 EXIT_ERR_DEVICE = 2
 EXIT_ERR_PROTOCOL = 3
-NKEY_LEN = 16  # bytes; AES-128 assumed - confirm against the SC1320A security spec
+NKEY_LEN = 16  # bytes; AES-128 (confirmed for the v2 MLKHN2601DM by its brief; SC1320A unconfirmed)
 
 
 class MacError(ValueError):

@@ -17,7 +17,7 @@ import threading
 import tty
 
 DEFAULT_MAC = "00:1e:c0:12:34:56"  # the 24AA02E48 EUI-48
-NKEY_LEN = 16  # bytes; AES-128 assumed - confirm against the SC1320A security spec
+NKEY_LEN = 16  # bytes; AES-128 (confirmed for the v2 MLKHN2601DM by its brief; SC1320A unconfirmed)
 # Nessum IC commands still allowed through NESSUM after the factory lock (read-only).
 # Placeholder list until the SC1320A command set is known.
 NESSUM_READONLY = {"STATUS", "STATS", "VERSION", "PEERS"}

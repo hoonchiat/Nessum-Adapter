@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
+<title>Nessum Adapter v2.0 rev 0.3 - sheet 7: Test, programming, mechanical, configuration</title>
+<rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="30" y="40" width="560" height="500" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="42" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PROGRAMMING / DEBUG PADS · TEST POINTS</text>
+<rect x="120" y="100" width="79" height="166" rx="3" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="2"/>
+<text x="159.5" y="78" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">J3</text>
+<text x="159.5" y="93" font-size="11" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SPI flash programming pads</text>
+<line x1="199" y1="118" x2="221" y2="118" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="122" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1  +3V3</text>
+<polygon points="221,118 229,109 265.8,109 265.8,127 229,127" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="233" y="122" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="199" y1="140" x2="221" y2="140" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="144" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2  GND</text>
+<polygon points="221,140 229,131 258.6,131 258.6,149 229,149" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="233" y="144" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
+<line x1="199" y1="162" x2="221" y2="162" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="166" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3  CS#</text>
+<polygon points="221,162 229,153 287.4,153 287.4,171 229,171" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="166" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">FL_CS_N</text>
+<line x1="199" y1="184" x2="221" y2="184" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="188" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4  CLK</text>
+<polygon points="221,184 229,175 280.2,175 280.2,193 229,193" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="188" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">FL_SCK</text>
+<line x1="199" y1="206" x2="221" y2="206" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="210" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5  MOSI</text>
+<polygon points="221,206 229,197 287.4,197 287.4,215 229,215" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="210" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">FL_MOSI</text>
+<line x1="199" y1="228" x2="221" y2="228" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="232" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6  MISO</text>
+<polygon points="221,228 229,219 287.4,219 287.4,237 229,237" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="232" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">FL_MISO</text>
+<line x1="199" y1="250" x2="221" y2="250" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="254" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">7  RESET#</text>
+<polygon points="221,250 229,241 323.4,241 323.4,259 229,259" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="254" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_RST_N</text>
+<rect x="120" y="320" width="79" height="188" rx="3" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="2"/>
+<text x="159.5" y="298" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">J4</text>
+<text x="159.5" y="313" font-size="11" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Nessum debug pads</text>
+<line x1="199" y1="338" x2="221" y2="338" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="342" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1  GND</text>
+<polygon points="221,338 229,329 258.6,329 258.6,347 229,347" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="233" y="342" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
+<line x1="199" y1="360" x2="221" y2="360" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="364" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2  DBG_TX</text>
+<polygon points="221,360 229,351 330.6,351 330.6,369 229,369" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="364" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_DBG_TX</text>
+<line x1="199" y1="382" x2="221" y2="382" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="386" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3  DBG_RX</text>
+<polygon points="221,382 229,373 330.6,373 330.6,391 229,391" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="386" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_DBG_RX</text>
+<line x1="199" y1="404" x2="221" y2="404" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="408" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4  TCK</text>
+<polygon points="221,404 229,395 280.2,395 280.2,413 229,413" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="408" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NS_TCK</text>
+<line x1="199" y1="426" x2="221" y2="426" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="430" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5  TMS</text>
+<polygon points="221,426 229,417 280.2,417 280.2,435 229,435" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="430" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NS_TMS</text>
+<line x1="199" y1="448" x2="221" y2="448" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="452" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6  TDI</text>
+<polygon points="221,448 229,439 280.2,439 280.2,457 229,457" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="452" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NS_TDI</text>
+<line x1="199" y1="470" x2="221" y2="470" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="474" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">7  TDO</text>
+<polygon points="221,470 229,461 280.2,461 280.2,479 229,479" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="233" y="474" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NS_TDO</text>
+<line x1="199" y1="492" x2="221" y2="492" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="193" y="496" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">8  +3V3</text>
+<polygon points="221,492 229,483 265.8,483 265.8,501 229,501" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="233" y="496" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<text x="171" y="298" font-size="10" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">DNP</text>
+<circle cx="380" cy="110" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="99" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP4</text>
+<line x1="386" y1="110" x2="398" y2="110" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="398,110 406,101 500.4,101 500.4,119 406,119" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="410" y="114" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">RMII_REF_CLK</text>
+<circle cx="380" cy="170" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="159" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP5</text>
+<line x1="386" y1="170" x2="398" y2="170" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="398,170 406,161 514.8,161 514.8,179 406,179" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="410" y="174" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_UART_TX</text>
+<circle cx="380" cy="230" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="219" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP6</text>
+<line x1="386" y1="230" x2="398" y2="230" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="398,230 406,221 514.8,221 514.8,239 406,239" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="410" y="234" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_UART_RX</text>
+<circle cx="380" cy="290" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="279" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP7</text>
+<line x1="386" y1="290" x2="398" y2="290" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="398,290 406,281 500.4,281 500.4,299 406,299" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="410" y="294" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_RST_N</text>
+<circle cx="380" cy="350" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="339" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP8</text>
+<line x1="386" y1="350" x2="398" y2="350" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="398,350 406,341 457.2,341 457.2,359 406,359" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="410" y="354" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8</text>
+<circle cx="380" cy="410" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="399" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP9</text>
+<line x1="386" y1="410" x2="398" y2="410" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="398,410 406,401 457.2,401 457.2,419 406,419" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="410" y="414" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">NS_0V9</text>
+<text x="330" y="500" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">J3: hold NESSUM_RST_N low (pin 7)</text>
+<text x="330" y="514" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">while programming U10 in circuit.</text>
+<rect x="30" y="560" width="560" height="410" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="42" y="578" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MECHANICAL</text>
+<circle cx="90" cy="630" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="90" cy="630" r="4" fill="#1a1a1a"/>
+<text x="90" y="615" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">H1</text>
+<line x1="99" y1="630" x2="112" y2="630" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="112,630 120,621 178.4,621 178.4,639 120,639" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="124" y="634" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">CHASSIS</text>
+<circle cx="90" cy="690" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="90" cy="690" r="4" fill="#1a1a1a"/>
+<text x="90" y="675" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">H2</text>
+<line x1="99" y1="690" x2="112" y2="690" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="112,690 120,681 178.4,681 178.4,699 120,699" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="124" y="694" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">CHASSIS</text>
+<circle cx="330" cy="630" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="330" cy="630" r="4" fill="#1a1a1a"/>
+<text x="330" y="615" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">H3</text>
+<circle cx="330" cy="690" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="330" cy="690" r="4" fill="#1a1a1a"/>
+<text x="330" y="675" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">H4</text>
+<circle cx="90" cy="780" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="90" cy="780" r="4" fill="#1a1a1a"/>
+<text x="90" y="765" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FID1</text>
+<circle cx="210" cy="780" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="210" cy="780" r="4" fill="#1a1a1a"/>
+<text x="210" y="765" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FID2</text>
+<circle cx="330" cy="780" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<circle cx="330" cy="780" r="4" fill="#1a1a1a"/>
+<text x="330" y="765" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FID3</text>
+<text x="50" y="830" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4-layer: signal / GND / +3V3 / signal. 90 Ω USB pairs, 100 Ω PHY-to-PHY pairs,</text>
+<text x="50" y="845" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">50 Ω single-ended RMII (&lt; 50 mm). Keep the isolation slot under T1 free of copper.</text>
+<rect x="610" y="40" width="1040" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="622" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CONFIGURATION THE BOARD NEEDS (factory station / straps)</text>
+<text x="630" y="82" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Configuration checklist</text>
+<rect x="630" y="90" width="1020" height="276" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<text x="636" y="105" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Device</text>
+<text x="846" y="105" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Setting</text>
+<text x="1136" y="105" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Value / why</text>
+<line x1="630" y1="110" x2="1650" y2="110" stroke="#9aa4b1" stroke-width="1"/>
+<text x="636" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4 AX88772C EEPROM</text>
+<text x="846" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MAC address</text>
+<text x="1136" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">words 04h–06h (byte offset 0x08) — the asix driver reads it there</text>
+<text x="636" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">bMaxPower</text>
+<text x="1136" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">≤ 100 mA — child of a bus-powered hub (R-U1)</text>
+<text x="636" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHY mode</text>
+<text x="1136" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">internal PHY (default) — NOT Reverse-RMII (R-E1)</text>
+<text x="636" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">VID:PID / strings</text>
+<text x="1136" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">0b95:772b kept (asix binds); product string optional</text>
+<text x="636" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U8 CP2102N</text>
+<text x="846" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Max power</text>
+<text x="1136" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">≤ 100 mA (R-U1)</text>
+<text x="636" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">GPIO.0 / GPIO.1</text>
+<text x="1136" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">push-pull, reset state high (NESSUM_RST_N) / input (INT)</text>
+<text x="636" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Serial / strings</text>
+<text x="1136" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">factory-unique serial identifies the unit; strings optional</text>
+<text x="636" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U7 USB2422</text>
+<text x="846" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">NON_REM[1:0]</text>
+<text x="1136" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">11 (R14/R15): both ports non-removable</text>
+<text x="636" y="267" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="267" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CFG_SEL[1:0]</text>
+<text x="1136" y="267" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">00 (R16/R17): internal default config, bus-powered</text>
+<text x="636" y="285" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U11 LAN8720AI</text>
+<text x="846" y="285" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">nINTSEL / REGOFF</text>
+<text x="1136" y="285" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">0 / 0 (R53 / R52): 50 MHz REF_CLK out, 1.2 V regulator on</text>
+<text x="636" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHYAD / MODE</text>
+<text x="1136" y="303" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">0 / 111 (internal pulls): address 0, auto-negotiation</text>
+<text x="636" y="321" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U2 MLKHN2601DM</text>
+<text x="846" y="321" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Firmware</text>
+<text x="1136" y="321" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips image in U10 (J3 or pre-programmed)</text>
+<text x="636" y="339" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="339" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Network key</text>
+<text x="1136" y="339" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">programmed + locked by the factory station — storage TBD (M1/M2)</text>
+<text x="636" y="357" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
+<text x="846" y="357" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Boot straps</text>
+<text x="1136" y="357" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">per datasheet (R65/R66, TBD)</text>
+<text x="630" y="422" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Power rails</text>
+<rect x="630" y="430" width="1020" height="114" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<text x="636" y="445" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Rail</text>
+<text x="896" y="445" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Consumers</text>
+<line x1="630" y1="450" x2="1650" y2="450" stroke="#9aa4b1" stroke-width="1"/>
+<text x="636" y="463" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VBUS → VBUS_F (5 V)</text>
+<text x="896" y="463" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U5 buck, D2, hub VBUS_DET divider, CP2102N VBUS sense</text>
+<text x="636" y="481" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3 (U5, 2 A)</text>
+<text x="896" y="481" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1, U2, U4, U7, U8, U10, U11, LEDs</text>
+<text x="636" y="499" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A / _PHY_A / _NS_A</text>
+<text x="896" y="499" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">analog supplies of U1 / U11 / U2 via FB2 / FB3 / FB4</text>
+<text x="636" y="517" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">AX_VCORE, PHY_VDDCR</text>
+<text x="896" y="517" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">on-chip regulators of U1 / U11 (output capacitors only)</text>
+<text x="636" y="535" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8, NS_0V9</text>
+<text x="896" y="535" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM on-chip DC-DC outputs (L2/L3)</text>
+<rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
+<text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
+<text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. J3: program U10 in circuit with NESSUM_RST_N held low, or fit pre-programmed flash.</text>
+<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. J4 (DNP): MLKHN2601DM UART1 + JTAG for engineering units only. JTAG must be disabled/locked in</text>
+<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   production if the IC supports it (key protection, M2).</text>
+<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. H1/H2 bond CHASSIS (USB shield, GDT) to the enclosure; H3/H4 NPTH.</text>
+<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. The configuration checklist is what the factory station must write and verify per unit.</text>
+<rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
+<line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
+<line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
+<text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.3 — Test, programming, mechanical, configuration</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · hub + AX88772C + LAN8720A + CP2102N</text>
+<text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
+<text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
+<text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 7 / 7</text>
+<text x="1404" y="1154" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Not for layout</text>
+</svg>

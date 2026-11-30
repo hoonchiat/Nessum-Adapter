@@ -5,7 +5,9 @@
 
 > **Superseded for the Nessum IC by [v2.0](v2/SPECIFICATION.md)**, which keeps this
 > option C design and uses the MegaChips MLKHN2601DM instead of the SC1320A. Everything
-> here not about the Nessum IC still applies to v2.0.
+> here not about the Nessum IC still applies to v2.0, except the Reverse-RMII link below.
+>
+> **Correction (2026-11-30, [v2 review R-E1](v2/REVIEW.md)):** the in-kernel `asix` driver (Linux 6.1/6.6) needs a real PHY on the AX88772C's MDIO bus and takes the carrier from it. Reverse-RMII MAC-to-MAC as described here therefore does **not** give a working `eth2`. v2.0 uses the AX88772C's internal PHY, linked PHY-to-PHY to an RMII PHY in front of the Nessum IC. Statements below about Reverse-RMII and "carrier always up" are kept as history.
 
 ---
 
