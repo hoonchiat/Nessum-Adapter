@@ -1,6 +1,6 @@
 # v2.0 Assumption Review
 
-**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.7 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
+**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.8 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
 
 Every assumption in the repository was reviewed: the specs, the schematics and BOMs,
 the factory tools and the Linux host files. For each one this records whether it holds,
@@ -226,6 +226,18 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 | U11 | LAN8720AI | −40…+85 °C (DS00002165B) |
 | U12 | LM5180 | TJ −40…+150 °C (SNVSB06D) |
 | D2 | USBLC6-2SC6 | TJ −55…+125 °C |
+
+## What changed in rev 0.8
+
+- **BOM with manufacturer part numbers.** `bom-v2.csv` gains manufacturer, MPN, alternate
+  and status columns. A new `bom-v2-purchase.csv` lists one line per MPN. Generation fails
+  for a part without a sourcing entry. Details and open items: [BOM.md](BOM.md).
+- **Changes from choosing the parts:**
+  - Y1 is now a 25 MHz oscillator (ECS-2520MV, −40…+85 °C) driving XI through R35. XO is
+    left open (DS §8.7), so C31 is gone and C30 decouples Y1.
+  - L1 is the TLV62569 datasheet's 4 × 4 mm XAL4020.
+  - C80 is a −55…+105 °C AEC-Q200 electrolytic (Panasonic EEE-FK1J221AQ).
+  - C81 is X7S (LM5180 Design 1 part).
 
 ## Next steps (in order)
 

@@ -33,8 +33,8 @@ U1,LAN9500AI-ABZJ,14,NC,NC,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
 U1,LAN9500AI-ABZJ,15,VDD33A,+3V3_ETH_A,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
 U1,LAN9500AI-ABZJ,16,USBRBIAS,ETH_USBRBIAS,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
 U1,LAN9500AI-ABZJ,17,VDDUSBPLL,ETH_VUSBPLL,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
-U1,LAN9500AI-ABZJ,18,XI,ETH_XI,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
-U1,LAN9500AI-ABZJ,19,XO,ETH_XO,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
+U1,LAN9500AI-ABZJ,18,XI (25 MHz clock in),ETH_XI,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
+U1,LAN9500AI-ABZJ,19,XO,NC,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
 U1,LAN9500AI-ABZJ,20,VBUS_DET,+3V3,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
 U1,LAN9500AI-ABZJ,21,VDDCORE (reg. out),ETH_VCORE,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
 U1,LAN9500AI-ABZJ,22,"MDC, MDIO (GPIO2/1)",NC,"Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)"
@@ -178,7 +178,11 @@ U12,LM5180NGUR,6,TC,FLY_TC,"TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Des
 U12,LM5180NGUR,7,RSET,FLY_RSET,"TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)"
 U12,LM5180NGUR,8,GND / DAP,PGND,"TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)"
 U12,LM5180NGUR,EP,GND / DAP,PGND,"TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)"
-Y2,50MHz osc,1,OE/ST,+3V3,generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)
-Y2,50MHz osc,2,GND,GND,generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)
-Y2,50MHz osc,3,OUT,OSC50_OUT,generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)
-Y2,50MHz osc,4,VDD,+3V3,generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)
+Y1,25MHz osc,1,OE/ST,+3V3,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y1,25MHz osc,2,GND,GND,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y1,25MHz osc,3,OUT,ETH_CLK25,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y1,25MHz osc,4,VDD,+3V3,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y2,50MHz osc,1,OE/ST,+3V3,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y2,50MHz osc,2,GND,GND,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y2,50MHz osc,3,OUT,OSC50_OUT,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"
+Y2,50MHz osc,4,VDD,+3V3,"ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)"

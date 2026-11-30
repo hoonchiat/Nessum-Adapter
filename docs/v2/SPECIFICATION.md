@@ -1,6 +1,6 @@
 # USB 2.0 ↔ Nessum Adapter — v2.0 Specification (MegaChips MLKHN2601DM)
 
-**Document status:** Draft v2.0-0.7, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
+**Document status:** Draft v2.0-0.8, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
 **Based on:** [v1 specification](../SPECIFICATION.md) (Draft v0.6, option C)
 
 > **Checked against MegaChips' public Gen4-BPL product brief, not the full datasheet.**
@@ -211,7 +211,7 @@ which the brief does not show.
 
 ## 7. Hardware
 
-**Schematic set rev 0.7** (9 sheets), generated with BOM, netlist and pin table from one
+**Schematic set rev 0.8** (9 sheets), generated with BOM, netlist and pin table from one
 model by [`../../hardware/v2/gen_board.py`](../../hardware/v2/gen_board.py). An
 electrical-rule check runs on every generation. It includes pin coverage (every pin of
 every numbered IC on its symbol exactly once) and the isolation barrier (no DC path from
@@ -223,7 +223,7 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 | [2](../../hardware/v2/sheets/sheet2-power-input.svg) | **24 V AC/DC input** (J5, PTC, RF chokes, TVS, Schottky bridge, bulk) and **isolated LM5180 flyback** → +5V |
 | [3](../../hardware/v2/sheets/sheet3-usb-3v3.svg) | USB-C (VBUS sensed only), ESD, TLV62569 buck +5V → +3V3, power LED, test points |
 | [4](../../hardware/v2/sheets/sheet4-usb-hub-mgmt.svg) | USB2422 hub (straps, crystal, reset) and CP2102N management UART |
-| [5](../../hardware/v2/sheets/sheet5-usb-ethernet.svg) | LAN9500Ai (all 56 pins + EP), straps, 93LC56A x8 EEPROM, 25 MHz crystal, bias, core regulator, link LED |
+| [5](../../hardware/v2/sheets/sheet5-usb-ethernet.svg) | LAN9500Ai (all 56 pins + EP), straps, 93LC56A x8 EEPROM, 25 MHz oscillator, bias, core regulator, link LED |
 | [6](../../hardware/v2/sheets/sheet6-rmii-phy.svg) | PHY-to-PHY link, LAN8720AI RMII PHY, 50 MHz REF_CLK oscillator |
 | [7](../../hardware/v2/sheets/sheet7-nessum.svg) | MLKHN2601DM (functional symbol), 31.25 MHz crystal, DC-DC parts, W25Q32JV firmware flash |
 | [8](../../hardware/v2/sheets/sheet8-line.svg) | AFE coupling (placeholder), T1, DC block, TVS, CM-choke and GDT options, J2 |
@@ -231,7 +231,10 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 
 - **All sheets in one PDF:** [`schematic-v2.pdf`](../../hardware/v2/schematic-v2.pdf)
   (A3, from `make_pdf.sh`).
-- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 190 fitted and 14 DNP parts.
+- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 190 fitted and 14 DNP parts, with
+  **manufacturer part numbers** and a sourcing status. Per-MPN purchasing view:
+  [`bom-v2-purchase.csv`](../../hardware/v2/bom-v2-purchase.csv). Notes and open items:
+  [BOM.md](BOM.md).
 - **Netlist:** [`netlist-v2.csv`](../../hardware/v2/netlist-v2.csv), keyed by pin number.
 - **Pin numbers:** from the downloaded datasheets on every IC (list on sheet 9 and in
   [`pins-v2.csv`](../../hardware/v2/pins-v2.csv)), except the MLKHN2601DM: its datasheet

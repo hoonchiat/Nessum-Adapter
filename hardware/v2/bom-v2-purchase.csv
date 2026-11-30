@@ -1,0 +1,67 @@
+manufacturer,mpn,qty_per_board,description,alternate,status,refs
+Murata,GRM31CR71C106KAC7L,1,"10µF 16V, 1206 X7R",,catalog,C1
+Murata,GRM31CR71A226KE15L,2,"22µF 10V, 1206 X7R",,catalog,"C2, C7"
+Murata,GRM31CR72A104KA01L,2,"100nF 100V, 1206 X7R",KEMET C1206C104K1RACTU,catalog,"C3, C4"
+KEMET,C1206C472KARACTU,1,"4.7nF 250V, 1206 X7R",,catalog,C5
+Murata,GRM155R71C104KA88D,40,"100nF, 0402 X7R",Samsung CL05B104KO5NNNC,catalog,"C6, C13, C15, C17, C18, C21, C24, C30, C32, C34, C35, C36, C37, C38, C40, C42, C43, C44, C45, C46, C47, C52, C53, C55, C56, C57, C58, C59, C62, C65, C66, C67, C68, C69, C71, C72, C74, C75, C76, C86"
+Murata,GRM1555C1H180JA01D,2,"18pF, 0402 C0G 50 V",,catalog,"C10, C11"
+Murata,GRM188R71C105KA12D,5,"1µF, 0603 X7R",Samsung CL10B105KO8NNNC,catalog,"C12, C14, C33, C41, C50"
+Murata,GRM21BR71A475KA73L,5,"4.7µF 10V, 0805 X7R",,ref-design,"C16, C20, C25, C54, C73"
+Murata,GRM21BR71A106KE51L,4,"10µF, 0805 X7R",,ref-design,"C39, C63, C64, C70"
+Murata,GRM1555C1H471JA01D,1,"470pF, 0402 C0G",,catalog,C51
+Panasonic,EEE-FK1J221AQ,1,"220µF 63V, Al electrolytic SMD 12.5×13.5, −55…+105 °C, 0.8 A ripple",Panasonic EEV-FK1J221Q,verified,C80
+Murata,GRM32DC72A475KE01L,1,"4.7µF 100V, 1210 X7S",Taiyo Yuden HMK325C7475MN-TE,ref-design,C81
+Murata,GRM155R71C473KA01D,1,"47nF, 0402 X7R",,catalog,C82
+Murata,GRM32EC70J107ME15L,1,"100µF 6.3V, 1210 X7S",Taiyo Yuden JMK325AC7107MM-P,ref-design,C83
+Littelfuse,SMBJ40CA,1,"SMBJ40CA, SMB",,catalog,D1
+STMicroelectronics,USBLC6-2SC6,1,"USBLC6-2SC6, SOT-23-6",UMW USBLC6-2SC6,catalog,D2
+Würth Elektronik,150060GS75000,2,"green, 0603, −40…+85 °C",,catalog,"D5, D6"
+Littelfuse,SMCJ40CA,1,"SMCJ40CA, SMC",,catalog,D8
+Diodes Inc.,B1100-13-F,4,"100V 1A, SMA Schottky",Vishay SS1H10-E3/61T,catalog,"D10, D11, D12, D13"
+Diodes Inc.,DFLZ24-7,1,"24V 1W, PowerDI-123 Zener",,ref-design,D14
+Central Semiconductor,CMDD4448 TR,1,"75V 0.25A, SOD-323 switching diode",,ref-design,D15
+onsemi,FSV340FP,1,"40V 2A, SOD-123F Schottky",,ref-design,D16
+Nexperia,"BZX585-C5V6,115",1,"5.6V, SOD-523 Zener",,ref-design,D17
+Littelfuse,1812L050/60MR,1,"PTC 0.5 A hold, 60 V, 1812, UL 1434, −40…+85 °C",,verified,F2
+Murata,BLM18PG121SN1D,5,"120R@100M 0.5A, 0603",,catalog,"FB2, FB3, FB4, FB5, FB6"
+JAE,DX07S016JA3R1500,1,"USB-C receptacle (USB 2.0, 16P), USB-C 16P SMT, −40…+85 °C",Same Sky UJ20-C-H-G-SMT-3A-P16-TR,verified,J1
+Phoenix Contact,1757242,2,"2-pin 5.08 mm pluggable, 5.08 mm header + plug, −40…+100 °C","mating plug 1757019 (MSTB 2,5/2-ST-5,08)",catalog,"J2, J5"
+Coilcraft,XAL4020-222ME,1,"2.2µH, 4×4 mm, Isat ≥ 2 A (TLV62569 DS)",,ref-design,L1
+Würth Elektronik,744227,2,"CM choke, SMD common-mode choke, ≥ 1 A, −40…+85 °C",,verified,"L4, L7"
+Bourns,SRR1260-101M,2,"100µH, 12.5×12.5 shielded, Isat 1.7 A",,verified,"L5, L6"
+Yageo,RC0402FR-075K1L,2,"5.1k 1%, 0402",,catalog,"R1, R2"
+Yageo,RC0603FR-071ML,1,"1M, 0603",,catalog,R3
+Yageo,RC0402FR-07100KL,4,"100k 1%, 0402",,catalog,"R4, R12, R13, R81"
+Yageo,RC0402FR-0722K1L,2,"22.1k 1%, 0402",,catalog,"R5, R20"
+Yageo,RC0402FR-071KL,3,"1k, 0402",,catalog,"R6, R24, R31"
+Yageo,RC0402FR-0712KL,3,"12.0k 1%, 0402",,catalog,"R10, R30, R32"
+Yageo,RC0402FR-0710KL,12,"10k, 0402",,catalog,"R11, R16, R33, R34, R50, R52, R53, R60, R61, R62, R63, R68"
+Yageo,RC0402FR-0747KL,2,"47k, 0402",,catalog,"R14, R15"
+Yageo,RC0402FR-0747K5L,1,"47.5k 1%, 0402",,catalog,R21
+Yageo,RC0402JR-070RL,2,"0R, 0402",,catalog,"R22, R23"
+Yageo,RC0402FR-0722RL,4,"22R, 0402",,catalog,"R35, R55, R56, R64"
+Yageo,RC0402FR-0749R9L,8,"49.9R 1%, 0402",,catalog,"R40, R41, R42, R43, R44, R45, R46, R47"
+Yageo,RC0402FR-0712K1L,2,"12.1k 1%, 0402",,catalog,"R48, R83"
+Yageo,RC0402FR-071K5L,1,"1.5k, 0402",,catalog,R49
+Yageo,RC0603FR-07536KL,1,"536k 1%, 0603",,catalog,R80
+Yageo,RC0402FR-07158KL,1,"158k 1%, 0402",,catalog,R82
+Yageo,RC0402FR-07130KL,1,"130k 1%, 0402",,catalog,R84
+Würth Elektronik,750317605,1,"30µH 3:1 flyback, Würth 750317605 / Coilcraft YA8779-BL, −40…+125 °C",Coilcraft YA8779-BL,ref-design,T2
+Microchip,LAN9500AI-ABZJ,1,"LAN9500AI-ABZJ, QFN-56 8×8, EP",LAN9500AI-ABZJ-TR (reel),verified,U1
+MegaChips,MLKHN2601DM,1,"MLKHN2601DM, QFN-64, EP",,catalog,U2
+Microchip,93LC56A-I/SN,1,"93LC56A, SOIC-8",93LC56AT-I/SN (reel),catalog,U4
+Texas Instruments,TLV62569DBVR,1,"TLV62569DBV, SOT-23-5",,catalog,U5
+Microchip,USB2422-I/MJ,1,"USB2422-I/MJ, SQFN-24 4×4, EP",,catalog,U7
+Silicon Labs,CP2102N-A02-GQFN24R,1,"CP2102N-A02-GQFN24, QFN-24 4×4, EP",,catalog,U8
+Winbond,W25Q32JVSSIQ,1,"W25Q32JVSSIQ, SOIC-8 208 mil",,catalog,U10
+Microchip,LAN8720AI-CP,1,"LAN8720AI-CP, QFN-24 4×4, EP",LAN8720AI-CP-TR (reel),catalog,U11
+Texas Instruments,LM5180NGUR,1,"LM5180NGUR, WSON-8 4×4 (NGU), DAP",,ref-design,U12
+ECS,ECS-2520MV-250-CN-TR,1,"25MHz osc, 2520 oscillator, 3.3 V, ±25 ppm, −40…+85 °C",,verify,Y1
+ECS,ECS-2520MV-500-CN-TR,1,"50MHz osc, 2520 oscillator, 3.3 V, ±25 ppm, −40…+85 °C",ECS-2520MV-500-BN-TR (±50 ppm),verified,Y2
+ECS,ECS-240-12-33Q-JES-TR,1,"24MHz, 3225, ±20 ppm, CL 12 pF, −40…+125 °C",,verified,Y4
+,,2,"per DS, 0402 C0G 50 V",load capacitor per Y3 crystal,TBD,"C60, C61"
+,,2,"TBD, 0402 C0G",,TBD,"C90, C91"
+,,2,"2.2µH TBD, 2016, per DS",inductor per MLKHN2601DM datasheet (M8),TBD,"L2, L3"
+Yageo,RC0402JR-070RL,4,"0R TBD, 0402",,TBD,"R90, R91, R92, R93"
+,,1,"wideband 1:1 TBD, SMD signal transformer, −40…+85 °C or wider",2–28 MHz signal transformer per MegaChips reference design (M8),TBD,T1
+,,1,"31.25MHz, 3225, ±50 ppm total, −40…+85 °C, CL per DS",31.25 MHz crystal per MLKHN2601DM datasheet (M8),TBD,Y3

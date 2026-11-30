@@ -13,7 +13,8 @@ wiring: an **RS-485 twisted pair** or a **low-power 24 V AC/DC cable**.
 > adapter from an **external 24 V AC or DC supply** through an isolated flyback; USB VBUS
 > is only sensed. **Rev 0.6** adds a [UL 60730-1 / CE compliance review](docs/v2/COMPLIANCE.md).
 > **Rev 0.7** rates the board for **−40…+70 °C**: the AX88772C (0…70 °C only) is replaced
-> by the Microchip **LAN9500Ai** (in-kernel `smsc95xx`).
+> by the Microchip **LAN9500Ai** (in-kernel `smsc95xx`). **Rev 0.8** adds manufacturer part
+> numbers to the BOM ([`docs/v2/BOM.md`](docs/v2/BOM.md)).
 > The full **9-sheet schematic set** is in [`hardware/v2/`](hardware/v2/)
 > ([PDF](hardware/v2/schematic-v2.pdf)). The MLKHN2601DM is
 > Gen4-BPL Nessum, IEEE 1901-2020, Multihop, 800 Ω RX for daisy-chained wiring, QFN64,
@@ -90,9 +91,11 @@ recorded in the [spec §2](docs/SPECIFICATION.md#2-assumptions--clarifications):
 
 ## Schematic
 
-**v2.0 rev 0.7:** 9 sheets in [`hardware/v2/sheets/`](hardware/v2/sheets/) (all in one
+**v2.0 rev 0.8:** 9 sheets in [`hardware/v2/sheets/`](hardware/v2/sheets/) (all in one
 [PDF](hardware/v2/schematic-v2.pdf)), with BOM [`bom-v2.csv`](hardware/v2/bom-v2.csv),
-netlist [`netlist-v2.csv`](hardware/v2/netlist-v2.csv) and pin table
+purchasing BOM [`bom-v2-purchase.csv`](hardware/v2/bom-v2-purchase.csv) (both with manufacturer
+part numbers, see [`docs/v2/BOM.md`](docs/v2/BOM.md)), netlist
+[`netlist-v2.csv`](hardware/v2/netlist-v2.csv) and pin table
 [`pins-v2.csv`](hardware/v2/pins-v2.csv). Every IC except the MLKHN2601DM (NDA) carries
 datasheet pin numbers. They are generated from one model by
 [`hardware/v2/gen_board.py`](hardware/v2/gen_board.py), with an electrical-rule check on
@@ -144,6 +147,7 @@ confirmed against the datasheets and the kernel drivers. See
 | Path | Contents |
 |---|---|
 | [`docs/v2/SPECIFICATION.md`](docs/v2/SPECIFICATION.md) | **v2.0**: changes from v1, MLKHN2601DM facts, assumptions, questions for MegaChips, plan |
+| [`docs/v2/BOM.md`](docs/v2/BOM.md) | **v2.0** BOM notes: manufacturer part numbers, sourcing status, open (TBD) items |
 | [`docs/v2/COMPLIANCE.md`](docs/v2/COMPLIANCE.md) | **v2.0** UL 60730-1 / CE review: what applies, risks, design fixes, test plan |
 | [`docs/v2/REVIEW.md`](docs/v2/REVIEW.md) | **v2.0** review of every assumption: evidence, fixes applied in rev 0.3–0.5, open items |
 | [`hardware/v2/`](hardware/v2/) | **v2.0** 9-sheet schematic set, PDF, BOM, netlist, pin table (`gen_board.py`, `netlib.py`) |

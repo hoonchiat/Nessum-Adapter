@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate the v2.0 board schematic set, BOM, netlist and pin table (rev 0.7).
+"""Generate the v2.0 board schematic set, BOMs, netlist and pin table (rev 0.8).
 
     python3 hardware/v2/gen_board.py
 
-Writes hardware/v2/sheets/sheet<N>-<name>.svg (9 sheets), hardware/v2/bom-v2.csv,
-hardware/v2/netlist-v2.csv and hardware/v2/pins-v2.csv from one model (netlib.py),
+Writes hardware/v2/sheets/sheet<N>-<name>.svg (9 sheets), hardware/v2/bom-v2.csv (with
+manufacturer part numbers), hardware/v2/bom-v2-purchase.csv, hardware/v2/netlist-v2.csv
+and hardware/v2/pins-v2.csv from one model (netlib.py),
 after an electrical-rule check (every net has at least two connections, no duplicate
 designators, no part without connections, every pin of every numbered IC on its
 symbol exactly once, nothing DC-connects the field side to the host GND). Exits
@@ -30,7 +31,7 @@ import schlib as S  # noqa: E402
 from netlib import D, chip, connector, crystal, decaps, flag, mech, notes_box, series, single, table, two  # noqa: E402
 
 DATE = "2026-11-30"
-REV = "rev 0.7"
+REV = "rev 0.8"
 OUT = os.path.join(HERE, "sheets")
 SHEETS = [
     ("1", "overview", "Overview, block diagram, sheet index"),
@@ -56,7 +57,8 @@ DATASHEETS = {
     "U12": "TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)",
     "U11": "Microchip LAN8720A/LAN8720Ai DS00002165B, Figure 2-1 / Tables 2-1 to 2-7",
     "D2": "USBLC6-2SC6, UMW second-source sheet (ST original pin-compatible)",
-    "Y2": "generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)",
+    "Y1": "ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)",
+    "Y2": "ECS-2520MV series, 4-pad 2520 CMOS oscillator (1 E/D, 2 GND, 3 OUT, 4 VDD)",
     "L4": "generic 4-pin SMD common-mode choke (confirm with the chosen part)",
     "D3": "generic 3-electrode SMD GDT (confirm with the chosen part)",
     "L7": "generic 4-pin SMD common-mode choke (confirm with the chosen part)",
@@ -78,11 +80,129 @@ TEMP_GRADE = {
     "U11": (-40, 85, "LAN8720AI (DS00002165B)"),
     "U12": (-40, 150, "LM5180, TJ (SNVSB06D)"),
     "D2": (-55, 125, "USBLC6-2SC6, TJ"),
-    "Y2": (-40, 85, "specified on the BOM"),
+    "Y1": (-40, 85, "ECS-2520MV-…-CN, −40…+85 °C"),
+    "Y2": (-40, 85, "ECS-2520MV-500-CN, −40…+85 °C"),
     "L4": (-40, 85, "specified on the BOM"),
     "L7": (-40, 85, "specified on the BOM"),
     "D3": (-40, 85, "specified on the BOM"),
 }
+
+
+# ---------------------------------------------------------------------------- sourcing (rev 0.8)
+# Manufacturer part numbers for bom-v2.csv / bom-v2-purchase.csv. status says how far each
+# number was checked (docs/v2/BOM.md):
+#   ref-design  named in a vendor datasheet / reference design used for this circuit
+#   verified    part number and key ratings seen in a distributor listing during the review
+#   catalog     standard catalogue part (series naming); confirm stock and the reel suffix
+#   verify      ordering code built from the series' code system: confirm before ordering
+#   TBD         value depends on data we do not have yet (MegaChips reference design, M8)
+#   PCB         copper feature, nothing to buy
+REF_DESIGN, VERIFIED, CATALOG, VERIFY, TBD, PCB = "ref-design", "verified", "catalog", "verify", "TBD", "PCB"
+
+YAGEO_0402 = {
+    "5.1k 1%": "RC0402FR-075K1L", "100k 1%": "RC0402FR-07100KL", "22.1k 1%": "RC0402FR-0722K1L",
+    "1k": "RC0402FR-071KL", "12.0k 1%": "RC0402FR-0712KL", "10k": "RC0402FR-0710KL", "100k": "RC0402FR-07100KL",
+    "47k": "RC0402FR-0747KL", "47.5k 1%": "RC0402FR-0747K5L", "0R": "RC0402JR-070RL",
+    "49.9R 1%": "RC0402FR-0749R9L", "12.1k 1%": "RC0402FR-0712K1L", "1.5k": "RC0402FR-071K5L",
+    "22R": "RC0402FR-0722RL", "158k 1%": "RC0402FR-07158KL", "130k 1%": "RC0402FR-07130KL",
+}
+
+MPN_BY_VALUE = {   # (value, package) -> (manufacturer, mpn, alternate, status)
+    ("100nF", "0402 X7R"): ("Murata", "GRM155R71C104KA88D", "Samsung CL05B104KO5NNNC", CATALOG),
+    ("47nF", "0402 X7R"): ("Murata", "GRM155R71C473KA01D", "", CATALOG),
+    ("18pF", "0402 C0G 50 V"): ("Murata", "GRM1555C1H180JA01D", "", CATALOG),
+    ("22pF", "0402 C0G"): ("Murata", "GRM1555C1H220JA01D", "", CATALOG),
+    ("470pF", "0402 C0G"): ("Murata", "GRM1555C1H471JA01D", "", CATALOG),
+    ("1µF", "0603 X7R"): ("Murata", "GRM188R71C105KA12D", "Samsung CL10B105KO8NNNC", CATALOG),
+    ("1µF", "0603 X7R, ESR ≈ 0.1 Ω"): ("Murata", "GRM188R71C105KA12D", "", CATALOG),
+    ("4.7µF 10V", "0805 X7R"): ("Murata", "GRM21BR71A475KA73L", "", REF_DESIGN),      # TLV62569 DS
+    ("10µF", "0805 X7R"): ("Murata", "GRM21BR71A106KE51L", "", REF_DESIGN),           # TLV62569 DS
+    ("10µF 10V", "0805 X7R"): ("Murata", "GRM21BR71A106KE51L", "", REF_DESIGN),
+    ("10µF 16V", "1206 X7R"): ("Murata", "GRM31CR71C106KAC7L", "", CATALOG),
+    ("22µF 10V", "1206 X7R"): ("Murata", "GRM31CR71A226KE15L", "", CATALOG),
+    ("100nF 100V", "1206 X7R"): ("Murata", "GRM31CR72A104KA01L", "KEMET C1206C104K1RACTU", CATALOG),
+    ("4.7nF 250V", "1206 X7R"): ("KEMET", "C1206C472KARACTU", "", CATALOG),
+    ("4.7µF 100V", "1210 X7S"): ("Murata", "GRM32DC72A475KE01L", "Taiyo Yuden HMK325C7475MN-TE", REF_DESIGN),  # LM5180 DS
+    ("100µF 6.3V", "1210 X7S"): ("Murata", "GRM32EC70J107ME15L", "Taiyo Yuden JMK325AC7107MM-P", REF_DESIGN),  # LM5180 DS
+    ("1nF Y2", "Y2 safety cap, 250 VAC"): ("Murata", "GA342QR7GF102KW01L", "", VERIFY),
+    ("220µF 63V", "Al electrolytic SMD 12.5×13.5, −55…+105 °C, 0.8 A ripple"):
+        ("Panasonic", "EEE-FK1J221AQ", "Panasonic EEV-FK1J221Q", VERIFIED),
+    ("per DS", "0402 C0G 50 V"): ("", "", "", TBD),
+    ("TBD", "0402 C0G"): ("", "", "", TBD),
+    ("536k 1%", "0603"): ("Yageo", "RC0603FR-07536KL", "", CATALOG),
+    ("1M", "0603"): ("Yageo", "RC0603FR-071ML", "", CATALOG),
+    ("0R", "1206"): ("Yageo", "RC1206JR-070RL", "", CATALOG),
+    ("0R TBD", "0402"): ("Yageo", "RC0402JR-070RL", "", TBD),
+    ("120R@100M", "0603"): ("Murata", "BLM18PG121SN1D", "", CATALOG),
+    ("120R@100M 0.5A", "0603"): ("Murata", "BLM18PG121SN1D", "", CATALOG),
+    ("green", "0603, −40…+85 °C"): ("Würth Elektronik", "150060GS75000", "", CATALOG),
+    ("yellow", "0603, −40…+85 °C"): ("Würth Elektronik", "150060YS75000", "", CATALOG),
+    ("100V 1A", "SMA Schottky"): ("Diodes Inc.", "B1100-13-F", "Vishay SS1H10-E3/61T", CATALOG),
+    ("SMBJ40CA", "SMB"): ("Littelfuse", "SMBJ40CA", "", CATALOG),
+    ("SMCJ40CA", "SMC"): ("Littelfuse", "SMCJ40CA", "", CATALOG),
+    ("100µH", "12.5×12.5 shielded, Isat 1.7 A"): ("Bourns", "SRR1260-101M", "", VERIFIED),
+}
+
+MPN_BY_REF = {
+    "U1": ("Microchip", "LAN9500AI-ABZJ", "LAN9500AI-ABZJ-TR (reel)", VERIFIED),
+    "U2": ("MegaChips", "MLKHN2601DM", "", CATALOG),
+    "U4": ("Microchip", "93LC56A-I/SN", "93LC56AT-I/SN (reel)", CATALOG),
+    "U5": ("Texas Instruments", "TLV62569DBVR", "", CATALOG),
+    "U7": ("Microchip", "USB2422-I/MJ", "", CATALOG),
+    "U8": ("Silicon Labs", "CP2102N-A02-GQFN24R", "", CATALOG),
+    "U10": ("Winbond", "W25Q32JVSSIQ", "", CATALOG),
+    "U11": ("Microchip", "LAN8720AI-CP", "LAN8720AI-CP-TR (reel)", CATALOG),
+    "U12": ("Texas Instruments", "LM5180NGUR", "", REF_DESIGN),
+    "D2": ("STMicroelectronics", "USBLC6-2SC6", "UMW USBLC6-2SC6", CATALOG),
+    "D3": ("", "", "3-electrode SMD GDT, 90 V (e.g. Bourns 2036 series)", TBD),
+    "D14": ("Diodes Inc.", "DFLZ24-7", "", REF_DESIGN),            # LM5180 Design 1
+    "D15": ("Central Semiconductor", "CMDD4448 TR", "", REF_DESIGN),
+    "D16": ("onsemi", "FSV340FP", "", REF_DESIGN),
+    "D17": ("Nexperia", "BZX585-C5V6,115", "", REF_DESIGN),
+    "D18": ("Nexperia", "PMEG4010CEH,115", "", CATALOG),
+    "F2": ("Littelfuse", "1812L050/60MR", "", VERIFIED),
+    "L1": ("Coilcraft", "XAL4020-222ME", "", REF_DESIGN),            # TLV62569 DS
+    "L2": ("", "", "inductor per MLKHN2601DM datasheet (M8)", TBD),
+    "L3": ("", "", "inductor per MLKHN2601DM datasheet (M8)", TBD),
+    "L4": ("Würth Elektronik", "744227", "check against the MegaChips coupling design (R-L2)", VERIFIED),
+    "L7": ("Würth Elektronik", "744227", "", VERIFIED),
+    "T1": ("", "", "2–28 MHz signal transformer per MegaChips reference design (M8)", TBD),
+    "T2": ("Würth Elektronik", "750317605", "Coilcraft YA8779-BL", REF_DESIGN),   # LM5180 Design 1
+    "J1": ("JAE", "DX07S016JA3R1500", "Same Sky UJ20-C-H-G-SMT-3A-P16-TR", VERIFIED),
+    "J2": ("Phoenix Contact", "1757242", "mating plug 1757019 (MSTB 2,5/2-ST-5,08)", CATALOG),
+    "J5": ("Phoenix Contact", "1757242", "mating plug 1757019 (MSTB 2,5/2-ST-5,08)", CATALOG),
+    "Y1": ("ECS", "ECS-2520MV-250-CN-TR", "", VERIFY),
+    "Y2": ("ECS", "ECS-2520MV-500-CN-TR", "ECS-2520MV-500-BN-TR (±50 ppm)", VERIFIED),
+    "Y3": ("", "", "31.25 MHz crystal per MLKHN2601DM datasheet (M8)", TBD),
+    "Y4": ("ECS", "ECS-240-12-33Q-JES-TR", "", VERIFIED),
+    "C60": ("", "", "load capacitor per Y3 crystal", TBD),
+    "C61": ("", "", "load capacitor per Y3 crystal", TBD),
+}
+PCB_PREFIXES = ("TP", "FID", "H")
+PCB_REFS = ("J3", "J4")
+
+
+def mpn_for(p):
+    """(manufacturer, mpn, alternate, status) for a part, or None if nothing is recorded."""
+    if p.ref in MPN_BY_REF:
+        return MPN_BY_REF[p.ref]
+    if p.ref in PCB_REFS or (p.ref.rstrip("0123456789") in PCB_PREFIXES):
+        return ("", "", "", PCB)
+    if p.package == "0402" and p.value in YAGEO_0402:
+        return ("Yageo", YAGEO_0402[p.value], "", CATALOG)
+    return MPN_BY_VALUE.get((p.value, p.package))
+
+
+def sourcing_errors():
+    """Every part needs a sourcing entry (an MPN, or an explicit TBD / PCB)."""
+    errors = []
+    for p in D.parts.values():
+        src = mpn_for(p)
+        if src is None:
+            errors.append(f"{p.ref} ({p.value}, {p.package}): no manufacturer part number recorded")
+        elif src[3] not in (TBD, PCB) and not src[1]:
+            errors.append(f"{p.ref}: status {src[3]} but no MPN")
+    return errors
 
 
 def temperature_errors():
@@ -120,7 +240,7 @@ def ic(*args, **kw):
 # ============================================================================ sheet 2
 def sheet_power_input():
     S.section(30, 40, 1150, 360, "24 V AC/DC INPUT · FILTER · RECTIFIER  (field side: VPRI / PGND)")
-    connector(70, 110, "J5", "2-pin 5.08 mm pluggable", "5.08 mm terminal block, −40…+105 °C", "24 V AC/DC supply input", [
+    connector(70, 110, "J5", "2-pin 5.08 mm pluggable", "5.08 mm header + plug, −40…+100 °C", "24 V AC/DC supply input", [
         ("1", "24V~/= A", "PWR_IN_A"), ("2", "24V~/= B", "PWR_IN_B"),
     ])
     two("F", 380, 128, "F2", "PTC 0.5 A hold, 60 V", "1812, UL 1434, −40…+85 °C", "Input fault limit", "PWR_IN_A", "PWR_A_F",
@@ -128,9 +248,9 @@ def sheet_power_input():
     ic(570, 108, 110, "L7", "CM choke", "SMD common-mode choke, ≥ 1 A, −40…+85 °C", "Input common-mode choke (EMC, C-E2)",
        [("A in", "PWR_A_F", "1"), ("B in", "PWR_IN_B", "3")], [("A out", "PWR_A_C", "2"), ("B out", "PWR_B_C", "4")],
        pins=4, name="CM choke")
-    two("L", 900, 128, "L5", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line A)",
+    two("L", 900, 128, "L5", "100µH", "12.5×12.5 shielded, Isat 1.7 A", "Input RF/EMI choke (line A)",
         "PWR_A_C", "PWR_A_L")
-    two("L", 900, 200, "L6", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line B)",
+    two("L", 900, 200, "L6", "100µH", "12.5×12.5 shielded, Isat 1.7 A", "Input RF/EMI choke (line B)",
         "PWR_B_C", "PWR_B_L")
     two("TVS", 1080, 170, "D8", "SMCJ40CA", "SMC", "Input TVS, 40 V standoff, 1500 W, bidirectional", "PWR_A_L",
         "PWR_B_L", side_a="right", side_b="right")
@@ -138,9 +258,9 @@ def sheet_power_input():
                                      ("D12", "PGND", "PWR_A_L"), ("D13", "PGND", "PWR_B_L")]):
         two("SD", 110 + i * 95, 305, ref, "100V 1A", "SMA Schottky", "Input bridge rectifier", a, k)
     S.text(60, 385, "D10–D13: Schottky bridge — AC, or DC of either polarity.", size=10, fill=S.MUTED)
-    two("CP", 540, 315, "C80", "220µF 63V", "Al hybrid polymer 10×12.5 mm, −55…+105 °C, ≥ 0.5 A ripple",
+    two("CP", 540, 315, "C80", "220µF 63V", "Al electrolytic SMD 12.5×13.5, −55…+105 °C, 0.8 A ripple",
         "Input bulk (100 Hz ripple at 24 V AC)", "VPRI", "PGND")
-    two("C", 660, 315, "C81", "4.7µF 100V", "1210 X7R", "U12 input capacitor (Design 1 CIN), at VIN/GND",
+    two("C", 660, 315, "C81", "4.7µF 100V", "1210 X7S", "U12 input capacitor (Design 1 CIN), at VIN/GND",
         "VPRI", "PGND")
     single("TP12", "test point", "TP 1.0 mm pad", "Test point", "VPRI", 790, 290)
     single("TP13", "test point", "TP 1.0 mm pad", "Test point", "PGND", 790, 340)
@@ -258,7 +378,7 @@ def sheet_usb_3v3():
     ic(1080, 120, 170, "U5", "TLV62569DBV", "SOT-23-5", "Buck 5 V → 3.3 V, 2 A",
        [("VIN", "+5V", "4"), ("EN", "+5V", "1"), ("GND", "GND", "2")],
        [("SW", "BUCK_SW", "3"), ("FB", "BUCK_FB", "5")], pins=5)
-    two("L", 1500, 152, "L1", "2.2µH 2A", "2520, Isat ≥ 2 A", "Buck inductor", "BUCK_SW", "+3V3")
+    two("L", 1500, 152, "L1", "2.2µH", "4×4 mm, Isat ≥ 2 A (TLV62569 DS)", "Buck inductor", "BUCK_SW", "+3V3")
     decaps(880, 330, "+5V", [("C1", "10µF 16V", "1206 X7R"), ("C86", "100nF", "0402 X7R")], pitch=90)
     two("C", 1150, 330, "C2", "22µF 10V", "1206 X7R", "Buck output", "+3V3", "GND")
     two("C", 1240, 330, "C7", "22µF 10V", "1206 X7R", "Buck output", "+3V3", "GND")
@@ -293,7 +413,7 @@ def sheet_hub():
         ("SUSP_IND/NON_REM0", "HUB_NON_REM0", "17"), ("SMBDATA/NON_REM1", "HUB_NON_REM1", "13"),
         ("SMBCLK/CFG_SEL", "HUB_CFG_SEL", "14"), ("NC", "NC", "6"),
     ], pins=24, ep=True, bottom_note="pin numbers: USB2422 DS00001726B Table 2-2")
-    crystal(170, 600, "Y4", "24MHz", "3225, ±50 ppm total, −40…+85 °C, CL 12 pF", "HUB_XI", "HUB_XO", ("C10", "C11"), "18pF")
+    crystal(170, 600, "Y4", "24MHz", "3225, ±20 ppm, CL 12 pF, −40…+125 °C", "HUB_XI", "HUB_XO", ("C10", "C11"), "18pF")
     two("R", 90, 760, "R10", "12.0k 1%", "0402", "Hub USB bias resistor (DS: 12.0 kΩ ±1 %)", "HUB_RBIAS", "GND",
         side_a="right")
     two("C", 210, 760, "C12", "1µF", "0603 X7R", "Hub core regulator filter (DS: 1.0 µF low ESR)", "HUB_CRFILT",
@@ -347,7 +467,7 @@ def sheet_usb_ethernet():
     ic(300, 100, 260, "U1", "LAN9500AI-ABZJ", "QFN-56 8×8, EP", "USB 2.0 to 10/100 Ethernet (smsc95xx driver)", [
         ("USBDP", "HUB_DN1_DP", "12"), ("USBDM", "HUB_DN1_DN", "11"), ("VBUS_DET", "+3V3", "20"), None,
         ("nRESET", "ETH_RST_N", "24"), None,
-        ("XI", "ETH_XI", "18"), ("XO", "ETH_XO", "19"), None,
+        ("XI (25 MHz clock in)", "ETH_XI", "18"), ("XO", "NC", "19"), None,
         ("EECS", "EE_CS", "30"), ("EECLK/PWR_SEL", "EE_CLK", "29"), ("EEDO/AUTOMDIX_EN", "EE_DI", "31"),
         ("EEDI", "EE_DO", "32"), None,
         ("EXRES", "ETH_EXRES", "8"), ("USBRBIAS", "ETH_USBRBIAS", "16"), None,
@@ -395,15 +515,19 @@ def sheet_usb_ethernet():
            fill=S.MUTED)
 
     S.section(850, 320, 800, 290, "CLOCK · BIAS · RESET · LINK LED")
-    crystal(960, 410, "Y1", "25MHz", "3225, ±50 ppm total, −40…+85 °C, CL 12 pF", "ETH_XI", "ETH_XO",
-            ("C30", "C31"), "18pF")
-    two("R", 1130, 420, "R30", "12.0k 1%", "0402", "LAN9500Ai PHY bias EXRES (DS: 12.0 kΩ ±1 % for 'A')",
+    ic(930, 395, 110, "Y1", "25MHz osc", "2520 oscillator, 3.3 V, ±25 ppm, −40…+85 °C", "LAN9500Ai clock",
+       [("OE/ST", "+3V3", "1"), ("VDD", "+3V3", "4")], [("OUT", "ETH_CLK25", "3"), ("GND", "GND", "2")],
+       pins=4, name="25 MHz CMOS osc")
+    two("C", 1170, 420, "C30", "100nF", "0402 X7R", "Decoupling (+3V3, Y1)", "+3V3", "GND")
+    two("R", 1000, 520, "R35", "22R", "0402", "Y1 clock series (EMI)", "ETH_CLK25", "ETH_XI", vertical=False)
+    S.text(870, 585, "DS §8.7: XI takes a 0–3.3 V 25 MHz clock (±50 ppm), XO open.", size=10, fill=S.MUTED)
+    two("R", 1280, 420, "R30", "12.0k 1%", "0402", "LAN9500Ai PHY bias EXRES (DS: 12.0 kΩ ±1 % for 'A')",
         "ETH_EXRES", "GND", side_a="right")
-    two("R", 1270, 420, "R32", "12.0k 1%", "0402", "LAN9500Ai USB bias USBRBIAS (DS: 12 kΩ ±1 %)", "ETH_USBRBIAS",
+    two("R", 1400, 420, "R32", "12.0k 1%", "0402", "LAN9500Ai USB bias USBRBIAS (DS: 12 kΩ ±1 %)", "ETH_USBRBIAS",
         "GND", side_a="right")
-    two("C", 1130, 540, "C78", "100nF", "0402 X7R", "LAN9500Ai reset delay (option)", "ETH_RST_N", "GND",
+    two("C", 1190, 540, "C78", "100nF", "0402 X7R", "LAN9500Ai reset delay (option)", "ETH_RST_N", "GND",
         side_a="right", fitted=False)
-    single("TP10", "test point", "TP 1.0 mm pad", "Test point", "ETH_RST_N", 1270, 520)
+    single("TP10", "test point", "TP 1.0 mm pad", "Test point", "ETH_RST_N", 1330, 530)
     series(1540, 390, ("R", "R31", "1k", "0402", "LAN9500Ai link LED resistor", "+3V3", "ETH_LED_A"),
            ("LED", "D6", "green", "0603, −40…+85 °C", "Link/activity LED (on-board PHY link)", "ETH_LED_A",
             "ETH_LED_LINK"), gap=90)
@@ -446,7 +570,7 @@ def sheet_rmii_phy():
            size=10, fill=S.MUTED)
 
     S.section(30, 660, 700, 310, "50 MHz RMII REF_CLK  (Y2 → U11 CLKIN and U2 REF_CLK, star)")
-    ic(150, 740, 130, "Y2", "50MHz osc", "2520 oscillator, 3.3 V, ±50 ppm total, −40…+85 °C", "RMII REF_CLK source",
+    ic(150, 740, 130, "Y2", "50MHz osc", "2520 oscillator, 3.3 V, ±25 ppm, −40…+85 °C", "RMII REF_CLK source",
        [("OE/ST", "+3V3", "1"), ("VDD", "+3V3", "4")], [("OUT", "OSC50_OUT", "3"), ("GND", "GND", "2")],
        pins=4, name="50 MHz CMOS osc")
     two("C", 110, 880, "C57", "100nF", "0402 X7R", "Decoupling (+3V3, Y2)", "+3V3", "GND")
@@ -604,7 +728,7 @@ def sheet_line():
     ic(1180, 720, 110, "D3", "GDT 3-electrode", "3-electrode GDT, 90 V, −40…+85 °C", "Line surge to chassis (outdoor runs)",
        [("A", "LINE_A", "1"), ("B", "LINE_B", "3")], [("G", "CHASSIS", "2")], pins=3, fitted=False,
        name="GDT 90 V")
-    connector(1530, 160, "J2", "2-pin 5.08 mm pluggable", "5.08 mm terminal block, −40…+105 °C", "Field line connector",
+    connector(1530, 160, "J2", "2-pin 5.08 mm pluggable", "5.08 mm header + plug, −40…+100 °C", "Field line connector",
               [("1", "LINE_A", "LINE_A"), ("2", "LINE_B", "LINE_B")], side="left")
     S.text(900, 860, "Medium: existing RS-485 twisted pair (daisy chain → 800 Ω RX variant) OR 24 V AC/DC cable.",
            size=10, fill=S.MUTED)
@@ -780,6 +904,8 @@ def sheet_overview():
         ["0.7", "2026-11-30", "−40…+70 °C: AX88772CLF (0…70 °C) →"],
         ["", "", "LAN9500Ai; temperature-rated passives,"],
         ["", "", "X7R/X7S, polymer bulk; grade check (R-T1)"],
+        ["0.8", "2026-11-30", "BOM with manufacturer part numbers +"],
+        ["", "", "purchasing BOM; 25 MHz oscillator for U1"],
     ], size=10, row_h=20)
 
 
@@ -867,9 +993,10 @@ def main():
         "5. pins-v2.csv lists every IC pin: number, datasheet name, net, and the datasheet it came from.",
         "6. Rating label (docs/v2/COMPLIANCE.md C-S8): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only;",
         "   Tamb −40…+70 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.",
+        "7. BOM with manufacturer part numbers: bom-v2.csv (per function), bom-v2-purchase.csv (per MPN), docs/v2/BOM.md.",
     ], sheet_test)
     frame("1", "Overview", [
-        "1. 9 sheets generated from one model (hardware/v2/netlib.py): sheets, BOM, netlist and pin table.",
+        "1. 9 sheets generated from one model (hardware/v2/netlib.py): sheets, BOMs with MPNs, netlist, pin table.",
         "2. ERC on every run: no single-connection nets, no unconnected parts, no duplicate designators,",
         "   every pin of every numbered IC on its symbol exactly once, and no DC path across the isolation",
         "   barrier (field nets VPRI/PGND/LINE_A/LINE_B vs. host GND; only T1, T2, C85, D3 may cross).",
@@ -879,14 +1006,21 @@ def main():
         "5. Not for layout until rev A (U2 pinout, footprints, MegaChips reference design).",
     ], sheet_overview)
     D.barrier("T1", "T2", "C85", "D3")   # parts that cross the isolation barrier on purpose
-    errors = D.erc() + temperature_errors()
+    errors = D.erc() + temperature_errors() + sourcing_errors()
     if errors:
         print("ERC FAILED:\n  " + "\n  ".join(errors), file=sys.stderr)
         return 1
-    D.write_bom(os.path.join(HERE, "bom-v2.csv"))
+    D.write_bom(os.path.join(HERE, "bom-v2.csv"), mpn_for)
+    D.write_purchase(os.path.join(HERE, "bom-v2-purchase.csv"), mpn_for)
     D.write_netlist(os.path.join(HERE, "netlist-v2.csv"))
     D.write_pins(os.path.join(HERE, "pins-v2.csv"))
     numbered = sum(1 for p in D.parts.values() if p.pin_count)
+    fitted = [p for p in D.parts.values() if p.fitted]
+    tally = {}
+    for p in fitted:
+        st = mpn_for(p)[3]
+        tally[st] = tally.get(st, 0) + 1
+    print("sourcing (fitted parts): " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items())))
     print(f"ERC ok: {len(D.parts)} parts, {len(D.nets())} nets, {numbered} ICs with datasheet pin numbers; "
           f"functional only: {', '.join(D.functional_parts())}; all graded {REQUIRED[0]}…+{REQUIRED[1]} °C or wider")
     return 0

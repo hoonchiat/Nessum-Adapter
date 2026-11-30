@@ -143,21 +143,55 @@ class Design:
                     w.writerow([p.ref, p.value, pin, p.pin_names.get(pin, ""), p.pins[pin], p.datasheet])
         print(f"wrote {path}")
 
-    def write_bom(self, path):
-        """One line per group of identical parts (value, package, function, fitted)."""
+    def write_bom(self, path, mpn_for=None):
+        """One line per group of identical parts (value, package, function, fitted, note).
+        mpn_for(part) -> (manufacturer, mpn, alternate, status) adds the sourcing columns."""
         groups = {}
         for p in self.parts.values():
             key = (p.value, p.package, p.function, p.fitted, p.note)
-            groups.setdefault(key, []).append(p.ref)
+            groups.setdefault(key, []).append(p)
         rows = []
-        for (value, package, function, fitted, note), refs in groups.items():
-            refs.sort(key=_ref_key)
-            rows.append([", ".join(refs), len(refs), value, package, function,
-                         "yes" if fitted else "DNP", note])
+        for (value, package, function, fitted, note), parts in groups.items():
+            parts.sort(key=lambda p: _ref_key(p.ref))
+            src = mpn_for(parts[0]) if mpn_for else None
+            row = [", ".join(p.ref for p in parts), len(parts), value, package, function,
+                   "yes" if fitted else "DNP"]
+            if mpn_for:
+                row += list(src)
+            rows.append(row + [note])
         rows.sort(key=lambda r: _ref_key(r[0].split(",")[0]))
         with open(path, "w", newline="") as f:
             w = csv.writer(f, lineterminator="\n")
-            w.writerow(["refs", "qty", "value", "package", "function", "fitted", "notes"])
+            head = ["refs", "qty", "value", "package", "function", "fitted"]
+            if mpn_for:
+                head += ["manufacturer", "mpn", "alternate", "status"]
+            w.writerow(head + ["notes"])
+            w.writerows(rows)
+        print(f"wrote {path}")
+
+    def write_purchase(self, path, mpn_for, skip_status=("PCB",), last_status=("TBD",)):
+        """Purchasing view: one line per manufacturer part number, fitted parts only.
+        Parts whose status is in skip_status (copper features) are left out; lines whose
+        status is in last_status (no part chosen yet) go to the end."""
+        lines = {}
+        for p in self.parts.values():
+            if not p.fitted:
+                continue
+            mfr, mpn, alt, status = mpn_for(p)
+            if status in skip_status:
+                continue
+            desc = f"{p.value}, {p.package}"
+            key = (mfr, mpn, status, "" if mpn else desc)
+            e = lines.setdefault(key, {"refs": [], "desc": desc, "alt": alt})
+            e["refs"].append(p.ref)
+        rows = []
+        for (mfr, mpn, status, _), e in lines.items():
+            e["refs"].sort(key=_ref_key)
+            rows.append([mfr, mpn, len(e["refs"]), e["desc"], e["alt"], status, ", ".join(e["refs"])])
+        rows.sort(key=lambda r: (r[5] in last_status, _ref_key(r[6].split(",")[0])))
+        with open(path, "w", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["manufacturer", "mpn", "qty_per_board", "description", "alternate", "status", "refs"])
             w.writerows(rows)
         print(f"wrote {path}")
 
