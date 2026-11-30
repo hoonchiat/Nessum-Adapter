@@ -90,7 +90,8 @@ def bridge_and_nessum(option, nessum=SC1320A):
     netlabel(*u2["UART_TXD"], "NESSUM_UART_TX", side="left")
     netlabel(*u2["RESET_N"], "NESSUM_RST_N", side="left")
     netlabel(*u2["INT / GPIO"], "NESSUM_INT", side="left")
-    y3a, y3b = xtal(u2["XTAL_IN"][0] + 40, (u2["XTAL_IN"][1] + u2["XTAL_OUT"][1]) / 2, "Y3", "per datasheet")
+    y3a, y3b = xtal(u2["XTAL_IN"][0] + 40, (u2["XTAL_IN"][1] + u2["XTAL_OUT"][1]) / 2, "Y3",
+                    nessum.get("xtal", "per datasheet"))
     wire(u2["XTAL_IN"], (u2["XTAL_IN"][0] + 10, u2["XTAL_IN"][1]), (u2["XTAL_IN"][0] + 10, y3a[1]), y3a)
     wire(u2["XTAL_OUT"], (y3b[0] + 6, u2["XTAL_OUT"][1]), (y3b[0] + 6, y3b[1]), y3b)
     return u1, u2

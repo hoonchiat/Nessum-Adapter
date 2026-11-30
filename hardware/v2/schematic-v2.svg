@@ -217,7 +217,7 @@
 <text x="935.0" y="268" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Core supplies</text>
 <text x="935.0" y="286" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">AX88772C / hub: internal regulator</text>
 <text x="935.0" y="300" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">or external LDO per datasheet</text>
-<text x="935.0" y="314" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM: +3V3 + core rail TBD (U9)</text>
+<text x="935.0" y="314" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM: single +3V3 (on-chip DC-DC)</text>
 <text x="935.0" y="328" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CP2102N: internal oscillator</text>
 <line x1="1140" y1="300" x2="1150" y2="300" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1150" y1="290" x2="1150" y2="310" stroke="#1a1a1a" stroke-width="2"/>
@@ -366,7 +366,7 @@
 <text x="954" y="724" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">XTAL_IN</text>
 <line x1="960" y1="742" x2="982" y2="742" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="954" y="746" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">XTAL_OUT</text>
-<text x="860.0" y="850" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RMII + UART ASSUMED (A1); pins TBD</text>
+<text x="860.0" y="850" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">RMII + UART (brief); pins TBD</text>
 <line x1="946" y1="470" x2="946" y2="456" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="936" y1="456" x2="956" y2="456" stroke="#b3261e" stroke-width="2.4"/>
 <text x="946" y="450" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
@@ -400,7 +400,7 @@
 <rect x="1016" y="719.0" width="12" height="24" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1032" y1="721.0" x2="1032" y2="741.0" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1032" y1="731.0" x2="1042" y2="731.0" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1022" y="713.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Y3 per datasheet</text>
+<text x="1022" y="713.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Y3 31.25 MHz</text>
 <polyline points="982,720 992,720 992,731.0 1002,731.0" fill="none" stroke="#1f5f99" stroke-width="1.6" stroke-linejoin="round"/>
 <polyline points="982,742 1048,742 1048,731.0 1042,731.0" fill="none" stroke="#1f5f99" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="650" y="900" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Linux: asix driver → eth2. Carrier is always up (no PHY link);</text>
@@ -610,25 +610,25 @@
 <polygon points="922,1136 930,1127 1010.0,1127 1010.0,1145 930,1145" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="934" y="1140" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">NESSUM_INT</text>
 <text x="937" y="1060" font-size="9" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">R22/R23 0Ω</text>
-<text x="860" y="862" font-size="10" text-anchor="middle" font-weight="normal" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Multihop (A6) · RX 200/800 Ω TBD (M3)</text>
-<rect x="975" y="772" width="125" height="82" rx="4" fill="#fafafa" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text x="1037.5" y="790" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U9 core LDO</text>
-<text x="1037.5" y="808" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">+3V3 → core rail</text>
-<text x="1037.5" y="822" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">if needed (A4)</text>
-<text x="1037.5" y="836" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">DNP until datasheet</text>
-<rect x="975" y="864" width="125" height="82" rx="4" fill="#fafafa" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text x="1037.5" y="882" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U10 ext. memory</text>
-<text x="1037.5" y="900" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SPI flash / SDRAM</text>
-<text x="1037.5" y="914" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">if needed (A5)</text>
-<text x="1037.5" y="928" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">DNP until datasheet</text>
-<text x="1037" y="960" font-size="9" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">see docs/v2 §3</text>
+<text x="860" y="862" font-size="10" text-anchor="middle" font-weight="normal" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">Multihop · RX 800 Ω (daisy chain) · band x1</text>
+<rect x="975" y="772" width="125" height="82" rx="4" fill="#fafafa" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1037.5" y="790" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">DC-DC (on-chip)</text>
+<text x="1037.5" y="808" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1.8 V / 0.9 V</text>
+<text x="1037.5" y="822" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">external L/C per</text>
+<text x="1037.5" y="836" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">datasheet</text>
+<rect x="975" y="864" width="125" height="82" rx="4" fill="#fafafa" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1037.5" y="882" font-size="12" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U10 SPI flash</text>
+<text x="1037.5" y="900" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">serial NOR 2-4 MB</text>
+<text x="1037.5" y="914" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">IC firmware</text>
+<text x="1037.5" y="928" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">on U2 SPI flash I/F</text>
+<text x="1037" y="960" font-size="9" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">see docs/v2 §2</text>
 <rect x="1130" y="830" width="520" height="140" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="1142" y="850" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="1142" y="872" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. Rev 0 = architecture schematic: every part and net, no pin numbers.</text>
 <text x="1142" y="885" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. v2.0 = option C with the MegaChips MLKHN2601DM instead of the SC1320A.</text>
-<text x="1142" y="898" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. ASSUMED (A1): MLKHN2601DM has an RMII MAC + a UART host port. Confirm first.</text>
-<text x="1142" y="911" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. Reverse-RMII: AX88772C is the PHY side, so RMII nets connect by name.</text>
-<text x="1142" y="924" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. Dashed parts are TBD footprints, fitted only if the datasheet needs them.</text>
+<text x="1142" y="898" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. Per the Gen4-BPL brief: RMII MAC, UART, single 3.3 V, QFN64. Pinout pending.</text>
+<text x="1142" y="911" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. Reverse-RMII: AX88772C is the PHY side; MAC-to-MAC w/o MDIO to confirm (M9).</text>
+<text x="1142" y="924" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. U10 serial flash (2-4 MB) holds the IC firmware. Line driver is on-chip (no U6).</text>
 <text x="1142" y="937" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. MAC in U4 (93C56/66): no write-protect pin → root can change it.</text>
 <text x="1142" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">7. Host reaches the MLKHN2601DM UART: the IC must lock the key itself (M1/M2).</text>
 <text x="1142" y="963" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">8. R22/R23 (0Ω): remove to cut host access to the UART if it cannot lock.</text>

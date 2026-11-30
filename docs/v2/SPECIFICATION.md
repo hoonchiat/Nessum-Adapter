@@ -1,13 +1,13 @@
 # USB 2.0 ↔ Nessum Adapter — v2.0 Specification (MegaChips MLKHN2601DM)
 
-**Document status:** Draft v2.0-0.1, 2026-11-30
+**Document status:** Draft v2.0-0.2, 2026-11-30 (checked against the Gen4-BPL product brief)
 **Based on:** [v1 specification](../SPECIFICATION.md) (Draft v0.6, option C)
 
-> **Not yet checked against the MLKHN2601DM datasheet.** This design keeps v1's
-> architecture and swaps the Nessum IC. Everything about the new IC's pins, rails,
-> memory and security that the public material does not state is an **assumption**
-> (§3, A1–A8) or an **open question for MegaChips** (§4, M1–M8). Confirm **A1 first**:
-> it decides whether the architecture carries over at all.
+> **Checked against MegaChips' public Gen4-BPL product brief, not the full datasheet.**
+> The brief confirms the architecture (RMII MAC + UART, single 3.3 V, QFN64). It has no
+> pinout and no electrical tables, which presumably come with the datasheet from MegaChips
+> under NDA. Pin names on the schematic stay functional until then. The key-lock question
+> (M1/M2) is still the go/no-go for this no-microcontroller design.
 
 ---
 
@@ -15,19 +15,21 @@
 
 v2.0 is **option C with the MegaChips MLKHN2601DM in place of the Socionext SC1320A**.
 Option C is a USB2422 hub plus an ASIX AX88772C and a Silicon Labs CP2102N, with no
-microcontroller and no firmware.
+microcontroller and no firmware of our own.
 
 | Area | v1 | v2.0 |
 |---|---|---|
-| Nessum IC | Socionext SC1320A | **MegaChips MLKHN2601DM** (4th generation, IEEE 1901-2020) |
-| IC variant | — | **Multihop** recommended (A6); RX impedance **200 Ω or 800 Ω: open** (M3) |
-| Supply rails | single +3V3 | +3V3, plus a **core-rail LDO footprint U9** (DNP until the datasheet, A4) |
-| External memory | none | **footprint U10** (DNP until the datasheet, A5) |
-| Who must lock the network key | the SC1320A (v1 S1–S2) | the **MLKHN2601DM** (M1–M2): still the go/no-go for option C |
+| Nessum IC | Socionext SC1320A | **MegaChips MLKHN2601DM**: Gen4-BPL, IEEE 1901-2020, **Multihop**, **800 Ω RX** (daisy chain) |
+| Package | 7×7 mm QFN | **QFN64**: 4-layer board as before |
+| Supply | single +3V3 | **single +3V3**; the 1.8 V / 0.9 V core rails come from **on-chip DC-DC** (external L/C per datasheet) |
+| External memory | none | **U10: SPI NOR serial flash, 2–4 MB**, for the IC's firmware |
+| Line driver | external U6 "if required" | **integrated**: U6 removed |
+| Nessum IC clock | per datasheet | **31.25 MHz** (Y3) |
+| Who must lock the network key | the SC1320A (v1 S1–S2) | the **MLKHN2601DM** (M1–M2), still the go/no-go for option C |
 | Nessum command set (factory key, link status) | SC1320A, from Socionext (v1 S4) | MLKHN2601DM, from MegaChips (M4) |
-| Factory tool | `--backend c` | `--backend c --hw v2` (**v2 is now the default**; v1 boards use `--hw v1`) |
+| Factory tool | `--backend c` | `--backend c --hw v2` (**v2 is the default**; v1 boards use `--hw v1`) |
 
-**Unchanged**, provided A1 holds:
+**Unchanged:**
 - **Linux host side:** `asix` → `eth2`, `cp210x` → `/dev/nessum-mgmt`, the udev rules
   and the network config ([v1 §7–8](../SPECIFICATION.md#7-usb-device-definition)).
 - **USB topology and IDs:** the hub, AX88772C and CP2102N with the vendors' default
@@ -39,121 +41,181 @@ microcontroller and no firmware.
 - **Factory procedures:** run/block/quantity logging, labelling only after VERIFIED,
   and labels with QR codes.
 
-## 2. The MLKHN2601DM: what is known
+## 2. The MLKHN2601DM: facts from the product brief
 
-Only these facts are from public MegaChips/Nessum material (search results; the
-product brief itself has not been read yet):
+Source: [MegaChips Gen4-BPL product brief (PDF)](https://hd-plc.megachips.com/wp-content/uploads/2022/02/Megachips-Gen4-BPL_Product-Brief_230122.pdf)
+and the [Nessum Alliance chipset page](https://nessum.org/products/chipsets/mcc-gen4-bpl).
 
-- MegaChips' **4th-generation Nessum ("Gen4 BPL")** chip, built to **IEEE 1901-2020**,
-  IEEE 1901b and IEEE 1901c. That is the same generation as v1's SC1320A.
-- Two **receive-impedance variants: 200 Ω and 800 Ω**.
-- Two **network variants:** **Multi-hop**, and **Streamer ("Complete")**, aimed at
-  high-speed applications.
+| Item | From the brief |
+|---|---|
+| Standard | IEEE 1901-2020 (PHY/MAC), ITU-T G.9905 (Multihop routing). The Nessum page adds IEEE 1901b / 1901c. |
+| Integration | "PHY, MAC, AFE including high precision A/D, D/A data converters, programmable gain amplifier (PGA), bandpass filter, DC-DC converters, and line driver in a single compact package" |
+| CPU | 32-bit **RISC-V**, 125 MHz system clock, I/D cache. Runs FreeRTOS with an "Ethernet & Serial Bridge" stack (an IP stack is optional). |
+| Host / peripheral interfaces | **RMII / Ethernet MAC** (the block diagram shows it going to an "Ether PHY"), **UART ×3**, **SPI host I/F**, I2S, IrDA, I2C, PWM, PDM, Manchester, JTAG, GPIO (24 DIO) |
+| Memory | **external serial flash, 2–4 MB**, on the SPI flash interface |
+| Security blocks | **AES-128** (AES-GCM block), **OTP**, CRC, watchdog |
+| Supply | **3.3 V** single supply; on-chip DC-DC for 1.8 V / 0.9 V; on-chip POR and PLL |
+| Clock | **31.25 MHz** |
+| Power | **0.27 W** typical |
+| Package / temperature | **QFN64**, **−40 to +85 °C** |
+| Modulation / FEC | Wavelet OFDM; RS/CC, LDPC |
+| Media | "any type of wiring (AC or DC power lines, coaxial cables, twisted-pair, phone lines, etc.)" |
+| EMC | "Meets EN50561-1 EMC requirements" |
+| Dev resources | Gen4-BPL EVK with power control, channel monitoring, net test and a Network Manager |
 
-Sources: [Nessum Alliance chipset page](https://nessum.org/products/chipsets/mcc-gen4-bpl) ·
-[MegaChips Gen4 BPL product brief (PDF)](https://hd-plc.megachips.com/wp-content/uploads/2022/02/Megachips-Gen4-BPL_Product-Brief_230122.pdf).
+**Channels** (selectable band ↔ PHY rate):
 
-**Not known yet:**
-- the host interfaces;
-- supply rails and power consumption;
-- package and size;
-- internal memory;
-- whether the line driver is integrated;
-- the crystal;
-- the security features: key storage and locking;
+| Channel | Band (MHz) | PHY rate (Mbit/s) |
+|---|---|---|
+| ×2 | 4–56 | 500 |
+| **×1** | **2–28** | **240** |
+| ×1/2 | 1–14 | 120 |
+| ×1/4 | 0.5–7 | 60 |
+| ×1/8 | 0.25–3.5 | 30 |
+| ×1/16 | 0.13–1.8 | 15 |
+| ×1/32 | 0.06–0.88 | 7.5 |
+
+**Variants:**
+
+| Part | Version | RX impedance | Brief's guidance |
+|---|---|---|---|
+| MLKHN2500DM | Streamer | 200 Ω | Streamer: up to 500 Mbit/s PHY, 128 nodes, single-hop mesh, TDM + CSMA/CA |
+| MLKHN2600DM | Streamer | 800 Ω | |
+| MLKHN2501DM | **Multihop** | 200 Ω | "200-Ohm version for **Free Topology** networks" |
+| **MLKHN2601DM** | **Multihop** | **800 Ω** | "800-Ohm RX impedance … mainly used in **daisy chain** networks" |
+
+Multihop: up to 320 Mbit/s PHY, **1024 nodes**, 10-hop mesh/repeater (CMSR, ITU-T
+G.9905), CSMA/CA, "extending range up to 10x".
+
+**Inconsistency to clear with MegaChips:** the Nessum page describes the 2501DM as
+"Multi-hop or Streamer: Long range" and the 2601DM as "Multi-hop or Streamer: High
+Speed". The brief lists both simply as Multihop. This spec follows the brief.
+
+**Not in the brief:**
+- the pinout and pin functions;
+- I/O voltage levels;
+- the DC-DC external parts;
+- whether the RMII port can source the 50 MHz REF_CLK, and whether it needs MDIO;
+- the UART command set;
+- where and how the network key is stored and locked;
+- secure boot;
 - price and availability.
 
-## 3. Assumptions register
+## 3. Variant choice
 
-Each line says what v2.0 assumes, where it shows in the design, and what changes if it
-is wrong. The schematic marks them by number.
+**MLKHN2601DM (Multihop, 800 Ω) is right for the RS-485 twisted pair.** RS-485 wiring
+is a daisy chain (bus with short stubs), which is exactly what MegaChips recommends the
+800 Ω variant for. Multihop also covers long runs and many nodes (up to 1024, 10 hops).
 
-| # | Assumption | In the design | If wrong |
+**24 V AC/DC cables are often wired as a free topology** (stars and branches to each
+load). For those installations, MegaChips recommends the 200 Ω variant,
+**MLKHN2501DM**. If the 24 V installed base is mostly free topology:
+- build a second BOM variant with the 2501DM (same QFN64 package; confirm it is
+  pin-compatible, M3);
+- **do not mix** 200 Ω and 800 Ω nodes on one cable until MegaChips confirms that this
+  works.
+
+**Band:** use the **×1 channel (2–28 MHz)**, as v1 planned, or narrower on noisy lines.
+The ×2 channel (4–56 MHz) needs a new EMC assessment for unshielded field wiring and is
+not planned.
+
+## 4. Assumptions register
+
+| # | Assumption | Status after the brief | In the design |
 |---|---|---|---|
-| **A1** | **The MLKHN2601DM has an RMII MAC host port for data and a UART for commands** (as the MegaChips MLKHN150x and the SC1320A do). | Reverse-RMII to the AX88772C; CP2102N on the UART | **MII:** the AX88772C's Reverse-MII mode may work (check its datasheet). **RGMII/SGMII only:** replace the AX88772C with a USB bridge that has an RGMII port (e.g. Microchip LAN7801, in-kernel `lan78xx` driver; MAC-to-MAC operation without a PHY to be confirmed); review the hub and the host config. **SPI data only:** option C no longer works, so fall back to option A (RT1062 MCU). |
-| A2 | The UART uses 3.3 V logic and needs no flow control beyond RX/TX. | CP2102N TXD/RXD via R22/R23; GPIO0 → reset, GPIO1 ← interrupt | Level shifter, or wire RTS/CTS (the CP2102N has them) |
-| A3 | Power stays well inside the USB 2.0 budget (2.5 W). | Bus-powered, U5 buck ≥ 1 A | Raise U5. Above ~1.5 W in total, plan for external power. |
-| A4 | 3.3 V I/O, possibly plus one core rail. | U9 LDO footprint, DNP | More rails: add regulators, re-do the power section |
-| A5 | Program/packet memory is integrated, as on the MLKHN150x (128 Mb SDRAM on-die). | U10 footprint (SPI flash / SDRAM), DNP | Fit U10. External SDRAM means more layers and length matching. |
-| A6 | **Multihop variant**: long RS-485 runs and 24 V building wiring with several nodes need relaying. | BOM note | Streamer only for point-to-point, high-speed links |
-| A7 | The line driver is integrated, or a reference-design part is named. | U6 footprint (0–1) | Fit U6 per the reference design |
-| A8 | The IC can source or accept the 50 MHz RMII reference clock; Y3 is its own crystal. | Y2 DNP option, Y3 | Fit Y2 |
+| **A1** | RMII MAC for data + UART for commands | **Confirmed** (RMII/Ethernet MAC, UART ×3). Still open: **MAC-to-MAC** use against the AX88772C's Reverse-RMII without a real PHY (M9) | Reverse-RMII to the AX88772C; CP2102N on a UART |
+| A2 | UART at 3.3 V logic, RX/TX only | Likely (3.3 V supply); I/O levels not stated | CP2102N via R22/R23 |
+| A3 | Power well inside the USB 2.0 budget | **Confirmed**: 0.27 W typical | U5 buck ≥ 1 A (ample) |
+| A4 | Possible second rail | **Resolved: single 3.3 V**, on-chip DC-DC | U9 removed; DC-DC L/C per datasheet |
+| A5 | Memory integrated | **Wrong: needs 2–4 MB external SPI flash** | **U10 fitted** |
+| A6 | Multihop variant | **Confirmed by the brief's guidance** for daisy-chain RS-485 (§3) | U2 = MLKHN2601DM |
+| A7 | Line driver integrated or named | **Resolved: integrated** | U6 removed |
+| A8 | REF_CLK and crystal | Crystal **31.25 MHz**; REF_CLK direction still open (M9) | Y3 31.25 MHz; Y2 50 MHz DNP kept |
 
-**Package:** unknown. A fine-pitch BGA (like the MLKHN150x's 238-ball LBGA) means at
-least a 4-layer board with via-in-pad or 6 layers, plus X-ray inspection. A QFN keeps
-v1's 4-layer board.
-
-## 4. Questions for MegaChips
+## 5. Questions for MegaChips
 
 | # | Question | Impact |
 |---|---|---|
-| **M1** | **Blocking.** Can the MLKHN2601DM store the network key in its own non-volatile storage, so that it cannot be read back over the UART, the RMII side, or by probing external memory? | Option C viability. "No" means option A. |
-| **M2** | **Blocking.** Can key read-back and key changes be permanently disabled after factory programming? | Option C viability. "No" means option A, or cutting R22/R23 after programming (no in-field status). |
-| M3 | Which RX-impedance variant (200 Ω or 800 Ω) suits a 120 Ω RS-485 twisted pair and a 24 V AC/DC cable with loads? Does the choice change the coupling transformer (T1)? | Part number, T1, line-side layout |
-| M4 | The UART (or other) command set for configuration, key loading, lock and link status: documented and licensed for our factory tools? | `Mlkhn2601Uart` in [`optionc.py`](../../host/tools/optionc.py) |
-| M5 | Does the IC report Nessum link state (pin or command)? | In-field status over `/dev/nessum-mgmt` |
-| M6 | Interoperability on one cable with Socionext SC1320A nodes (also IEEE 1901-2020) and with MLKHN150x (HD-PLC3) nodes. | Mixing v1 and v2 units; installed base |
-| M7 | Price at our volume, distribution (DigiKey / MegaChips store), lead time, low-volume support, eval kit. | Go/no-go |
-| M8 | Datasheet (NDA?), reference design (AFE, coupling, line driver), EMC data for 2–28 MHz on unshielded pairs. | Rev A schematic, compliance plan |
+| **M1** | **Blocking.** Where is the network key stored? The chip has **OTP** and AES-GCM, but its firmware and configuration live in the **external SPI flash (U10)**. If the key is in U10 in clear, anyone who reads the flash chip gets the common key. Is it in OTP, or encrypted with an OTP-held key? | Option C viability. "No" means option A (RT1062). |
+| **M2** | **Blocking.** Can key read-back and key changes over the UART (and the RMII side) be permanently disabled after factory programming? Is there secure boot, so a reflashed U10 cannot bypass the lock? | Option C viability. Fallback: option A, or cut R22/R23 after programming. |
+| M3 | Confirm the variant: 800 Ω for daisy-chained RS-485 and 200 Ω for free-topology 24 V wiring. Are the 2601DM and 2501DM pin-compatible? Can 200 Ω and 800 Ω nodes share a cable? Resolve the Nessum page / brief inconsistency. Is a different T1 needed per variant? | BOM variants, T1 |
+| M4 | The UART command set (or the "Ethernet & Serial Bridge" management interface) for configuration, key loading, lock and link status: documented and licensed for our factory tools? Which of the 3 UARTs? | `Mlkhn2601Uart` in [`optionc.py`](../../host/tools/optionc.py) |
+| M5 | Link-state reporting (pin or command) | In-field status over `/dev/nessum-mgmt` |
+| M6 | Interoperability with Socionext SC1320A nodes (also IEEE 1901-2020) and with MLKHN150x (HD-PLC3) nodes | Mixing v1 and v2 units |
+| M7 | Price at our volume, distribution, lead time, low-volume support, EVK | Go/no-go |
+| M8 | Full datasheet (pinout, I/O levels, DC-DC parts), reference design (coupling, T1), approved SPI flash list | Rev A schematic |
+| **M9** | Can the RMII MAC connect **MAC-to-MAC** to a Reverse-RMII bridge (AX88772C) with no PHY? Does the firmware need MDIO / PHY auto-negotiation, can it be set to fixed 100 Mbit/s full duplex, and which side drives the 50 MHz REF_CLK? | Datapath. "No" means a real PHY pair, or option A. |
 
-## 5. Datapath
+## 6. Datapath
 
 ```
-Linux ─USB HS─► [USB2422 hub] ─┬─► [AX88772C] ─Reverse-RMII (A1)─► [MLKHN2601DM MAC] ─► Nessum PHY/AFE ─► medium
-                               └─► [CP2102N]  ────UART (A1, A2)──► [MLKHN2601DM command interface]
+Linux ─USB HS─► [USB2422 hub] ─┬─► [AX88772C] ─Reverse-RMII─► [MLKHN2601DM RMII MAC] ─► PHY/AFE + line driver ─► medium
+                               └─► [CP2102N]  ────UART─────► [MLKHN2601DM UART]
+                                                              [U10 SPI flash 2–4 MB: IC firmware]
 ```
 
-Throughput: expected to stay limited by the line, not the USB or RMII side
-([v1 §3.3](../SPECIFICATION.md#33-throughput-budget)). Check this against the
-MLKHN2601DM's PHY rate once known. If the Streamer variant can exceed ~95 Mbit/s of
-application throughput, the 100 Mbit/s RMII link becomes the ceiling.
+**Throughput:** Multihop reaches up to 320 Mbit/s PHY (240 Mbit/s on the ×1 2–28 MHz
+channel). On good lines the **100 Mbit/s RMII link can become the ceiling**; on long or
+noisy RS-485 and 24 V runs the line still dominates. Every other v2.0 change keeps the
+100 Mbit/s AX88772C. If measured throughput sits at the RMII limit, a gigabit bridge
+with an RGMII port is a later option, but only if the MLKHN2601DM's MAC supports RGMII,
+which the brief does not show.
 
-## 6. Hardware
+## 7. Hardware
 
 - **Schematic rev 0:** [`../../hardware/v2/schematic-v2.svg`](../../hardware/v2/schematic-v2.svg),
   generated by [`../../hardware/v2/gen_v2.py`](../../hardware/v2/gen_v2.py), which reuses
   the option C generator.
-- **BOM:** [`../../hardware/v2/bom-v2.csv`](../../hardware/v2/bom-v2.csv). Changed from v1's
-  option C: U2, U6, Y3 and T1 notes; new **U9** (core LDO, DNP) and **U10** (external
-  memory, DNP).
+- **BOM:** [`../../hardware/v2/bom-v2.csv`](../../hardware/v2/bom-v2.csv). Changes from
+  v1's option C:
+  - **U2** is now the MLKHN2601DM;
+  - **U10** SPI flash is added;
+  - **Y3** is 31.25 MHz;
+  - **U6** (line driver) is removed;
+  - the DC-DC L/C is added per the datasheet.
 
 ![v2.0 schematic rev 0](../images/schematic-v2.png)
 
-Dashed parts on the sheet are footprints, fitted only if the datasheet needs them.
-MLKHN2601DM pin names are functional placeholders.
+## 8. Power budget
 
-## 7. Host software and factory tooling
+| Load | Estimate |
+|---|---|
+| MLKHN2601DM | **0.27 W** typical (brief) |
+| U10 SPI flash | < 0.05 W |
+| USB2422 hub + AX88772C + CP2102N | TBD from datasheets ([v1 §5](../SPECIFICATION.md#5-power-budget-preliminary)) |
+| Regulator losses | ~15 % |
+| **USB 2.0 budget** | **2.5 W**. The Nessum IC now takes about a tenth of it. |
 
-- **Linux:** no change if A1 holds (`asix`, `cp210x`, the same udev rules and `eth2`).
-  If A1 fails toward RGMII, the bridge's driver changes (e.g. `lan78xx`), and the udev
-  rule and the factory EEPROM backend change with it.
+## 9. Host software and factory tooling
+
+- **Linux:** no change: `asix`, `cp210x`, the same udev rules and `eth2`.
 - **Factory tools:** `factory_program.py` and `factory_ui.py` take `--hw v1|v2`, with
   **v2 as the default**. With v2 the station drives the MLKHN2601DM through
   `Mlkhn2601Uart`. Until MegaChips provides the command set (M4), it stops with a clear
-  message **before any MAC address is reserved**, exactly as v1 does for the SC1320A.
-  The station header shows the hardware version.
+  message **before any MAC address is reserved**. The station header shows the hardware
+  version.
+- **U10 programming:** the SPI flash needs the MegaChips firmware image before or
+  during production. Either pre-program it at the distributor, or program it in-circuit
+  through a test-pad footprint. Add the pads at rev A once M8 says how MegaChips loads
+  firmware.
 - **Option A fallback (RT1062):** if M1/M2 rule out option C, the existing firmware
-  carries over. Its Nessum layer (`firmware/platform/rt1062/plat_rt1062.c`) uses a
-  placeholder line protocol either way. Implement the MegaChips commands there.
+  carries over. Implement the MegaChips commands in the Nessum layer of
+  `firmware/platform/rt1062/plat_rt1062.c`.
 
-## 8. Power budget
+## 10. Plan
 
-TBD from the datasheet (A3). v1's budget applies to everything except U2, U9 and U10:
-[v1 §5](../SPECIFICATION.md#5-power-budget-preliminary). For comparison, MegaChips'
-previous generation (MLKHN1500AM) drew ~0.57 W active, which still fits.
-
-## 9. Plan
-
-1. **Get the datasheet and product brief** (NDA if required) and check **A1**. That is
-   the go/no-go for keeping option C's datapath. Then go through A2–A8 and update
-   `gen_v2.py`: pin names, rails, and fit or remove U9/U10/U6/Y2.
-2. **Get answers to M1/M2** (key storage and lock), the go/no-go for option C, and **M3**
-   (variant).
-3. **Eval set-up:** a MegaChips Gen4 eval board (RMII exposed), an AX88772C board in
-   Reverse-RMII mode, and a CP2102N on the IC's UART. Verify `asix` → `eth2` on the
-   AM62x, `iperf3` across a Nessum link on a real RS-485 pair and on a 24 V cable, and
-   interoperability with any v1 units (M6).
-4. **Factory backend:** implement `Mlkhn2601Uart` from the M4 command set. Then make a
-   first run with `--hw v2`.
-5. **Schematic rev A** with real pin numbers, then layout, EMC pre-compliance, and
-   key-lock verification from the host (attempt read-back and change).
+1. **Ask MegaChips M1, M2 and M9** (key storage and lock, MAC-to-MAC RMII). These
+   decide whether option C still works with this chip. Also request the datasheet,
+   reference design and command set (M4, M8).
+2. **Eval set-up:**
+   - a Gen4-BPL EVK pair;
+   - an AX88772C board in Reverse-RMII mode on the EVK's RMII;
+   - a CP2102N on its UART.
+   Verify `asix` → `eth2` on the AM62x, and run `iperf3` across a Nessum link on a real
+   RS-485 pair (daisy chain, 800 Ω) and on a 24 V cable. Note whether that 24 V wiring is
+   daisy-chain or free topology (M3).
+3. **Factory backend:** implement `Mlkhn2601Uart` from the M4 command set. Decide how
+   U10 gets its firmware. Then make a first run with `--hw v2`.
+4. **Schematic rev A:** real pin numbers from the datasheet, DC-DC parts, U10 wiring and
+   programming pads. Then layout, EMC pre-compliance (×1 channel), and key-lock
+   verification from the host, including an attempt to read the key out of U10.

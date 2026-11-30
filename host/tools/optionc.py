@@ -241,8 +241,8 @@ class Sc1320aUart(NessumIc):
 
 
 class Mlkhn2601Uart(NessumIc):
-    """MegaChips MLKHN2601DM (v2.0) over /dev/ttyUSB* (CP2102N). Waiting for the
-    command set (v2 spec M4); the UART itself is an assumption (A1)."""
+    """MegaChips MLKHN2601DM (v2.0) over /dev/ttyUSB* (CP2102N). The chip has three
+    UARTs (Gen4-BPL brief); waiting for the command set and which UART (v2 spec M4)."""
 
     def __init__(self, tty):
         self.tty = tty
