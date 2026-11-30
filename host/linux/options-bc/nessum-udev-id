@@ -4,8 +4,9 @@
 # Usage (from a udev rule):  IMPORT{program}="/usr/local/lib/nessum/nessum-udev-id %p"
 #
 # Prints NESSUM_ADAPTER=1 (and NESSUM_HUB=<hub>) when the USB device that owns the
-# given sysfs devpath sits behind a non-root hub that carries BOTH an AX88772C
-# (0b95:772b) and a CP2102N (10c4:ea60), i.e. the on-board hub of an option C adapter.
+# given sysfs devpath sits behind a non-root hub that carries BOTH a USB-Ethernet bridge
+# (v1: AX88772C 0b95:772b; v2: LAN9500Ai 0424:9e00) and a CP2102N (10c4:ea60), i.e. the
+# on-board hub of an option C adapter.
 # This identifies the adapter by topology, so blank units need no custom USB strings.
 # Same rule as optionc.find_adapters() in host/tools.
 #
@@ -29,7 +30,7 @@ cp=0
 for c in "$hub"/*; do
   [ -f "$c/idVendor" ] || continue
   id="$(cat "$c/idVendor"):$(cat "$c/idProduct")"
-  [ "$id" = "0b95:772b" ] && ax=$((ax + 1))
+  { [ "$id" = "0b95:772b" ] || [ "$id" = "0424:9e00" ]; } && ax=$((ax + 1))
   [ "$id" = "10c4:ea60" ] && cp=$((cp + 1))
 done
 

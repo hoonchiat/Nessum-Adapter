@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the v2.0 board schematic set, BOM, netlist and pin table (rev 0.6).
+"""Generate the v2.0 board schematic set, BOM, netlist and pin table (rev 0.7).
 
     python3 hardware/v2/gen_board.py
 
@@ -11,8 +11,9 @@ symbol exactly once, nothing DC-connects the field side to the host GND). Exits
 non-zero if the check fails.
 
 Design: option C with the MegaChips MLKHN2601DM, with the review fixes of
-docs/v2/REVIEW.md. The AX88772C runs with its internal PHY, linked PHY-to-PHY to a
-LAN8720A RMII PHY in front of the MLKHN2601DM, because the in-kernel asix driver needs
+docs/v2/REVIEW.md. The USB-Ethernet bridge (LAN9500Ai since rev 0.7; AX88772C before)
+runs with its internal PHY, linked PHY-to-PHY to a LAN8720A RMII PHY in front of the
+MLKHN2601DM, because the in-kernel drivers (smsc95xx, asix) need
 a real PHY. Power comes from an external 24 V AC/DC supply through an isolated flyback
 (LM5180); USB VBUS is only sensed. Pin numbers come from the datasheets listed in
 DATASHEETS; the MLKHN2601DM pinout is under NDA, so its symbol stays functional.
@@ -29,14 +30,14 @@ import schlib as S  # noqa: E402
 from netlib import D, chip, connector, crystal, decaps, flag, mech, notes_box, series, single, table, two  # noqa: E402
 
 DATE = "2026-11-30"
-REV = "rev 0.6"
+REV = "rev 0.7"
 OUT = os.path.join(HERE, "sheets")
 SHEETS = [
     ("1", "overview", "Overview, block diagram, sheet index"),
     ("2", "power-input", "24 V AC/DC input, isolated 5 V"),
     ("3", "usb-3v3", "USB-C, ESD, 3.3 V buck"),
     ("4", "usb-hub-mgmt", "USB hub and management UART"),
-    ("5", "usb-ethernet", "USB-Ethernet bridge (AX88772C)"),
+    ("5", "usb-ethernet", "USB-Ethernet bridge (LAN9500Ai)"),
     ("6", "rmii-phy", "PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK"),
     ("7", "nessum", "Nessum IC and firmware flash"),
     ("8", "line", "Line interface"),
@@ -46,8 +47,8 @@ N = len(SHEETS)
 
 # Where each pin number comes from (also written to pins-v2.csv).
 DATASHEETS = {
-    "U1": "ASIX AX88772C V1.31 (2016), Table 1 + pin diagram",
-    "U4": "Microchip 93AA/LC/C56A/B/C DS21794G, Table 3-1 (SOIC)",
+    "U1": "Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)",
+    "U4": "Microchip 93AA/LC/C56A/B/C DS21794G, Table 3-1 (SOIC; 'A' = x8, pin 6 NC)",
     "U5": "TI TLV62569 SLVSDG1C, Pin Functions (SOT23-5 DBV)",
     "U7": "Microchip USB2422 DS00001726B, Table 2-2",
     "U8": "Silicon Labs CP2102N data sheet rev 1.1, Table 5.2 (QFN24)",
@@ -62,13 +63,49 @@ DATASHEETS = {
 }
 
 
+# Temperature grade of every IC and specified part (rev 0.7, R-T1). The board is rated for
+# −40…+70 °C ambient; with ~15 K internal rise each part must cover −40…+85 °C.
+AMBIENT = (-40, 70)
+REQUIRED = (-40, 85)
+TEMP_GRADE = {
+    "U1": (-40, 85, "LAN9500AI-ABZJ, industrial (DS00001875D note 8-5)"),
+    "U2": (-40, 85, "MLKHN2601DM (Gen4-BPL brief)"),
+    "U4": (-40, 85, "93LC56A-I/SN, I grade (DS21794G)"),
+    "U5": (-40, 125, "TLV62569, TJ (SLVSDG1C)"),
+    "U7": (-40, 85, "USB2422-I/MJ (DS00001726B)"),
+    "U8": (-40, 85, "CP2102N-A02-GQFN24, grade G"),
+    "U10": (-40, 85, "W25Q32JVSSIQ, I grade (rev G)"),
+    "U11": (-40, 85, "LAN8720AI (DS00002165B)"),
+    "U12": (-40, 150, "LM5180, TJ (SNVSB06D)"),
+    "D2": (-55, 125, "USBLC6-2SC6, TJ"),
+    "Y2": (-40, 85, "specified on the BOM"),
+    "L4": (-40, 85, "specified on the BOM"),
+    "L7": (-40, 85, "specified on the BOM"),
+    "D3": (-40, 85, "specified on the BOM"),
+}
+
+
+def temperature_errors():
+    """Every numbered IC (and U2) must have a grade covering REQUIRED."""
+    errors = []
+    for p in D.parts.values():
+        if p.pin_count is None and p.ref != "U2":
+            continue
+        g = TEMP_GRADE.get(p.ref)
+        if g is None:
+            errors.append(f"{p.ref} ({p.value}): no temperature grade recorded")
+        elif g[0] > REQUIRED[0] or g[1] < REQUIRED[1]:
+            errors.append(f"{p.ref} ({p.value}): rated {g[0]}…{g[1]} °C, needs {REQUIRED[0]}…{REQUIRED[1]} °C")
+    return errors
+
+
 def frame(num, heading, notes, draw):
     name, title = next((s[1], s[2]) for s in SHEETS if s[0] == num)
     D.sheet = num
     S.begin(f"Nessum Adapter v2.0 {REV} - sheet {num}: {title}")
     draw()
     notes_box(notes)
-    S.draw_title_block(f"v2.0 {REV} — {heading}", "MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A",
+    S.draw_title_block(f"v2.0 {REV} — {heading}", "MegaChips MLKHN2601DM · 24 V AC/DC · −40…+70 °C · hub + LAN9500Ai + LAN8720A",
                        "v2/gen_board.py", DATE, f"{num} / {N}")
     os.makedirs(OUT, exist_ok=True)
     S.save(os.path.join(OUT, f"sheet{num}-{name}.svg"))
@@ -83,12 +120,12 @@ def ic(*args, **kw):
 # ============================================================================ sheet 2
 def sheet_power_input():
     S.section(30, 40, 1150, 360, "24 V AC/DC INPUT · FILTER · RECTIFIER  (field side: VPRI / PGND)")
-    connector(70, 110, "J5", "2-pin 5.08 mm pluggable", "5.08 mm terminal block", "24 V AC/DC supply input", [
+    connector(70, 110, "J5", "2-pin 5.08 mm pluggable", "5.08 mm terminal block, −40…+105 °C", "24 V AC/DC supply input", [
         ("1", "24V~/= A", "PWR_IN_A"), ("2", "24V~/= B", "PWR_IN_B"),
     ])
-    two("F", 380, 128, "F2", "PTC 0.5 A hold, 60 V", "1812, UL 1434", "Input fault limit", "PWR_IN_A", "PWR_A_F",
+    two("F", 380, 128, "F2", "PTC 0.5 A hold, 60 V", "1812, UL 1434, −40…+85 °C", "Input fault limit", "PWR_IN_A", "PWR_A_F",
         vertical=False)
-    ic(570, 108, 110, "L7", "CM choke", "SMD common-mode choke, ≥ 1 A", "Input common-mode choke (EMC, C-E2)",
+    ic(570, 108, 110, "L7", "CM choke", "SMD common-mode choke, ≥ 1 A, −40…+85 °C", "Input common-mode choke (EMC, C-E2)",
        [("A in", "PWR_A_F", "1"), ("B in", "PWR_IN_B", "3")], [("A out", "PWR_A_C", "2"), ("B out", "PWR_B_C", "4")],
        pins=4, name="CM choke")
     two("L", 900, 128, "L5", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line A)",
@@ -101,7 +138,7 @@ def sheet_power_input():
                                      ("D12", "PGND", "PWR_A_L"), ("D13", "PGND", "PWR_B_L")]):
         two("SD", 110 + i * 95, 305, ref, "100V 1A", "SMA Schottky", "Input bridge rectifier", a, k)
     S.text(60, 385, "D10–D13: Schottky bridge — AC, or DC of either polarity.", size=10, fill=S.MUTED)
-    two("CP", 540, 315, "C80", "220µF 63V", "Al electrolytic 10×12.5 mm, 105 °C, ≥ 0.5 A ripple",
+    two("CP", 540, 315, "C80", "220µF 63V", "Al hybrid polymer 10×12.5 mm, −55…+105 °C, ≥ 0.5 A ripple",
         "Input bulk (100 Hz ripple at 24 V AC)", "VPRI", "PGND")
     two("C", 660, 315, "C81", "4.7µF 100V", "1210 X7R", "U12 input capacitor (Design 1 CIN), at VIN/GND",
         "VPRI", "PGND")
@@ -121,10 +158,10 @@ def sheet_power_input():
         ["Power", "~1.8 W typ. (≈ 75 mA at 24 V DC)"],
         ["Converter", "U12 LM5180 PSR flyback, +5V ±1.5 %, 1 A"],
         ["Isolation", "T2 + slot ≥ 1.5 kVrms functional (as T1)"],
-        ["USB VBUS", "sensed only: hub, CP2102N, AX88772C"],
+        ["USB VBUS", "sensed only: hub, CP2102N, ESD"],
         ["Shared pair", "J5 may sit on the PLC pair: L5/L6 (R-L7)"],
         ["Source", "SELV only; US: NEC Class 2 (≤ 30 V rms, 100 VA)"],
-        ["Ambient", "0–50 °C declared (AX88772CLF is 0–70 °C)"],
+        ["Ambient", "−40…+70 °C; every IC rated ≥ −40…+85 °C"],
     ], size=10, row_h=22)
 
     S.section(30, 420, 1620, 550, "ISOLATED FLYBACK  (U12 LM5180, TI Design 1: 24 V → 5 V 1 A, no optocoupler)  ·  "
@@ -147,7 +184,7 @@ def sheet_power_input():
         "FLY_CLAMP")
     two("Z", 930, 690, "D14", "24V 1W", "PowerDI-123 Zener", "U12 primary clamp (DCLAMP)", "FLY_CLAMP", "VPRI",
         pins=("K", "A"), side_a="right")
-    D.part("T2", "30µH 3:1 flyback", "Würth 750317605 / Coilcraft YA8779-BL",
+    D.part("T2", "30µH 3:1 flyback", "Würth 750317605 / Coilcraft YA8779-BL, −40…+125 °C",
            "Isolated flyback transformer, ≥ 1.5 kVrms", note="pin numbers per its datasheet at rev A")
     t = S.transformer(1180, 600, "T2", "30 µH, 3:1")
     for pin, key, net, side in (("P1", "p1", "VPRI", "left"), ("P2", "p2", "FLY_SW", "left"),
@@ -165,7 +202,7 @@ def sheet_power_input():
         "PGND", "GND", fitted=False, side_a="left")
     two("SD", 1400, 570, "D16", "40V 2A", "SOD-123F Schottky", "Flyback output rectifier (DFLY)", "FLY_SEC", "+5V",
         vertical=False)
-    two("C", 1470, 650, "C83", "100µF 6.3V", "1210 X5R", "Flyback output (COUT)", "+5V", "GND")
+    two("C", 1470, 650, "C83", "100µF 6.3V", "1210 X7S", "Flyback output (COUT)", "+5V", "GND")
     two("Z", 1580, 650, "D17", "5.6V", "SOD-523 Zener", "Output clamp / no-load limit (DOUT)", "+5V", "GND",
         pins=("K", "A"))
     single("TP11", "test point", "TP 1.0 mm pad", "Test point", "+5V", 1460, 770)
@@ -183,7 +220,7 @@ def sheet_power_input():
 # ============================================================================ sheet 3
 def sheet_usb_3v3():
     S.section(30, 40, 760, 930, "USB-C (DEVICE, SELF-POWERED) · ESD · VBUS SENSE · INDICATOR")
-    connector(90, 110, "J1", "USB-C receptacle (USB 2.0, 16P)", "USB-C 16P SMT", "Host connection", [
+    connector(90, 110, "J1", "USB-C receptacle (USB 2.0, 16P)", "USB-C 16P SMT, −40…+85 °C", "Host connection", [
         ("A4 A9 B4 B9", "VBUS", "VBUS"),
         ("A6 B6", "D+", "USB_DP"),
         ("A7 B7", "D-", "USB_DN"),
@@ -212,7 +249,7 @@ def sheet_usb_3v3():
     S.line(30, 600, 790, 600, color="#c9ced6", width=1, dash="4 4")
     S.text(42, 622, "POWER INDICATOR · TEST POINTS", size=12, weight="bold", fill=S.MUTED)
     series(120, 700, ("R", "R6", "1k", "0402", "Power LED resistor", "+3V3", "LED_PWR"),
-           ("LED", "D5", "green", "0603", "Power LED", "LED_PWR", "GND"), gap=80)
+           ("LED", "D5", "green", "0603, −40…+85 °C", "Power LED", "LED_PWR", "GND"), gap=80)
     single("TP1", "test point", "TP 1.0 mm pad", "Test point", "VBUS", 400, 700)
     single("TP2", "test point", "TP 1.0 mm pad", "Test point", "+3V3", 400, 760)
     single("TP3", "test point", "TP 1.0 mm pad", "Test point", "GND", 400, 820)
@@ -222,9 +259,9 @@ def sheet_usb_3v3():
        [("VIN", "+5V", "4"), ("EN", "+5V", "1"), ("GND", "GND", "2")],
        [("SW", "BUCK_SW", "3"), ("FB", "BUCK_FB", "5")], pins=5)
     two("L", 1500, 152, "L1", "2.2µH 2A", "2520, Isat ≥ 2 A", "Buck inductor", "BUCK_SW", "+3V3")
-    decaps(880, 330, "+5V", [("C1", "10µF 10V", "0805 X5R"), ("C86", "100nF", "0402 X7R")], pitch=90)
-    two("C", 1150, 330, "C2", "22µF 6.3V", "0805 X5R", "Buck output", "+3V3", "GND")
-    two("C", 1240, 330, "C7", "22µF 6.3V", "0805 X5R", "Buck output", "+3V3", "GND")
+    decaps(880, 330, "+5V", [("C1", "10µF 16V", "1206 X7R"), ("C86", "100nF", "0402 X7R")], pitch=90)
+    two("C", 1150, 330, "C2", "22µF 10V", "1206 X7R", "Buck output", "+3V3", "GND")
+    two("C", 1240, 330, "C7", "22µF 10V", "1206 X7R", "Buck output", "+3V3", "GND")
     two("R", 1380, 330, "R4", "100k 1%", "0402", "Feedback divider (top)", "+3V3", "BUCK_FB")
     two("R", 1380, 450, "R5", "22.1k 1%", "0402", "Feedback divider (bottom)", "BUCK_FB", "GND", side_a="left")
     two("C", 1540, 330, "C8", "22pF", "0402 C0G", "Feed-forward (optional)", "+3V3", "BUCK_FB", fitted=False)
@@ -241,7 +278,7 @@ def sheet_usb_3v3():
 
 # ============================================================================ sheet 4
 def sheet_hub():
-    S.section(30, 40, 1000, 930, "USB 2.0 HUB  (U7 USB2422: port 1 → AX88772C, port 2 → CP2102N)")
+    S.section(30, 40, 1000, 930, "USB 2.0 HUB  (U7 USB2422-I: port 1 → LAN9500Ai, port 2 → CP2102N)")
     ic(330, 100, 300, "U7", "USB2422-I/MJ", "SQFN-24 4×4, EP", "2-port USB 2.0 HS hub (industrial)", [
         ("USBDP_UP", "USB_DP", "20"), ("USBDM_UP", "USB_DN", "19"), None,
         ("VBUS_DET", "HUB_VBUS_DET", "16"), ("RESET_N", "HUB_RESET_N", "15"), None,
@@ -256,10 +293,10 @@ def sheet_hub():
         ("SUSP_IND/NON_REM0", "HUB_NON_REM0", "17"), ("SMBDATA/NON_REM1", "HUB_NON_REM1", "13"),
         ("SMBCLK/CFG_SEL", "HUB_CFG_SEL", "14"), ("NC", "NC", "6"),
     ], pins=24, ep=True, bottom_note="pin numbers: USB2422 DS00001726B Table 2-2")
-    crystal(170, 600, "Y4", "24MHz", "3225, ±50 ppm, CL 12 pF", "HUB_XI", "HUB_XO", ("C10", "C11"), "18pF")
+    crystal(170, 600, "Y4", "24MHz", "3225, ±50 ppm total, −40…+85 °C, CL 12 pF", "HUB_XI", "HUB_XO", ("C10", "C11"), "18pF")
     two("R", 90, 760, "R10", "12.0k 1%", "0402", "Hub USB bias resistor (DS: 12.0 kΩ ±1 %)", "HUB_RBIAS", "GND",
         side_a="right")
-    two("C", 210, 760, "C12", "1µF", "0402 X5R", "Hub core regulator filter (DS: 1.0 µF low ESR)", "HUB_CRFILT",
+    two("C", 210, 760, "C12", "1µF", "0603 X7R", "Hub core regulator filter (DS: 1.0 µF low ESR)", "HUB_CRFILT",
         "GND")
     two("C", 300, 760, "C18", "100nF", "0402 X7R", "Hub PLL regulator filter (DS: ≤ 0.1 µF)", "HUB_PLLFILT", "GND")
     two("R", 480, 640, "R11", "10k", "0402", "Hub reset pull-up (RC POR)", "+3V3", "HUB_RESET_N")
@@ -273,8 +310,8 @@ def sheet_hub():
         side_a="left")
     two("R", 770, 880, "R16", "10k", "0402", "Strap CFG_SEL = 0 (internal default config)", "HUB_CFG_SEL", "GND",
         side_a="left")
-    decaps(90, 900, "+3V3", [("C13", "100nF", "0402 X7R"), ("C14", "1µF", "0402 X5R"),
-                             ("C15", "100nF", "0402 X7R"), ("C16", "4.7µF", "0603 X5R")], pitch=80)
+    decaps(90, 900, "+3V3", [("C13", "100nF", "0402 X7R"), ("C14", "1µF", "0603 X7R"),
+                             ("C15", "100nF", "0402 X7R"), ("C16", "4.7µF 10V", "0805 X7R")], pitch=80)
     S.text(420, 930, "C13 → pin 1 (0.1 µF), C14 → pin 9 (1.0 µF, DS), C15 → pin 18", size=10, fill=S.MUTED)
 
     S.section(1050, 40, 600, 930, "MANAGEMENT UART  (U8 CP2102N → /dev/nessum-mgmt)")
@@ -297,8 +334,8 @@ def sheet_hub():
     two("R", 1440, 710, "R21", "47.5k 1%", "0402", "CP2102N VBUS divider (bottom)", "CP_VBUS", "GND",
         side_a="left")
     two("R", 1580, 590, "R24", "1k", "0402", "CP2102N RSTb pull-up (DS: 1 kΩ to VIO)", "+3V3", "CP_RST_N")
-    decaps(1110, 880, "+3V3", [("C20", "4.7µF", "0603 X5R"), ("C21", "100nF", "0402 X7R"),
-                               ("C25", "4.7µF", "0603 X5R"), ("C24", "100nF", "0402 X7R")], pitch=75)
+    decaps(1110, 880, "+3V3", [("C20", "4.7µF 10V", "0805 X7R"), ("C21", "100nF", "0402 X7R"),
+                               ("C25", "4.7µF 10V", "0805 X7R"), ("C24", "100nF", "0402 X7R")], pitch=75)
     S.text(1420, 875, "C20/C21 → VDD + VREGIN (6, 7)", size=10, fill=S.MUTED)
     S.text(1420, 890, "C25/C24 → VIO (5)", size=10, fill=S.MUTED)
     S.text(1420, 905, "DS: 4.7 µF + 0.1 µF per power pin", size=10, fill=S.MUTED)
@@ -306,88 +343,100 @@ def sheet_hub():
 
 # ============================================================================ sheet 5
 def sheet_usb_ethernet():
-    S.section(30, 40, 800, 930, "USB-ETHERNET BRIDGE  (U1 AX88772C, internal PHY → eth2)")
-    ic(300, 100, 250, "U1", "AX88772CLF", "LQFP-64 7×7 (no EP)", "USB 2.0 to 10/100 Ethernet (asix driver)", [
-        ("DP", "HUB_DN1_DP", "56"), ("DM", "HUB_DN1_DN", "57"), ("V_BUS", "VBUS", "50"), None,
-        ("RESET_N", "AX_RST_N", "45"), None,
-        ("XTL25P", "AX_XI", "2"), ("XTL25N", "AX_XO", "3"), None,
-        ("EECS", "EE_CS", "39"), ("EECK", "EE_CLK", "38"), ("EEDIO", "EE_DIO", "40"), None,
-        ("RSET_BG", "AX_RSET_BG", "5"), ("RREF", "AX_RREF", "58"), None,
-        ("VCC3R3", "+3V3", "52"), ("VCC3IO", "+3V3", "16, 44"),
-        ("VCC33A_H", "+3V3_AX_A", "60"), ("VCC33A_PLL", "+3V3_AX_A", "59"), ("VCC3A3", "+3V3_AX_A", "6"), None,
-        ("V18F (reg. out)", "AX_V18", "51"), ("VCCK", "AX_V18", "20, 24, 36, 49"), ("VCC18A", "AX_V18", "1, 11"),
-        ("VCC18A_PLL", "AX_V18", "64"),
+    S.section(30, 40, 800, 930, "USB-ETHERNET BRIDGE  (U1 LAN9500Ai, internal PHY → eth2, −40…+85 °C)")
+    ic(300, 100, 260, "U1", "LAN9500AI-ABZJ", "QFN-56 8×8, EP", "USB 2.0 to 10/100 Ethernet (smsc95xx driver)", [
+        ("USBDP", "HUB_DN1_DP", "12"), ("USBDM", "HUB_DN1_DN", "11"), ("VBUS_DET", "+3V3", "20"), None,
+        ("nRESET", "ETH_RST_N", "24"), None,
+        ("XI", "ETH_XI", "18"), ("XO", "ETH_XO", "19"), None,
+        ("EECS", "EE_CS", "30"), ("EECLK/PWR_SEL", "EE_CLK", "29"), ("EEDO/AUTOMDIX_EN", "EE_DI", "31"),
+        ("EEDI", "EE_DO", "32"), None,
+        ("EXRES", "ETH_EXRES", "8"), ("USBRBIAS", "ETH_USBRBIAS", "16"), None,
+        ("VDD33IO", "+3V3", "25, 35, 48, 51, 52"), ("TEST1", "+3V3", "49"),
+        ("VDD33A", "+3V3_ETH_A", "4, 9, 15"), None,
+        ("VDDCORE (reg. out)", "ETH_VCORE", "21, 50"), ("VDDPLL", "ETH_VPLL", "10"),
+        ("VDDUSBPLL", "ETH_VUSBPLL", "17"),
     ], [
-        ("TXOP", "AX_TXP", "12"), ("TXON", "AX_TXN", "13"), ("RXIP", "AX_RXP", "9"), ("RXIN", "AX_RXN", "10"), None,
-        ("MFA2/RMII_N", "AX_LED_LINK", "19"), ("MFA3/PHY_N", "NC", "21"), ("MFA0/MDC", "NC", "17"),
-        ("MFA1/MDIO", "NC", "18"), None,
-        ("MFB0–MFB7", "NC", "28-35"), ("GPIO_0/PME", "NC", "27"), ("GPIO_1", "NC", "26"), ("GPIO_2", "NC", "25"),
-        ("EXTWAKEUP_N", "NC", "23"), None,
-        ("SD", "GND", "7"), ("TEST0", "GND", "47"), ("TEST1", "GND", "46"), ("X1", "GND", "62"), ("X2", "NC", "61"),
-        ("TCLK_1/_0/_EN", "NC", "41-43"), None,
-        ("GND", "GND", "15, 22, 37, 48"), ("GND18A", "GND", "4, 8, 14"), ("GND3R3/33A_PLL/33A_H", "GND", "53-55"),
-        ("GND18A_PLL", "GND", "63"),
-    ], pins=64, name="ASIX AX88772C", bottom_note="pin numbers: AX88772C datasheet V1.31, Table 1")
-    S.text(60, 800, "Mode straps (DS §2.2): MFA2/RMII_N (19) = 1 → MAC mode with the INTERNAL PHY.", size=10,
+        ("TXP", "ETH_TXP", "3"), ("TXN", "ETH_TXN", "2"), ("RXP", "ETH_RXP", "6"), ("RXN", "ETH_RXN", "5"), None,
+        ("nLNKA_LED/GPIO9", "ETH_LED_LINK", "27"), ("nSPD_LED/GPIO10", "NC", "28"), ("nFDX_LED/GPIO8", "NC", "26"),
+        None,
+        ("PHY_SEL", "GND", "34"), ("TEST2, TEST3", "GND", "13, 33"), None,
+        ("TXD0–3 (straps: PU/PD)", "NC", "53-56"), ("MII TXEN…TXCLK", "NC", "41-47"),
+        ("JTAG nTRST…TDI", "NC", "36-40"), ("MDC, MDIO (GPIO2/1)", "NC", "22, 23"), ("nPHY_INT", "NC", "1"),
+        ("NC", "NC", "7, 14"), None,
+        ("VSS (EP only)", "GND", "EP"),
+    ], pins=56, ep=True, name="Microchip LAN9500Ai",
+       bottom_note="pin numbers: LAN950x DS00001875D Table 3-9 (56-QFN)")
+    S.text(60, 755, "Straps (DS Table 3-1/3-2/3-4, latched at POR / nRESET; internal 50 µA pulls):", size=10,
            fill=S.MUTED)
-    S.text(60, 815, "Pin 19 has an internal pull-up; D6 + R31 hang from +3V3, so it reads high at reset.",
+    S.text(60, 770, "PHY_SEL 34 = 0 → internal PHY (smsc95xx: phylib, PHY address 1; it fails to bind without a PHY).",
            size=10, fill=S.MUTED)
-    S.text(60, 830, "MFA3, MFB0–7, GPIO_0–2, EXTWAKEUP_N: internal pulls, NC. EECK low at reset = normal speed.",
+    S.text(60, 785, "PWR_SEL (EECLK 29) = 1 via R33 → self-powered without EEPROM config. EECS pull-down R34 (DS).",
            size=10, fill=S.MUTED)
-    S.text(60, 845, "SD, TEST0/1, X1 → GND; X2, TCLK_* NC (DS Table 1). RESET_N: internal POR + pull-up.",
+    S.text(60, 800, "EEP_SIZE (53) PU = 1 → 256/512-byte x8 EEPROM. PORT_SWAP 54, RMT_WKP 55, EEP_DISABLE 56: PD = 0.",
            size=10, fill=S.MUTED)
-    S.text(60, 860, "EEDIO is ONE pin: it drives U4 DI and reads U4 DO (both tied to EE_DIO).", size=10,
-           fill=S.MUTED)
+    S.text(60, 815, "AUTOMDIX_EN (EEDO 31) PU = 1. VBUS_DET to +3V3: permanently attached to the hub (DS Table 3-4).",
+           size=10, fill=S.MUTED)
+    S.text(60, 830, "TEST1 → VDD33IO, TEST2/TEST3 → VSS, pins 7/14 NC (DS). MII, JTAG, MDIO pins unused in internal-PHY",
+           size=10, fill=S.MUTED)
+    S.text(60, 845, "mode (internal pulls). The driver enables the LED function of pins 26–28.", size=10, fill=S.MUTED)
 
-    S.section(850, 40, 800, 260, "CONFIGURATION EEPROM  (U4 93LC56C, x16, 128 words)")
-    ic(1010, 110, 130, "U4", "93LC56C", "SOIC-8", "AX88772C configuration EEPROM (x16)",
-       [("CS", "EE_CS", "1"), ("CLK", "EE_CLK", "2"), ("DI", "EE_DIO", "3"), ("DO", "EE_DIO", "4")],
-       [("VCC", "+3V3", "8"), ("ORG", "+3V3", "6"), ("NC", "NC", "7"), ("VSS", "GND", "5")],
-       pins=8, name="93LC56C-I/SN")
+    S.section(850, 40, 800, 260, "CONFIGURATION EEPROM  (U4 93LC56A, x8, 256 bytes)")
+    ic(1010, 110, 130, "U4", "93LC56A", "SOIC-8", "LAN9500Ai configuration EEPROM (x8)",
+       [("CS", "EE_CS", "1"), ("CLK", "EE_CLK", "2"), ("DI", "EE_DI", "3"), ("DO", "EE_DO", "4")],
+       [("VCC", "+3V3", "8"), ("NC", "NC", "6"), ("NC", "NC", "7"), ("VSS", "GND", "5")],
+       pins=8, name="93LC56A-I/SN (pin 6 NC on 'A')")
     two("C", 1330, 150, "C32", "100nF", "0402 X7R", "Decoupling (+3V3, U4)", "+3V3", "GND")
-    S.text(1400, 130, "ORG high → x16 (DS21794G).", size=10, fill=S.MUTED)
-    S.text(1400, 145, "Map (AX88772C DS §4): MAC words", size=10, fill=S.MUTED)
-    S.text(1400, 160, "04h–06h, checksum word 18h low", size=10, fill=S.MUTED)
-    S.text(1400, 175, "byte; see sheet 9.", size=10, fill=S.MUTED)
+    two("R", 1440, 150, "R33", "10k", "0402", "Strap PWR_SEL = 1 (self-powered) on EECLK", "+3V3", "EE_CLK")
+    two("R", 1560, 215, "R34", "10k", "0402", "EECS pull-down (DS: prevents false select at power-up)", "EE_CS",
+        "GND", side_a="left")
+    S.text(870, 255, "x8 required (DS §5.7: 128 × 8 or 256/512 × 8). Map (Table 5-57): 00h = A5h signature,",
+           size=10, fill=S.MUTED)
+    S.text(870, 270, "01h–06h MAC, 09h config flags. The factory writes only 01h–06h (sheet 9).", size=10,
+           fill=S.MUTED)
 
     S.section(850, 320, 800, 290, "CLOCK · BIAS · RESET · LINK LED")
-    crystal(960, 410, "Y1", "25MHz", "3225, ±50 ppm, CL 12 pF", "AX_XI", "AX_XO", ("C30", "C31"), "18pF")
-    two("R", 1130, 420, "R30", "12.1k 1%", "0402", "AX88772C PHY bias (RSET_BG, DS: 12.1 kΩ ±1 %)", "AX_RSET_BG",
+    crystal(960, 410, "Y1", "25MHz", "3225, ±50 ppm total, −40…+85 °C, CL 12 pF", "ETH_XI", "ETH_XO",
+            ("C30", "C31"), "18pF")
+    two("R", 1130, 420, "R30", "12.0k 1%", "0402", "LAN9500Ai PHY bias EXRES (DS: 12.0 kΩ ±1 % for 'A')",
+        "ETH_EXRES", "GND", side_a="right")
+    two("R", 1270, 420, "R32", "12.0k 1%", "0402", "LAN9500Ai USB bias USBRBIAS (DS: 12 kΩ ±1 %)", "ETH_USBRBIAS",
         "GND", side_a="right")
-    two("R", 1270, 420, "R32", "12.1k 1%", "0402", "AX88772C USB PHY bias (RREF, DS: 12.1 kΩ ±1 %)", "AX_RREF",
-        "GND", side_a="right")
-    two("C", 1130, 540, "C78", "100nF", "0402 X7R", "AX88772C reset delay (option)", "AX_RST_N", "GND",
+    two("C", 1130, 540, "C78", "100nF", "0402 X7R", "LAN9500Ai reset delay (option)", "ETH_RST_N", "GND",
         side_a="right", fitted=False)
-    single("TP10", "test point", "TP 1.0 mm pad", "Test point", "AX_RST_N", 1270, 520)
-    series(1540, 390, ("R", "R31", "1k", "0402", "AX88772C link LED resistor", "+3V3", "AX_LED_A"),
-           ("LED", "D6", "green", "0603", "Link/activity LED (on-board PHY link)", "AX_LED_A", "AX_LED_LINK"),
-           gap=90)
+    single("TP10", "test point", "TP 1.0 mm pad", "Test point", "ETH_RST_N", 1270, 520)
+    series(1540, 390, ("R", "R31", "1k", "0402", "LAN9500Ai link LED resistor", "+3V3", "ETH_LED_A"),
+           ("LED", "D6", "green", "0603, −40…+85 °C", "Link/activity LED (on-board PHY link)", "ETH_LED_A",
+            "ETH_LED_LINK"), gap=90)
 
-    S.section(850, 630, 800, 340, "SUPPLIES  (on-chip 3.3 → 1.8 V regulator: V18F, ≤ 150 mA)")
-    two("FB", 960, 690, "FB2", "120R@100M", "0603", "AX88772C analog 3.3 V filter", "+3V3", "+3V3_AX_A")
-    decaps(1130, 700, "+3V3", [("C39", "10µF", "0603 X5R"), ("C35", "100nF", "0402 X7R"),
-                               ("C36", "100nF", "0402 X7R"), ("C37", "100nF", "0402 X7R")], pitch=62)
-    decaps(892, 805, "+3V3_AX_A", [("C41", "1µF", "0402 X5R"), ("C40", "100nF", "0402 X7R"),
-                                   ("C46", "100nF", "0402 X7R"), ("C47", "100nF", "0402 X7R")], pitch=72)
-    decaps(1190, 805, "AX_V18", [("C33", "10µF", "0603 X5R"), ("C34", "100nF", "0402 X7R"),
-                                 ("C38", "100nF", "0402 X7R"), ("C58", "100nF", "0402 X7R"),
-                                 ("C59", "100nF", "0402 X7R"), ("C75", "100nF", "0402 X7R"),
-                                 ("C76", "100nF", "0402 X7R"), ("C77", "100nF", "0402 X7R")], pitch=57)
-    S.text(870, 905, "+3V3: C39 bulk, C35 → VCC3R3 52, C36/C37 → VCC3IO 16/44.  +3V3_AX_A: C40/C46/C47 → 60/59/6.",
-           size=10, fill=S.MUTED)
-    S.text(870, 920, "AX_V18: C33 10 µF on V18F 51 (DS: Cout ≥ 3.3 µF), one 100 nF per 1.8 V pin: VCCK 20/24/36/49,",
-           size=10, fill=S.MUTED)
-    S.text(870, 935, "VCC18A 1/11, VCC18A_PLL 64. Check the ASIX reference design for beads on VCC18A/_PLL at rev A.",
-           size=10, fill=S.MUTED)
+    S.section(850, 630, 800, 340, "SUPPLIES  (DS §4 Figure 4-1: internal core regulator → VDDCORE)")
+    two("FB", 985, 690, "FB2", "120R@100M 0.5A", "0603", "LAN9500Ai analog 3.3 V filter (VDD33A)", "+3V3",
+        "+3V3_ETH_A")
+    two("FB", 985, 760, "FB5", "120R@100M 0.5A", "0603", "VDDCORE → VDDPLL filter (DS Fig. 4-1)", "ETH_VCORE",
+        "ETH_VPLL")
+    two("FB", 985, 830, "FB6", "120R@100M 0.5A", "0603", "VDDCORE → VDDUSBPLL filter (DS Fig. 4-1)", "ETH_VCORE",
+        "ETH_VUSBPLL")
+    decaps(1130, 700, "+3V3", [("C39", "10µF", "0805 X7R"), ("C35", "100nF", "0402 X7R"),
+                               ("C36", "100nF", "0402 X7R"), ("C37", "100nF", "0402 X7R"),
+                               ("C38", "100nF", "0402 X7R"), ("C34", "100nF", "0402 X7R")], pitch=62)
+    decaps(1130, 820, "+3V3_ETH_A", [("C41", "1µF", "0603 X7R"), ("C40", "100nF", "0402 X7R"),
+                                     ("C46", "100nF", "0402 X7R"), ("C47", "100nF", "0402 X7R")], pitch=95)
+    decaps(1130, 920, "ETH_VCORE", [("C33", "1µF", "0603 X7R, ESR ≈ 0.1 Ω"), ("C58", "100nF", "0402 X7R"),
+                                    ("C59", "100nF", "0402 X7R")], pitch=90)
+    decaps(1430, 920, "ETH_VPLL", [("C75", "100nF", "0402 X7R")], pitch=90)
+    decaps(1560, 920, "ETH_VUSBPLL", [("C76", "100nF", "0402 X7R")], pitch=90)
+    S.text(1500, 690, "C35–C38, C34 → VDD33IO", size=10, fill=S.MUTED)
+    S.text(1500, 705, "25/35/48/51/52; C39 bulk.", size=10, fill=S.MUTED)
+    S.text(1500, 810, "C40/C46/C47 → VDD33A", size=10, fill=S.MUTED)
+    S.text(1500, 825, "4/9/15; C41 bulk.", size=10, fill=S.MUTED)
 
 
 # ============================================================================ sheet 6
 def sheet_rmii_phy():
     S.section(30, 40, 700, 600, "PHY-TO-PHY LINK  (U1 internal PHY ↔ U11, on-board, no magnetics)")
-    for i, (ref, a, b) in enumerate([("C42", "AX_TXP", "PHY_RXP"), ("C43", "AX_TXN", "PHY_RXN"),
-                                     ("C44", "AX_RXP", "PHY_TXP"), ("C45", "AX_RXN", "PHY_TXN")]):
+    for i, (ref, a, b) in enumerate([("C42", "ETH_TXP", "PHY_RXP"), ("C43", "ETH_TXN", "PHY_RXN"),
+                                     ("C44", "ETH_RXP", "PHY_TXP"), ("C45", "ETH_RXN", "PHY_TXN")]):
         two("C", 380, 120 + i * 70, ref, "100nF", "0402 X7R", "PHY-to-PHY AC coupling", a, b, vertical=False)
-    for i, (ref, net) in enumerate([("R40", "AX_TXP"), ("R41", "AX_TXN"), ("R42", "AX_RXP"), ("R43", "AX_RXN"),
+    for i, (ref, net) in enumerate([("R40", "ETH_TXP"), ("R41", "ETH_TXN"), ("R42", "ETH_RXP"), ("R43", "ETH_RXN"),
                                     ("R44", "PHY_TXP"), ("R45", "PHY_TXN"), ("R46", "PHY_RXP"),
                                     ("R47", "PHY_RXN")]):
         x = 110 + (i % 4) * 150
@@ -397,7 +446,7 @@ def sheet_rmii_phy():
            size=10, fill=S.MUTED)
 
     S.section(30, 660, 700, 310, "50 MHz RMII REF_CLK  (Y2 → U11 CLKIN and U2 REF_CLK, star)")
-    ic(150, 740, 130, "Y2", "50MHz osc", "2520 oscillator, 3.3 V, ±50 ppm", "RMII REF_CLK source",
+    ic(150, 740, 130, "Y2", "50MHz osc", "2520 oscillator, 3.3 V, ±50 ppm total, −40…+85 °C", "RMII REF_CLK source",
        [("OE/ST", "+3V3", "1"), ("VDD", "+3V3", "4")], [("OUT", "OSC50_OUT", "3"), ("GND", "GND", "2")],
        pins=4, name="50 MHz CMOS osc")
     two("C", 110, 880, "C57", "100nF", "0402 X7R", "Decoupling (+3V3, Y2)", "+3V3", "GND")
@@ -426,7 +475,7 @@ def sheet_rmii_phy():
         side_a="right")
     two("R", 1450, 520, "R51", "0R", "0402", "PHY reset from Nessum GPIO (option)", "NESSUM_PHY_RST_N",
         "PHY_RST_N", vertical=False, fitted=False)
-    two("C", 820, 680, "C50", "1µF", "0402 X5R", "PHY core regulator output", "PHY_VDDCR", "GND")
+    two("C", 820, 680, "C50", "1µF", "0603 X7R", "PHY core regulator output", "PHY_VDDCR", "GND")
     two("C", 920, 680, "C51", "470pF", "0402 C0G", "PHY core regulator output", "PHY_VDDCR", "GND")
     two("R", 1050, 680, "R49", "1.5k", "0402", "MDIO pull-up", "+3V3", "RMII_MDIO")
     two("R", 1180, 680, "R50", "10k", "0402", "PHY reset pull-up (RC POR)", "+3V3", "PHY_RST_N")
@@ -439,7 +488,7 @@ def sheet_rmii_phy():
         side_a="right", fitted=False)
     two("FB", 860, 925, "FB3", "120R@100M", "0603", "PHY analog supply filter", "+3V3", "+3V3_PHY_A")
     decaps(1040, 910, "+3V3_PHY_A", [("C52", "100nF", "0402 X7R"), ("C53", "100nF", "0402 X7R"),
-                                     ("C54", "4.7µF", "0603 X5R")], pitch=100)
+                                     ("C54", "4.7µF 10V", "0805 X7R")], pitch=100)
     S.text(1330, 860, "XTAL2 (4) NC with an external", size=10, fill=S.MUTED)
     S.text(1330, 875, "clock (DS pin table).", size=10, fill=S.MUTED)
     S.text(1330, 890, "nINT (14) open-drain, unused.", size=10, fill=S.MUTED)
@@ -476,7 +525,7 @@ def sheet_nessum():
     two("R", 110, 430, "R65", "10k", "0402", "Boot strap pull-down (per DS)", "NS_BOOT", "GND", fitted=False)
     two("R", 260, 430, "R66", "10k", "0402", "Boot strap pull-up (per DS)", "+3V3", "NS_BOOT", fitted=False)
     series(110, 600, ("R", "R67", "1k", "0402", "PLC link LED resistor", "NESSUM_LED", "LED_NS_A", False),
-           ("LED", "D7", "yellow", "0603", "PLC link LED (firmware TBD)", "LED_NS_A", "GND", False), gap=80)
+           ("LED", "D7", "yellow", "0603, −40…+85 °C", "PLC link LED (firmware TBD)", "LED_NS_A", "GND", False), gap=80)
     S.text(60, 740, "R65/R66: boot-mode straps, values per", size=10, fill=S.MUTED)
     S.text(60, 754, "datasheet (unknown). D7/R67: fit once", size=10, fill=S.MUTED)
     S.text(60, 768, "the firmware drives a link-LED GPIO.", size=10, fill=S.MUTED)
@@ -484,16 +533,16 @@ def sheet_nessum():
     S.text(60, 804, "(sheet 9, DNP).", size=10, fill=S.MUTED)
 
     # right: clock, DC-DC, supplies, flash
-    crystal(1110, 130, "Y3", "31.25MHz", "3225, ±50 ppm, CL per DS", "NS_XI", "NS_XO", ("C60", "C61"), "per DS")
+    crystal(1110, 130, "Y3", "31.25MHz", "3225, ±50 ppm total, −40…+85 °C, CL per DS", "NS_XI", "NS_XO", ("C60", "C61"), "per DS")
     two("L", 1150, 300, "L2", "2.2µH TBD", "2016, per DS", "Nessum DC-DC 1.8 V inductor", "NS_SW1", "NS_1V8")
     two("L", 1150, 380, "L3", "2.2µH TBD", "2016, per DS", "Nessum DC-DC 0.9 V inductor", "NS_SW2", "NS_0V9")
-    decaps(1330, 300, "NS_1V8", [("C63", "10µF", "0603 X5R"), ("C65", "100nF", "0402 X7R")], pitch=80)
-    decaps(1500, 300, "NS_0V9", [("C64", "10µF", "0603 X5R"), ("C66", "100nF", "0402 X7R")], pitch=80)
+    decaps(1330, 300, "NS_1V8", [("C63", "10µF 10V", "0805 X7R"), ("C65", "100nF", "0402 X7R")], pitch=80)
+    decaps(1500, 300, "NS_0V9", [("C64", "10µF 10V", "0805 X7R"), ("C66", "100nF", "0402 X7R")], pitch=80)
     decaps(1060, 500, "+3V3", [("C67", "100nF", "0402 X7R"), ("C68", "100nF", "0402 X7R"),
                                ("C69", "100nF", "0402 X7R"), ("C71", "100nF", "0402 X7R"),
-                               ("C70", "10µF", "0603 X5R")], pitch=60)
+                               ("C70", "10µF 10V", "0805 X7R")], pitch=60)
     two("FB", 1420, 470, "FB4", "120R@100M", "0603", "Nessum analog supply filter", "+3V3", "+3V3_NS_A")
-    decaps(1430, 560, "+3V3_NS_A", [("C72", "100nF", "0402 X7R"), ("C73", "4.7µF", "0603 X5R")], pitch=100)
+    decaps(1430, 560, "+3V3_NS_A", [("C72", "100nF", "0402 X7R"), ("C73", "4.7µF 10V", "0805 X7R")], pitch=100)
     S.text(1040, 440, "DC-DC parts (L2/L3, C63–C66) per datasheet; values are placeholders.", size=10,
            fill=S.MUTED)
 
@@ -526,7 +575,7 @@ def sheet_line():
            size=10, fill=S.MUTED)
     S.text(120, 590, "replace with the MegaChips reference design (M8).", size=10, fill=S.MUTED)
 
-    D.part("T1", "wideband 1:1 TBD", "SMD signal transformer", "Line coupling transformer, ≥1.5 kVrms")
+    D.part("T1", "wideband 1:1 TBD", "SMD signal transformer, −40…+85 °C or wider", "Line coupling transformer, ≥1.5 kVrms")
     t = S.transformer(800, 335, "T1", "2–28 MHz, ratio per ref. design")
     for pin, key, net, side in (("1", "p1", "XFMR_P1", "left"), ("2", "p2", "XFMR_P2", "left"),
                                 ("3", "s1", "XFMR_S1", "right"), ("4", "s2", "XFMR_S2", "right")):
@@ -542,7 +591,7 @@ def sheet_line():
         vertical=False)
     two("C", 1030, 365, "C4", "100nF 100V", "1206 X7R", "DC block (24 V DC / 50–60 Hz AC)", "XFMR_S2", "LINE_B_C",
         vertical=False)
-    ic(1180, 560, 120, "L4", "CM choke", "SMD common-mode choke, low DM leakage 2–28 MHz",
+    ic(1180, 560, 120, "L4", "CM choke", "SMD common-mode choke, low DM leakage 2–28 MHz, −40…+85 °C",
        "Line common-mode choke (CE line-port emissions, C-E1)",
        [("A in", "LINE_A_C", "1"), ("B in", "LINE_B_C", "3")], [("A out", "LINE_A", "2"), ("B out", "LINE_B", "4")],
        pins=4, name="CM choke")
@@ -552,10 +601,10 @@ def sheet_line():
         vertical=False, fitted=False)
     two("TVS", 1420, 450, "D1", "SMBJ40CA", "SMB", "Line TVS, 40 V standoff, bidirectional", "LINE_A",
         "LINE_B", side_a="right", side_b="right")
-    ic(1180, 720, 110, "D3", "GDT 3-electrode", "3-electrode GDT, 90 V", "Line surge to chassis (outdoor runs)",
+    ic(1180, 720, 110, "D3", "GDT 3-electrode", "3-electrode GDT, 90 V, −40…+85 °C", "Line surge to chassis (outdoor runs)",
        [("A", "LINE_A", "1"), ("B", "LINE_B", "3")], [("G", "CHASSIS", "2")], pins=3, fitted=False,
        name="GDT 90 V")
-    connector(1530, 160, "J2", "2-pin 5.08 mm pluggable", "5.08 mm terminal block", "Field line connector",
+    connector(1530, 160, "J2", "2-pin 5.08 mm pluggable", "5.08 mm terminal block, −40…+105 °C", "Field line connector",
               [("1", "LINE_A", "LINE_A"), ("2", "LINE_B", "LINE_B")], side="left")
     S.text(900, 860, "Medium: existing RS-485 twisted pair (daisy chain → 800 Ω RX variant) OR 24 V AC/DC cable.",
            size=10, fill=S.MUTED)
@@ -600,12 +649,12 @@ def sheet_test():
     S.section(610, 40, 1040, 930, "CONFIGURATION THE BOARD NEEDS (factory station / straps)")
     table(630, 90, [190, 200, 630], [
         ["Device", "Setting", "Value / why (datasheet reference)"],
-        ["U4 AX88772C EEPROM", "MAC address", "words 04h–06h, MAC0 = low byte of 04h = ethtool byte 0x08 (DS §4.1.3)"],
-        ["", "Checksum", "word 18h low byte = 0xFF − Σ bytes of words 07h–0Eh (DS §4); MAC not covered"],
-        ["", "Bad/blank image", "ROM defaults (DS §4.2); asix still reads words 04h–06h and writes the node ID"],
-        ["", "Flag 01h", "keep ROM default 1DFDh: SP=1, RWU=1, REF50_O=0, EPOM copper, PHY_ISO=1"],
-        ["", "Power", "ROM default self-powered is correct (24 V supply): nothing to write (R-U1)"],
-        ["", "PHY mode", "internal PHY: pin 19 strap high, NOT Reverse-RMII (R-E1)"],
+        ["U4 LAN9500Ai EEPROM", "MAC address", "bytes 01h–06h, first octet at 01h (DS Table 5-57); smsc95xx reads 01h"],
+        ["", "Signature 00h", "left blank (≠ A5h): no autoload, HW defaults + straps apply (DS §5.7.3)"],
+        ["", "Driver", "smsc95xx reads 01h–06h at bind, writes ADDRL/H; invalid → random MAC"],
+        ["", "Power / RWU", "self-powered by PWR_SEL strap (R33); no remote wakeup (RMT_WKP = 0)"],
+        ["", "Custom strings", "optional: full image with A5h + descriptors per Table 5-57"],
+        ["", "PHY mode", "internal PHY: PHY_SEL pin 34 = 0, NOT an external MII PHY (R-E1)"],
         ["U8 CP2102N", "Power mode", "self-powered (board runs from 24 V, R-U1)"],
         ["", "GPIO.0 / GPIO.1", "push-pull, reset state high (NESSUM_RST_N) / input (INT)"],
         ["", "Serial / strings", "factory-unique serial identifies the unit; strings optional"],
@@ -621,17 +670,19 @@ def sheet_test():
         ["Rail", "Consumers"],
         ["24 V AC/DC → VPRI (field)", "J5 → F2 → L5/L6 → D10–D13 → C80: U12 LM5180 only (isolated by T2)"],
         ["+5V (U12, isolated)", "U5 buck (and D18 bench option from VBUS, DNP)"],
-        ["VBUS (sense only)", "D2, U1 V_BUS, hub VBUS_DET divider, CP2102N VBUS divider (~0.2 mA)"],
+        ["VBUS (sense only)", "D2, hub VBUS_DET divider, CP2102N VBUS divider (~0.1 mA)"],
         ["+3V3 (U5, 2 A)", "U1, U2, U4, U7, U8, U10, U11, Y2, LEDs"],
-        ["+3V3_AX_A / _PHY_A / _NS_A", "analog supplies of U1 / U11 / U2 via FB2 / FB3 / FB4"],
-        ["AX_V18 (U1 V18F)", "U1 VCCK, VCC18A, VCC18A_PLL (on-chip regulator, ≤ 150 mA)"],
+        ["+3V3_ETH_A / _PHY_A / _NS_A", "analog supplies of U1 / U11 / U2 via FB2 / FB3 / FB4"],
+        ["ETH_VCORE (U1 regulator)", "U1 VDDCORE; → FB5 → VDDPLL, → FB6 → VDDUSBPLL (DS Fig. 4-1)"],
         ["PHY_VDDCR, HUB_CRFILT/PLLFILT", "on-chip regulators of U11 / U7 (output capacitors only)"],
         ["NS_1V8, NS_0V9", "MLKHN2601DM on-chip DC-DC outputs (L2/L3)"],
     ], title="Power rails", size=10, row_h=18)
-    rows = [["Ref", "Pin numbers from"]] + [[r, d] for r, d in DATASHEETS.items()]
-    rows.append(["U2", "none: MLKHN2601DM pinout under NDA (functional symbol)"])
-    rows.append(["T2", "symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable"])
-    table(630, 680, [70, 950], rows, title="Datasheets behind the pin numbers (pins-v2.csv)", size=10, row_h=17)
+    rows = [["Ref", "Pin numbers from", "Rated (needs −40…+85 °C)"]]
+    rows += [[r, d, "{}…+{} °C".format(*TEMP_GRADE[r][:2]) if r in TEMP_GRADE else "—"] for r, d in DATASHEETS.items()]
+    rows.append(["U2", "none: MLKHN2601DM pinout under NDA (functional symbol)", "-40…+85 °C"])
+    rows.append(["T2", "symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable", "-40…+125 °C"])
+    table(630, 680, [55, 745, 220], rows, title="Datasheets behind the pin numbers (pins-v2.csv) and temperature grades",
+          size=10, row_h=17)
 
 
 # ============================================================================ sheet 1
@@ -656,7 +707,7 @@ def sheet_overview():
     S.section(30, 40, 1620, 470, "BLOCK DIAGRAM")
     block(50, 120, 170, 90, "Host USB-C (J1)", ["ESD D2 · VBUS sensed only", "sheet 3"], fill="#f3f3f3")
     block(270, 120, 170, 90, "USB2422 hub (U7)", ["self-powered, 2 fixed ports", "sheet 4"])
-    block(500, 70, 190, 90, "AX88772C (U1)", ["asix → eth2", "internal PHY · sheet 5"])
+    block(500, 70, 190, 90, "LAN9500Ai (U1)", ["smsc95xx → eth2", "internal PHY · sheet 5"])
     block(500, 230, 190, 90, "CP2102N (U8)", ["cp210x → /dev/nessum-mgmt", "sheet 4"])
     block(780, 70, 190, 90, "LAN8720AI (U11)", ["RMII PHY, REF_CLK in", "sheet 6"])
     block(780, 330, 190, 60, "50 MHz osc (Y2)", ["REF_CLK → U11 + U2 · sheet 6"])
@@ -686,7 +737,7 @@ def sheet_overview():
     arrow(1460, 165, 1490, 165)
     S.line(1380, 225, 1380, 300, color="#b3261e", width=1.6, dash="6 5")
     S.text(1380, 315, "isolation (T1)", size=10, anchor="middle", fill="#b3261e")
-    S.text(420, 480, "Linux sees eth2 (asix, carrier = on-board PHY link) and /dev/nessum-mgmt (cp210x). "
+    S.text(420, 480, "Linux sees eth2 (smsc95xx, carrier = on-board PHY link) and /dev/nessum-mgmt (cp210x). "
            "No firmware of our own on the board.", size=11, fill=S.INK)
 
     S.section(30, 530, 520, 440, "SHEET INDEX")
@@ -696,7 +747,7 @@ def sheet_overview():
     table(590, 570, [220, 120, 140], [
         ["Load", "Typ. (W)", "Source"],
         ["MLKHN2601DM", "0.27", "Gen4-BPL brief"],
-        ["AX88772C + int. PHY", "~0.45", "estimate (R-P1)"],
+        ["LAN9500Ai + int. PHY", "~0.55", "estimate (R-P1)"],
         ["LAN8720AI + 50 MHz osc", "~0.17", "estimate"],
         ["USB2422", "~0.15", "estimate"],
         ["CP2102N, flash, EEPROM", "~0.05", "estimate"],
@@ -726,6 +777,9 @@ def sheet_overview():
         ["0.6", "2026-11-30", "UL 60730-1 / CE review (COMPLIANCE.md):"],
         ["", "", "SMCJ40CA input TVS, L7 CM choke, L4 fitted,"],
         ["", "", "USB2422-I, ratings and label defined"],
+        ["0.7", "2026-11-30", "−40…+70 °C: AX88772CLF (0…70 °C) →"],
+        ["", "", "LAN9500Ai; temperature-rated passives,"],
+        ["", "", "X7R/X7S, polymer bulk; grade check (R-T1)"],
     ], size=10, row_h=20)
 
 
@@ -745,7 +799,7 @@ def main():
     ], sheet_power_input)
     frame("3", "USB-C, ESD, 3.3 V buck", [
         "1. Self-powered USB device: +5V comes from the isolated flyback (sheet 2). USB VBUS only feeds the sense",
-        "   inputs (hub VBUS_DET, CP2102N VBUS, AX88772C V_BUS, D2): ~0.2 mA, C6 100 nF.",
+        "   inputs (hub VBUS_DET, CP2102N VBUS, D2): ~0.1 mA, C6 100 nF.",
         "2. Nothing on the board drives VBUS. Without VBUS the hub keeps its D+ pull-up off (VBUS_DET, sheet 4).",
         "3. TLV62569 from +5V → +3V3 (3.31 V), 2 A part for a ~0.4 A load.",
         "4. USB-C sink only (5.1 kΩ on CC1/CC2), SBU unused. A USB-A plug variant drops R1/R2.",
@@ -765,23 +819,22 @@ def main():
         "   22.1k/47.5k divider of the self-powered connection diagram (R-U7). Config: GPIO.0 push-pull high.",
         "5. R22/R23 0 Ω: remove to cut host access to the Nessum UART if the IC cannot lock its key (M1/M2).",
     ], sheet_hub)
-    frame("5", "USB-Ethernet bridge (AX88772C)", [
-        "1. AX88772C uses its INTERNAL PHY (pin 19 strap = 1). Reverse-RMII MAC-to-MAC does not work with the",
-        "   in-kernel asix driver (6.1/6.6: ax88772_init_phy() needs a PHY on MDIO; carrier follows it) — R-E1.",
-        "2. Rev 0.4 symbol from the datasheet (R-E7): one EEDIO pin, TWO 12.1 kΩ bias resistors (RSET_BG 5,",
-        "   RREF 58), a 1.8 V rail (V18F 51 → VCCK/VCC18A, Cout ≥ 3.3 µF), V_BUS sense 50, LQFP-64 without EP.",
-        "3. U4 93LC56C x16 (ORG high). Map: MAC words 04h–06h; checksum word 18h covers words 07h–0Eh only, so",
-        "   writing a MAC does not change it. A blank image falls back to ROM defaults (sheet 9).",
-        "4. Carrier in Linux = the on-board PHY link (up once both PHYs negotiate 100FD, sheet 6). Nessum link",
-        "   state: still read over /dev/nessum-mgmt.",
+    frame("5", "USB-Ethernet bridge (LAN9500Ai)", [
+        "1. CHANGED in rev 0.7: the AX88772CLF exists only as a 0…70 °C part (DS V1.31 §8), so it cannot meet",
+        "   −40…+70 °C. U1 is now the Microchip LAN9500Ai (−40…+85 °C, DS00001875D), in-kernel smsc95xx (0424:9e00).",
+        "2. It uses its INTERNAL PHY (PHY_SEL = 0): smsc95xx (6.6) connects it via phylib at address 1 and refuses",
+        "   to bind without a PHY — the same reason as R-E1, so the PHY-to-PHY link to U11 stays (sheet 6).",
+        "3. U4 93LC56A x8 (DS: x8 organisation required). smsc95xx reads the MAC from bytes 01h–06h at bind and",
+        "   writes it to the chip; the factory writes only those bytes (sheet 9). No A5h signature → HW defaults.",
+        "4. Carrier in Linux = the on-board PHY link (up once both PHYs negotiate 100FD, sheet 6).",
     ], sheet_usb_ethernet)
     frame("6", "PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK", [
         "1. U11 LAN8720AI is the RMII PHY the MLKHN2601DM expects (brief block diagram: 'Ether PHY'). It",
         "   answers MDIO at address 0. The MLKHN2601DM is the RMII MAC and MDIO master (sheet 7).",
         "2. CHANGED in rev 0.4: REF_CLK In mode. Y2 50 MHz feeds U11 XTAL1/CLKIN (R55) and U2 REF_CLK (R56).",
         "   The datasheet flags REF_CLK Out mode (rev 0.3) as not RMII-compliant (DS §3.7.4.2) — R-E6.",
-        "3. PHY-to-PHY without magnetics: C42–C45 AC coupling, R40–R47 bias for current-mode drivers.",
-        "   Validate eye/link on the eval set-up; for a voltage-mode PHY fit 0 Ω/DNP per its app note.",
+        "3. PHY-to-PHY without magnetics: C42–C45 AC coupling, R40–R47 bias. Since rev 0.7 both ends are",
+        "   Microchip current-mode PHYs (LAN9500Ai internal, LAN8720AI). Validate the link on the eval set-up (R-E3).",
         "4. NESSUM_PHY_RST_N → R51 (DNP): lets the MLKHN2601DM firmware reset U11 if it needs to.",
     ], sheet_rmii_phy)
     frame("7", "Nessum IC and firmware flash", [
@@ -813,7 +866,7 @@ def main():
         "4. The configuration checklist is what the factory station must write and verify per unit.",
         "5. pins-v2.csv lists every IC pin: number, datasheet name, net, and the datasheet it came from.",
         "6. Rating label (docs/v2/COMPLIANCE.md C-S8): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only;",
-        "   Tamb 0–50 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.",
+        "   Tamb −40…+70 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.",
     ], sheet_test)
     frame("1", "Overview", [
         "1. 9 sheets generated from one model (hardware/v2/netlib.py): sheets, BOM, netlist and pin table.",
@@ -826,7 +879,7 @@ def main():
         "5. Not for layout until rev A (U2 pinout, footprints, MegaChips reference design).",
     ], sheet_overview)
     D.barrier("T1", "T2", "C85", "D3")   # parts that cross the isolation barrier on purpose
-    errors = D.erc()
+    errors = D.erc() + temperature_errors()
     if errors:
         print("ERC FAILED:\n  " + "\n  ".join(errors), file=sys.stderr)
         return 1
@@ -835,7 +888,7 @@ def main():
     D.write_pins(os.path.join(HERE, "pins-v2.csv"))
     numbered = sum(1 for p in D.parts.values() if p.pin_count)
     print(f"ERC ok: {len(D.parts)} parts, {len(D.nets())} nets, {numbered} ICs with datasheet pin numbers; "
-          f"functional only: {', '.join(D.functional_parts())}")
+          f"functional only: {', '.join(D.functional_parts())}; all graded {REQUIRED[0]}…+{REQUIRED[1]} °C or wider")
     return 0
 
 

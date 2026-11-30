@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.6 - sheet 9: Test, programming, mechanical, configuration</title>
+<title>Nessum Adapter v2.0 rev 0.7 - sheet 9: Test, programming, mechanical, configuration</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="560" height="500" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -143,24 +143,24 @@
 <text x="826" y="105" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Setting</text>
 <text x="1026" y="105" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Value / why (datasheet reference)</text>
 <line x1="630" y1="110" x2="1650" y2="110" stroke="#9aa4b1" stroke-width="1"/>
-<text x="636" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4 AX88772C EEPROM</text>
+<text x="636" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4 LAN9500Ai EEPROM</text>
 <text x="826" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MAC address</text>
-<text x="1026" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">words 04h–06h, MAC0 = low byte of 04h = ethtool byte 0x08 (DS §4.1.3)</text>
+<text x="1026" y="123" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">bytes 01h–06h, first octet at 01h (DS Table 5-57); smsc95xx reads 01h</text>
 <text x="636" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="826" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Checksum</text>
-<text x="1026" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">word 18h low byte = 0xFF − Σ bytes of words 07h–0Eh (DS §4); MAC not covered</text>
+<text x="826" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Signature 00h</text>
+<text x="1026" y="141" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">left blank (≠ A5h): no autoload, HW defaults + straps apply (DS §5.7.3)</text>
 <text x="636" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="826" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Bad/blank image</text>
-<text x="1026" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ROM defaults (DS §4.2); asix still reads words 04h–06h and writes the node ID</text>
+<text x="826" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Driver</text>
+<text x="1026" y="159" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">smsc95xx reads 01h–06h at bind, writes ADDRL/H; invalid → random MAC</text>
 <text x="636" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="826" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Flag 01h</text>
-<text x="1026" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">keep ROM default 1DFDh: SP=1, RWU=1, REF50_O=0, EPOM copper, PHY_ISO=1</text>
+<text x="826" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Power / RWU</text>
+<text x="1026" y="177" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">self-powered by PWR_SEL strap (R33); no remote wakeup (RMT_WKP = 0)</text>
 <text x="636" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
-<text x="826" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Power</text>
-<text x="1026" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ROM default self-powered is correct (24 V supply): nothing to write (R-U1)</text>
+<text x="826" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Custom strings</text>
+<text x="1026" y="195" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">optional: full image with A5h + descriptors per Table 5-57</text>
 <text x="636" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif"></text>
 <text x="826" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHY mode</text>
-<text x="1026" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">internal PHY: pin 19 strap high, NOT Reverse-RMII (R-E1)</text>
+<text x="1026" y="213" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">internal PHY: PHY_SEL pin 34 = 0, NOT an external MII PHY (R-E1)</text>
 <text x="636" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U8 CP2102N</text>
 <text x="826" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Power mode</text>
 <text x="1026" y="231" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">self-powered (board runs from 24 V, R-U1)</text>
@@ -201,52 +201,68 @@
 <text x="636" y="521" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+5V (U12, isolated)</text>
 <text x="896" y="521" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U5 buck (and D18 bench option from VBUS, DNP)</text>
 <text x="636" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VBUS (sense only)</text>
-<text x="896" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">D2, U1 V_BUS, hub VBUS_DET divider, CP2102N VBUS divider (~0.2 mA)</text>
+<text x="896" y="539" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">D2, hub VBUS_DET divider, CP2102N VBUS divider (~0.1 mA)</text>
 <text x="636" y="557" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3 (U5, 2 A)</text>
 <text x="896" y="557" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1, U2, U4, U7, U8, U10, U11, Y2, LEDs</text>
-<text x="636" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A / _PHY_A / _NS_A</text>
+<text x="636" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A / _PHY_A / _NS_A</text>
 <text x="896" y="575" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">analog supplies of U1 / U11 / U2 via FB2 / FB3 / FB4</text>
-<text x="636" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">AX_V18 (U1 V18F)</text>
-<text x="896" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1 VCCK, VCC18A, VCC18A_PLL (on-chip regulator, ≤ 150 mA)</text>
+<text x="636" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE (U1 regulator)</text>
+<text x="896" y="593" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">U1 VDDCORE; → FB5 → VDDPLL, → FB6 → VDDUSBPLL (DS Fig. 4-1)</text>
 <text x="636" y="611" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">PHY_VDDCR, HUB_CRFILT/PLLFILT</text>
 <text x="896" y="611" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">on-chip regulators of U11 / U7 (output capacitors only)</text>
 <text x="636" y="629" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8, NS_0V9</text>
 <text x="896" y="629" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM on-chip DC-DC outputs (L2/L3)</text>
-<text x="630" y="672" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Datasheets behind the pin numbers (pins-v2.csv)</text>
+<text x="630" y="672" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Datasheets behind the pin numbers (pins-v2.csv) and temperature grades</text>
 <rect x="630" y="680" width="1020" height="278" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
 <text x="636" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Ref</text>
-<text x="706" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Pin numbers from</text>
+<text x="691" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Pin numbers from</text>
+<text x="1436" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Rated (needs −40…+85 °C)</text>
 <line x1="630" y1="700" x2="1650" y2="700" stroke="#9aa4b1" stroke-width="1"/>
 <text x="636" y="712" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U1</text>
-<text x="706" y="712" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ASIX AX88772C V1.31 (2016), Table 1 + pin diagram</text>
+<text x="691" y="712" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip LAN950x DS00001875D, Table 3-9 (56-QFN)</text>
+<text x="1436" y="712" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="729" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4</text>
-<text x="706" y="729" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip 93AA/LC/C56A/B/C DS21794G, Table 3-1 (SOIC)</text>
+<text x="691" y="729" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip 93AA/LC/C56A/B/C DS21794G, Table 3-1 (SOIC; 'A' = x8, pin 6 NC)</text>
+<text x="1436" y="729" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="746" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U5</text>
-<text x="706" y="746" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI TLV62569 SLVSDG1C, Pin Functions (SOT23-5 DBV)</text>
+<text x="691" y="746" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI TLV62569 SLVSDG1C, Pin Functions (SOT23-5 DBV)</text>
+<text x="1436" y="746" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+125 °C</text>
 <text x="636" y="763" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U7</text>
-<text x="706" y="763" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip USB2422 DS00001726B, Table 2-2</text>
+<text x="691" y="763" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip USB2422 DS00001726B, Table 2-2</text>
+<text x="1436" y="763" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="780" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U8</text>
-<text x="706" y="780" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Silicon Labs CP2102N data sheet rev 1.1, Table 5.2 (QFN24)</text>
+<text x="691" y="780" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Silicon Labs CP2102N data sheet rev 1.1, Table 5.2 (QFN24)</text>
+<text x="1436" y="780" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="797" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U10</text>
-<text x="706" y="797" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Winbond W25Q32JV rev G, §3.3 (SOIC 208-mil)</text>
+<text x="691" y="797" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Winbond W25Q32JV rev G, §3.3 (SOIC 208-mil)</text>
+<text x="1436" y="797" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="814" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U12</text>
-<text x="706" y="814" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)</text>
+<text x="691" y="814" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TI LM5180 SNVSB06D, Pin Functions (WSON-8 NGU) + Design 1 (24 V in, 5 V 1 A)</text>
+<text x="1436" y="814" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+150 °C</text>
 <text x="636" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U11</text>
-<text x="706" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip LAN8720A/LAN8720Ai DS00002165B, Figure 2-1 / Tables 2-1 to 2-7</text>
+<text x="691" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip LAN8720A/LAN8720Ai DS00002165B, Figure 2-1 / Tables 2-1 to 2-7</text>
+<text x="1436" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="848" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D2</text>
-<text x="706" y="848" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USBLC6-2SC6, UMW second-source sheet (ST original pin-compatible)</text>
+<text x="691" y="848" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USBLC6-2SC6, UMW second-source sheet (ST original pin-compatible)</text>
+<text x="1436" y="848" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-55…+125 °C</text>
 <text x="636" y="865" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Y2</text>
-<text x="706" y="865" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)</text>
+<text x="691" y="865" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)</text>
+<text x="1436" y="865" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L4</text>
-<text x="706" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
+<text x="691" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
+<text x="1436" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D3</text>
-<text x="706" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 3-electrode SMD GDT (confirm with the chosen part)</text>
+<text x="691" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 3-electrode SMD GDT (confirm with the chosen part)</text>
+<text x="1436" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L7</text>
-<text x="706" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
+<text x="691" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
+<text x="1436" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U2</text>
-<text x="706" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">none: MLKHN2601DM pinout under NDA (functional symbol)</text>
+<text x="691" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">none: MLKHN2601DM pinout under NDA (functional symbol)</text>
+<text x="1436" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+85 °C</text>
 <text x="636" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">T2</text>
-<text x="706" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable</text>
+<text x="691" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable</text>
+<text x="1436" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">-40…+125 °C</text>
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. J3: program U10 in circuit with NESSUM_RST_N held low, or fit pre-programmed flash.</text>
@@ -256,15 +272,15 @@
 <text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. The configuration checklist is what the factory station must write and verify per unit.</text>
 <text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. pins-v2.csv lists every IC pin: number, datasheet name, net, and the datasheet it came from.</text>
 <text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. Rating label (docs/v2/COMPLIANCE.md C-S8): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only;</text>
-<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Tamb 0–50 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.</text>
+<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Tamb −40…+70 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — Test, programming, mechanical, configuration</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.7 — Test, programming, mechanical, configuration</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC · −40…+70 °C · hub + LAN9500Ai + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
 <text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 9 / 9</text>

@@ -8,7 +8,7 @@ checks and the append-only log stay exactly as tested in factory_program.py.
     factory_ui.py --key-file nessum-common.key --log production-log.csv
     # then open http://127.0.0.1:8080 in a browser on the same PC
 
-Backends as in factory_program.py: --backend c (default, hub + AX88772C + CP2102N)
+Backends as in factory_program.py: --backend c (default, hub + bridge + CP2102N)
 or --backend a (RT1062 console). With option C the station also checks, after the
 operator re-plugs a freshly programmed unit, that the MAC the kernel reports
 matches the programmed one (logged as 'verified' / 'verify-failed').

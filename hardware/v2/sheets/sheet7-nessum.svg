@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.6 - sheet 7: Nessum IC and firmware flash</title>
+<title>Nessum Adapter v2.0 rev 0.7 - sheet 7: Nessum IC and firmware flash</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1620" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -313,7 +313,7 @@
 <line x1="1320" y1="304" x2="1340" y2="304" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1330" y1="304" x2="1330" y2="320" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1344" y="298" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C63</text>
-<text x="1344" y="311" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF</text>
+<text x="1344" y="311" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF 10V</text>
 <line x1="1330" y1="280" x2="1330" y2="266" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1320" y1="266" x2="1340" y2="266" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1330" y="260" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8</text>
@@ -339,7 +339,7 @@
 <line x1="1490" y1="304" x2="1510" y2="304" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1500" y1="304" x2="1500" y2="320" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1514" y="298" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C64</text>
-<text x="1514" y="311" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF</text>
+<text x="1514" y="311" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF 10V</text>
 <line x1="1500" y1="280" x2="1500" y2="266" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1490" y1="266" x2="1510" y2="266" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1500" y="260" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">NS_0V9</text>
@@ -417,7 +417,7 @@
 <line x1="1290" y1="504" x2="1310" y2="504" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1300" y1="504" x2="1300" y2="520" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1314" y="498" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C70</text>
-<text x="1314" y="511" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF</text>
+<text x="1314" y="511" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF 10V</text>
 <line x1="1300" y1="480" x2="1300" y2="466" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1290" y1="466" x2="1310" y2="466" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1300" y="460" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
@@ -451,7 +451,7 @@
 <line x1="1520" y1="564" x2="1540" y2="564" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1530" y1="564" x2="1530" y2="580" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1544" y="558" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C73</text>
-<text x="1544" y="571" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF</text>
+<text x="1544" y="571" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF 10V</text>
 <line x1="1530" y1="540" x2="1530" y2="526" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1520" y1="526" x2="1540" y2="526" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1530" y="520" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_NS_A</text>
@@ -573,8 +573,8 @@
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — Nessum IC and firmware flash</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.7 — Nessum IC and firmware flash</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC · −40…+70 °C · hub + LAN9500Ai + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
 <text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 7 / 9</text>

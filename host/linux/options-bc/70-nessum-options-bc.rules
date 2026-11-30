@@ -1,16 +1,18 @@
-# Options B and C: name the AX88772C "eth2" and (option C) give the CP2102N a
+# Options B and C: name the USB-Ethernet bridge "eth2" (v1 AX88772C / asix, v2.0 LAN9500Ai /
+# smsc95xx) and (option C) give the CP2102N a
 # stable name. Install to /etc/udev/rules.d/ together with the helper:
 #   install -D -m 0755 nessum-udev-id /usr/local/lib/nessum/nessum-udev-id
 #   udevadm control --reload && udevadm trigger
 #
-# The in-kernel asix and cp210x drivers bind only to known VID:PIDs, so the
-# adapters keep the vendors' default IDs (ASIX 0b95:772b, Silicon Labs 10c4:ea60).
+# The in-kernel asix, smsc95xx and cp210x drivers bind only to known VID:PIDs, so the
+# adapters keep the vendors' default IDs (ASIX 0b95:772b, Microchip 0424:9e00,
+# Silicon Labs 10c4:ea60).
 # Numbered below 80 so NAME wins over systemd's 80-net-setup-link.rules.
 
 # --- Option C (selected): identify the adapter by USB topology --------------------
 # nessum-udev-id sets NESSUM_ADAPTER=1 when the device sits behind a hub that carries
-# both the AX88772C and the CP2102N, which works on units without custom USB strings.
-SUBSYSTEM=="net", ACTION=="add", DRIVERS=="asix", \
+# both the bridge and the CP2102N, which works on units without custom USB strings.
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="asix|smsc95xx", \
   IMPORT{program}="/usr/local/lib/nessum/nessum-udev-id %p"
 SUBSYSTEM=="net", ACTION=="add", ENV{NESSUM_ADAPTER}=="1", NAME="eth2"
 

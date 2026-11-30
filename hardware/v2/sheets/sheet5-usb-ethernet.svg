@@ -1,238 +1,195 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.6 - sheet 5: USB-Ethernet bridge (AX88772C)</title>
+<title>Nessum Adapter v2.0 rev 0.7 - sheet 5: USB-Ethernet bridge (LAN9500Ai)</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="800" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
-<text x="42" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB-ETHERNET BRIDGE  (U1 AX88772C, internal PHY → eth2)</text>
-<rect x="300" y="100" width="250" height="630" rx="4" fill="#fff8dc" stroke="#1a1a1a" stroke-width="2"/>
-<text x="425.0" y="78" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U1</text>
-<text x="425.0" y="93" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ASIX AX88772C</text>
-<line x1="210.8" y1="130" x2="300" y2="130" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">DP</text>
-<text x="296" y="126" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">56</text>
-<polygon points="210.8,130 202.8,121 122.80000000000001,121 122.80000000000001,139 202.8,139" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="134" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">HUB_DN1_DP</text>
-<line x1="210.8" y1="152" x2="300" y2="152" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="156" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">DM</text>
-<text x="296" y="148" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">57</text>
-<polygon points="210.8,152 202.8,143 122.80000000000001,143 122.80000000000001,161 202.8,161" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="156" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">HUB_DN1_DN</text>
-<line x1="210.8" y1="174" x2="300" y2="174" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="178" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">V_BUS</text>
-<text x="296" y="170" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">50</text>
-<polygon points="210.8,174 202.8,165 166.0,165 166.0,183 202.8,183" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="178" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">VBUS</text>
-<line x1="210.8" y1="218" x2="300" y2="218" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="222" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RESET_N</text>
-<text x="296" y="214" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">45</text>
-<polygon points="210.8,218 202.8,209 137.20000000000002,209 137.20000000000002,227 202.8,227" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="222" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RST_N</text>
-<line x1="210.8" y1="262" x2="300" y2="262" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="266" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">XTL25P</text>
-<text x="296" y="258" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2</text>
-<polygon points="210.8,262 202.8,253 158.8,253 158.8,271 202.8,271" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="266" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_XI</text>
-<line x1="210.8" y1="284" x2="300" y2="284" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="288" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">XTL25N</text>
-<text x="296" y="280" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">3</text>
-<polygon points="210.8,284 202.8,275 158.8,275 158.8,293 202.8,293" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="288" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_XO</text>
-<line x1="210.8" y1="328" x2="300" y2="328" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="42" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB-ETHERNET BRIDGE  (U1 LAN9500Ai, internal PHY → eth2, −40…+85 °C)</text>
+<rect x="300" y="100" width="260" height="564" rx="4" fill="#fff8dc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="430.0" y="78" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U1</text>
+<text x="430.0" y="93" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Microchip LAN9500Ai</text>
+<line x1="187.60000000000002" y1="130" x2="300" y2="130" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USBDP</text>
+<text x="296" y="126" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">12</text>
+<polygon points="187.60000000000002,130 179.60000000000002,121 99.60000000000002,121 99.60000000000002,139 179.60000000000002,139" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="134" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">HUB_DN1_DP</text>
+<line x1="187.60000000000002" y1="152" x2="300" y2="152" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="156" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USBDM</text>
+<text x="296" y="148" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">11</text>
+<polygon points="187.60000000000002,152 179.60000000000002,143 99.60000000000002,143 99.60000000000002,161 179.60000000000002,161" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="156" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">HUB_DN1_DN</text>
+<line x1="187.60000000000002" y1="174" x2="300" y2="174" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="178" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VBUS_DET</text>
+<text x="296" y="170" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">20</text>
+<polygon points="187.60000000000002,174 179.60000000000002,165 142.8,165 142.8,183 179.60000000000002,183" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="178" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="187.60000000000002" y1="218" x2="300" y2="218" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="222" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">nRESET</text>
+<text x="296" y="214" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">24</text>
+<polygon points="187.60000000000002,218 179.60000000000002,209 106.80000000000003,209 106.80000000000003,227 179.60000000000002,227" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="222" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RST_N</text>
+<line x1="187.60000000000002" y1="262" x2="300" y2="262" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="266" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">XI</text>
+<text x="296" y="258" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">18</text>
+<polygon points="187.60000000000002,262 179.60000000000002,253 128.40000000000003,253 128.40000000000003,271 179.60000000000002,271" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="266" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_XI</text>
+<line x1="187.60000000000002" y1="284" x2="300" y2="284" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="288" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">XO</text>
+<text x="296" y="280" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">19</text>
+<polygon points="187.60000000000002,284 179.60000000000002,275 128.40000000000003,275 128.40000000000003,293 179.60000000000002,293" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="288" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_XO</text>
+<line x1="187.60000000000002" y1="328" x2="300" y2="328" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="306" y="332" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EECS</text>
-<text x="296" y="324" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">39</text>
-<polygon points="210.8,328 202.8,319 158.8,319 158.8,337 202.8,337" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="332" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_CS</text>
-<line x1="210.8" y1="350" x2="300" y2="350" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="354" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EECK</text>
-<text x="296" y="346" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">38</text>
-<polygon points="210.8,350 202.8,341 151.60000000000002,341 151.60000000000002,359 202.8,359" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="354" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_CLK</text>
-<line x1="210.8" y1="372" x2="300" y2="372" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="376" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EEDIO</text>
-<text x="296" y="368" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">40</text>
-<polygon points="210.8,372 202.8,363 151.60000000000002,363 151.60000000000002,381 202.8,381" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="376" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DIO</text>
-<line x1="210.8" y1="416" x2="300" y2="416" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="420" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RSET_BG</text>
-<text x="296" y="412" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">5</text>
-<polygon points="210.8,416 202.8,407 122.80000000000001,407 122.80000000000001,425 202.8,425" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="420" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RSET_BG</text>
-<line x1="210.8" y1="438" x2="300" y2="438" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="442" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RREF</text>
-<text x="296" y="434" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">58</text>
-<polygon points="210.8,438 202.8,429 144.4,429 144.4,447 202.8,447" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="198.8" y="442" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RREF</text>
-<line x1="210.8" y1="482" x2="300" y2="482" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="486" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC3R3</text>
-<text x="296" y="478" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">52</text>
-<polygon points="210.8,482 202.8,473 166.0,473 166.0,491 202.8,491" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="486" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
-<line x1="210.8" y1="504" x2="300" y2="504" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="508" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC3IO</text>
-<text x="296" y="500" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">16, 44</text>
-<polygon points="210.8,504 202.8,495 166.0,495 166.0,513 202.8,513" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="508" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
-<line x1="210.8" y1="526" x2="300" y2="526" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="530" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC33A_H</text>
-<text x="296" y="522" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">60</text>
-<polygon points="210.8,526 202.8,517 130.0,517 130.0,535 202.8,535" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="530" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="210.8" y1="548" x2="300" y2="548" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="552" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC33A_PLL</text>
-<text x="296" y="544" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">59</text>
-<polygon points="210.8,548 202.8,539 130.0,539 130.0,557 202.8,557" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="552" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="210.8" y1="570" x2="300" y2="570" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="574" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC3A3</text>
-<text x="296" y="566" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">6</text>
-<polygon points="210.8,570 202.8,561 130.0,561 130.0,579 202.8,579" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="574" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="210.8" y1="614" x2="300" y2="614" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="618" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">V18F (reg. out)</text>
-<text x="296" y="610" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">51</text>
-<polygon points="210.8,614 202.8,605 151.60000000000002,605 151.60000000000002,623 202.8,623" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="618" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="210.8" y1="636" x2="300" y2="636" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="640" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCCK</text>
-<text x="296" y="632" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">20, 24, 36, 49</text>
-<polygon points="210.8,636 202.8,627 151.60000000000002,627 151.60000000000002,645 202.8,645" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="640" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="210.8" y1="658" x2="300" y2="658" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="662" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC18A</text>
-<text x="296" y="654" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1, 11</text>
-<polygon points="210.8,658 202.8,649 151.60000000000002,649 151.60000000000002,667 202.8,667" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="662" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="210.8" y1="680" x2="300" y2="680" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="306" y="684" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC18A_PLL</text>
-<text x="296" y="676" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">64</text>
-<polygon points="210.8,680 202.8,671 151.60000000000002,671 151.60000000000002,689 202.8,689" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="198.8" y="684" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="550" y1="130" x2="639.2" y2="130" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="134" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TXOP</text>
-<text x="554" y="126" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">12</text>
-<polygon points="639.2,130 647.2,121 698.4000000000001,121 698.4000000000001,139 647.2,139" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="651.2" y="134" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_TXP</text>
-<line x1="550" y1="152" x2="639.2" y2="152" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="156" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TXON</text>
-<text x="554" y="148" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">13</text>
-<polygon points="639.2,152 647.2,143 698.4000000000001,143 698.4000000000001,161 647.2,161" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="651.2" y="156" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_TXN</text>
-<line x1="550" y1="174" x2="639.2" y2="174" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="178" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RXIP</text>
-<text x="554" y="170" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">9</text>
-<polygon points="639.2,174 647.2,165 698.4000000000001,165 698.4000000000001,183 647.2,183" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="651.2" y="178" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RXP</text>
-<line x1="550" y1="196" x2="639.2" y2="196" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="200" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RXIN</text>
-<text x="554" y="192" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10</text>
-<polygon points="639.2,196 647.2,187 698.4000000000001,187 698.4000000000001,205 647.2,205" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="651.2" y="200" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RXN</text>
-<line x1="550" y1="240" x2="639.2" y2="240" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="244" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MFA2/RMII_N</text>
-<text x="554" y="236" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">19</text>
-<polygon points="639.2,240 647.2,231 734.4000000000001,231 734.4000000000001,249 647.2,249" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="651.2" y="244" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_LED_LINK</text>
-<line x1="550" y1="262" x2="639.2" y2="262" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="266" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MFA3/PHY_N</text>
-<text x="554" y="258" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">21</text>
-<line x1="634.2" y1="257" x2="644.2" y2="267" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="267" x2="644.2" y2="257" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="284" x2="639.2" y2="284" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="288" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MFA0/MDC</text>
-<text x="554" y="280" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">17</text>
-<line x1="634.2" y1="279" x2="644.2" y2="289" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="289" x2="644.2" y2="279" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="306" x2="639.2" y2="306" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="310" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MFA1/MDIO</text>
-<text x="554" y="302" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">18</text>
-<line x1="634.2" y1="301" x2="644.2" y2="311" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="311" x2="644.2" y2="301" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="350" x2="639.2" y2="350" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="354" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MFB0–MFB7</text>
-<text x="554" y="346" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">28-35</text>
-<line x1="634.2" y1="345" x2="644.2" y2="355" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="355" x2="644.2" y2="345" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="372" x2="639.2" y2="372" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="376" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GPIO_0/PME</text>
-<text x="554" y="368" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">27</text>
-<line x1="634.2" y1="367" x2="644.2" y2="377" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="377" x2="644.2" y2="367" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="394" x2="639.2" y2="394" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="398" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GPIO_1</text>
-<text x="554" y="390" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">26</text>
-<line x1="634.2" y1="389" x2="644.2" y2="399" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="399" x2="644.2" y2="389" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="416" x2="639.2" y2="416" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="420" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GPIO_2</text>
-<text x="554" y="412" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">25</text>
-<line x1="634.2" y1="411" x2="644.2" y2="421" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="421" x2="644.2" y2="411" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="438" x2="639.2" y2="438" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="442" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EXTWAKEUP_N</text>
-<text x="554" y="434" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">23</text>
-<line x1="634.2" y1="433" x2="644.2" y2="443" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="443" x2="644.2" y2="433" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="482" x2="639.2" y2="482" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="486" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">SD</text>
-<text x="554" y="478" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">7</text>
-<polygon points="639.2,482 647.2,473 676.8000000000001,473 676.8000000000001,491 647.2,491" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="486" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="504" x2="639.2" y2="504" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="508" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TEST0</text>
-<text x="554" y="500" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">47</text>
-<polygon points="639.2,504 647.2,495 676.8000000000001,495 676.8000000000001,513 647.2,513" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="508" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="526" x2="639.2" y2="526" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="530" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TEST1</text>
-<text x="554" y="522" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">46</text>
-<polygon points="639.2,526 647.2,517 676.8000000000001,517 676.8000000000001,535 647.2,535" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="530" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="548" x2="639.2" y2="548" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="552" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">X1</text>
-<text x="554" y="544" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">62</text>
-<polygon points="639.2,548 647.2,539 676.8000000000001,539 676.8000000000001,557 647.2,557" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="552" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="570" x2="639.2" y2="570" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="574" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">X2</text>
-<text x="554" y="566" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">61</text>
-<line x1="634.2" y1="565" x2="644.2" y2="575" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="575" x2="644.2" y2="565" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="592" x2="639.2" y2="592" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="596" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TCLK_1/_0/_EN</text>
-<text x="554" y="588" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">41-43</text>
-<line x1="634.2" y1="587" x2="644.2" y2="597" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="634.2" y1="597" x2="644.2" y2="587" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="550" y1="636" x2="639.2" y2="636" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="640" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<text x="554" y="632" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">15, 22, 37, 48</text>
-<polygon points="639.2,636 647.2,627 676.8000000000001,627 676.8000000000001,645 647.2,645" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="640" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="658" x2="639.2" y2="658" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="662" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND18A</text>
-<text x="554" y="654" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4, 8, 14</text>
-<polygon points="639.2,658 647.2,649 676.8000000000001,649 676.8000000000001,667 647.2,667" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="662" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="680" x2="639.2" y2="680" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="684" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND3R3/33A_PLL/33A_H</text>
-<text x="554" y="676" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">53-55</text>
-<polygon points="639.2,680 647.2,671 676.8000000000001,671 676.8000000000001,689 647.2,689" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="684" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<line x1="550" y1="702" x2="639.2" y2="702" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="544" y="706" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND18A_PLL</text>
-<text x="554" y="698" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">63</text>
-<polygon points="639.2,702 647.2,693 676.8000000000001,693 676.8000000000001,711 647.2,711" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="651.2" y="706" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
-<text x="425.0" y="766" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">pin numbers: AX88772C datasheet V1.31, Table 1</text>
-<text x="60" y="800" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Mode straps (DS §2.2): MFA2/RMII_N (19) = 1 → MAC mode with the INTERNAL PHY.</text>
-<text x="60" y="815" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Pin 19 has an internal pull-up; D6 + R31 hang from +3V3, so it reads high at reset.</text>
-<text x="60" y="830" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MFA3, MFB0–7, GPIO_0–2, EXTWAKEUP_N: internal pulls, NC. EECK low at reset = normal speed.</text>
-<text x="60" y="845" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SD, TEST0/1, X1 → GND; X2, TCLK_* NC (DS Table 1). RESET_N: internal POR + pull-up.</text>
-<text x="60" y="860" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">EEDIO is ONE pin: it drives U4 DI and reads U4 DO (both tied to EE_DIO).</text>
+<text x="296" y="324" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">30</text>
+<polygon points="187.60000000000002,328 179.60000000000002,319 135.60000000000002,319 135.60000000000002,337 179.60000000000002,337" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="332" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_CS</text>
+<line x1="187.60000000000002" y1="350" x2="300" y2="350" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="354" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EECLK/PWR_SEL</text>
+<text x="296" y="346" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">29</text>
+<polygon points="187.60000000000002,350 179.60000000000002,341 128.40000000000003,341 128.40000000000003,359 179.60000000000002,359" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="354" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_CLK</text>
+<line x1="187.60000000000002" y1="372" x2="300" y2="372" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="376" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EEDO/AUTOMDIX_EN</text>
+<text x="296" y="368" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">31</text>
+<polygon points="187.60000000000002,372 179.60000000000002,363 135.60000000000002,363 135.60000000000002,381 179.60000000000002,381" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="376" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DI</text>
+<line x1="187.60000000000002" y1="394" x2="300" y2="394" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="398" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EEDI</text>
+<text x="296" y="390" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">32</text>
+<polygon points="187.60000000000002,394 179.60000000000002,385 135.60000000000002,385 135.60000000000002,403 179.60000000000002,403" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="398" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DO</text>
+<line x1="187.60000000000002" y1="438" x2="300" y2="438" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="442" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">EXRES</text>
+<text x="296" y="434" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">8</text>
+<polygon points="187.60000000000002,438 179.60000000000002,429 106.80000000000003,429 106.80000000000003,447 179.60000000000002,447" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="442" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_EXRES</text>
+<line x1="187.60000000000002" y1="460" x2="300" y2="460" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="464" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USBRBIAS</text>
+<text x="296" y="456" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">16</text>
+<polygon points="187.60000000000002,460 179.60000000000002,451 85.20000000000002,451 85.20000000000002,469 179.60000000000002,469" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="175.60000000000002" y="464" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_USBRBIAS</text>
+<line x1="187.60000000000002" y1="504" x2="300" y2="504" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="508" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VDD33IO</text>
+<text x="296" y="500" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">25, 35, 48, 51, 52</text>
+<polygon points="187.60000000000002,504 179.60000000000002,495 142.8,495 142.8,513 179.60000000000002,513" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="508" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="187.60000000000002" y1="526" x2="300" y2="526" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="530" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TEST1</text>
+<text x="296" y="522" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">49</text>
+<polygon points="187.60000000000002,526 179.60000000000002,517 142.8,517 142.8,535 179.60000000000002,535" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="530" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="187.60000000000002" y1="548" x2="300" y2="548" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="552" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VDD33A</text>
+<text x="296" y="544" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4, 9, 15</text>
+<polygon points="187.60000000000002,548 179.60000000000002,539 99.60000000000002,539 99.60000000000002,557 179.60000000000002,557" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="552" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A</text>
+<line x1="187.60000000000002" y1="592" x2="300" y2="592" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="596" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VDDCORE (reg. out)</text>
+<text x="296" y="588" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">21, 50</text>
+<polygon points="187.60000000000002,592 179.60000000000002,583 106.80000000000003,583 106.80000000000003,601 179.60000000000002,601" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="596" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE</text>
+<line x1="187.60000000000002" y1="614" x2="300" y2="614" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="618" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VDDPLL</text>
+<text x="296" y="610" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10</text>
+<polygon points="187.60000000000002,614 179.60000000000002,605 114.00000000000003,605 114.00000000000003,623 179.60000000000002,623" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="618" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VPLL</text>
+<line x1="187.60000000000002" y1="636" x2="300" y2="636" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="306" y="640" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VDDUSBPLL</text>
+<text x="296" y="632" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">17</text>
+<polygon points="187.60000000000002,636 179.60000000000002,627 92.40000000000002,627 92.40000000000002,645 179.60000000000002,645" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="175.60000000000002" y="640" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VUSBPLL</text>
+<line x1="560" y1="130" x2="602.8" y2="130" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="134" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TXP</text>
+<text x="564" y="126" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">3</text>
+<polygon points="602.8,130 610.8,121 669.1999999999999,121 669.1999999999999,139 610.8,139" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="614.8" y="134" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_TXP</text>
+<line x1="560" y1="152" x2="602.8" y2="152" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="156" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TXN</text>
+<text x="564" y="148" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<polygon points="602.8,152 610.8,143 669.1999999999999,143 669.1999999999999,161 610.8,161" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="614.8" y="156" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_TXN</text>
+<line x1="560" y1="174" x2="602.8" y2="174" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="178" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RXP</text>
+<text x="564" y="170" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">6</text>
+<polygon points="602.8,174 610.8,165 669.1999999999999,165 669.1999999999999,183 610.8,183" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="614.8" y="178" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RXP</text>
+<line x1="560" y1="196" x2="602.8" y2="196" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="200" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">RXN</text>
+<text x="564" y="192" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">5</text>
+<polygon points="602.8,196 610.8,187 669.1999999999999,187 669.1999999999999,205 610.8,205" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="614.8" y="200" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RXN</text>
+<line x1="560" y1="240" x2="602.8" y2="240" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="244" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">nLNKA_LED/GPIO9</text>
+<text x="564" y="236" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">27</text>
+<polygon points="602.8,240 610.8,231 705.1999999999999,231 705.1999999999999,249 610.8,249" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="614.8" y="244" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_LED_LINK</text>
+<line x1="560" y1="262" x2="602.8" y2="262" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="266" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">nSPD_LED/GPIO10</text>
+<text x="564" y="258" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">28</text>
+<line x1="597.8" y1="257" x2="607.8" y2="267" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="267" x2="607.8" y2="257" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="284" x2="602.8" y2="284" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="288" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">nFDX_LED/GPIO8</text>
+<text x="564" y="280" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">26</text>
+<line x1="597.8" y1="279" x2="607.8" y2="289" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="289" x2="607.8" y2="279" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="328" x2="602.8" y2="328" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="332" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">PHY_SEL</text>
+<text x="564" y="324" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">34</text>
+<polygon points="602.8,328 610.8,319 640.4,319 640.4,337 610.8,337" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="614.8" y="332" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
+<line x1="560" y1="350" x2="602.8" y2="350" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="354" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TEST2, TEST3</text>
+<text x="564" y="346" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">13, 33</text>
+<polygon points="602.8,350 610.8,341 640.4,341 640.4,359 610.8,359" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="614.8" y="354" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
+<line x1="560" y1="394" x2="602.8" y2="394" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="398" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TXD0–3 (straps: PU/PD)</text>
+<text x="564" y="390" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">53-56</text>
+<line x1="597.8" y1="389" x2="607.8" y2="399" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="399" x2="607.8" y2="389" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="416" x2="602.8" y2="416" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="420" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MII TXEN…TXCLK</text>
+<text x="564" y="412" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">41-47</text>
+<line x1="597.8" y1="411" x2="607.8" y2="421" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="421" x2="607.8" y2="411" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="438" x2="602.8" y2="438" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="442" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">JTAG nTRST…TDI</text>
+<text x="564" y="434" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">36-40</text>
+<line x1="597.8" y1="433" x2="607.8" y2="443" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="443" x2="607.8" y2="433" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="460" x2="602.8" y2="460" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="464" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">MDC, MDIO (GPIO2/1)</text>
+<text x="564" y="456" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">22, 23</text>
+<line x1="597.8" y1="455" x2="607.8" y2="465" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="465" x2="607.8" y2="455" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="482" x2="602.8" y2="482" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="486" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">nPHY_INT</text>
+<text x="564" y="478" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<line x1="597.8" y1="477" x2="607.8" y2="487" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="487" x2="607.8" y2="477" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="504" x2="602.8" y2="504" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="508" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NC</text>
+<text x="564" y="500" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">7, 14</text>
+<line x1="597.8" y1="499" x2="607.8" y2="509" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="597.8" y1="509" x2="607.8" y2="499" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="560" y1="548" x2="602.8" y2="548" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="554" y="552" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VSS (EP only)</text>
+<text x="564" y="544" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">EP</text>
+<polygon points="602.8,548 610.8,539 640.4,539 640.4,557 610.8,557" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="614.8" y="552" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
+<text x="430.0" y="700" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">pin numbers: LAN950x DS00001875D Table 3-9 (56-QFN)</text>
+<text x="60" y="755" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Straps (DS Table 3-1/3-2/3-4, latched at POR / nRESET; internal 50 µA pulls):</text>
+<text x="60" y="770" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PHY_SEL 34 = 0 → internal PHY (smsc95xx: phylib, PHY address 1; it fails to bind without a PHY).</text>
+<text x="60" y="785" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PWR_SEL (EECLK 29) = 1 via R33 → self-powered without EEPROM config. EECS pull-down R34 (DS).</text>
+<text x="60" y="800" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">EEP_SIZE (53) PU = 1 → 256/512-byte x8 EEPROM. PORT_SWAP 54, RMT_WKP 55, EEP_DISABLE 56: PD = 0.</text>
+<text x="60" y="815" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">AUTOMDIX_EN (EEDO 31) PU = 1. VBUS_DET to +3V3: permanently attached to the hub (DS Table 3-4).</text>
+<text x="60" y="830" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">TEST1 → VDD33IO, TEST2/TEST3 → VSS, pins 7/14 NC (DS). MII, JTAG, MDIO pins unused in internal-PHY</text>
+<text x="60" y="845" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">mode (internal pulls). The driver enables the LED function of pins 26–28.</text>
 <rect x="850" y="40" width="800" height="260" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
-<text x="862" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CONFIGURATION EEPROM  (U4 93LC56C, x16, 128 words)</text>
+<text x="862" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CONFIGURATION EEPROM  (U4 93LC56A, x8, 256 bytes)</text>
 <rect x="1010" y="110" width="130" height="124" rx="4" fill="#fff8dc" stroke="#1a1a1a" stroke-width="2"/>
 <text x="1075.0" y="88" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U4</text>
-<text x="1075.0" y="103" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">93LC56C-I/SN</text>
+<text x="1075.0" y="103" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">93LC56A-I/SN (pin 6 NC on 'A')</text>
 <line x1="988" y1="140" x2="1010" y2="140" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="1016" y="144" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">CS</text>
 <text x="1006" y="136" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1</text>
@@ -246,23 +203,23 @@
 <line x1="988" y1="184" x2="1010" y2="184" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="1016" y="188" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">DI</text>
 <text x="1006" y="180" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">3</text>
-<polygon points="988,184 980,175 928.8,175 928.8,193 980,193" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="976" y="188" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DIO</text>
+<polygon points="988,184 980,175 936.0,175 936.0,193 980,193" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="976" y="188" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DI</text>
 <line x1="988" y1="206" x2="1010" y2="206" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="1016" y="210" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">DO</text>
 <text x="1006" y="202" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4</text>
-<polygon points="988,206 980,197 928.8,197 928.8,215 980,215" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="976" y="210" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DIO</text>
+<polygon points="988,206 980,197 936.0,197 936.0,215 980,215" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="976" y="210" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_DO</text>
 <line x1="1140" y1="140" x2="1162" y2="140" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="1134" y="144" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">VCC</text>
 <text x="1144" y="136" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">8</text>
 <polygon points="1162,140 1170,131 1206.8,131 1206.8,149 1170,149" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
 <text x="1174" y="144" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
 <line x1="1140" y1="162" x2="1162" y2="162" stroke="#1a1a1a" stroke-width="1.4"/>
-<text x="1134" y="166" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">ORG</text>
+<text x="1134" y="166" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NC</text>
 <text x="1144" y="158" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">6</text>
-<polygon points="1162,162 1170,153 1206.8,153 1206.8,171 1170,171" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="1174" y="166" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="1157" y1="157" x2="1167" y2="167" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1157" y1="167" x2="1167" y2="157" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1140" y1="184" x2="1162" y2="184" stroke="#1a1a1a" stroke-width="1.4"/>
 <text x="1134" y="188" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NC</text>
 <text x="1144" y="180" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">7</text>
@@ -286,10 +243,31 @@
 <line x1="1319" y1="180" x2="1341" y2="180" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1323" y1="184" x2="1337" y2="184" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1327" y1="188" x2="1333" y2="188" stroke="#1a1a1a" stroke-width="2"/>
-<text x="1400" y="130" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ORG high → x16 (DS21794G).</text>
-<text x="1400" y="145" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Map (AX88772C DS §4): MAC words</text>
-<text x="1400" y="160" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">04h–06h, checksum word 18h low</text>
-<text x="1400" y="175" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">byte; see sheet 9.</text>
+<rect x="1434" y="136" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1440" y1="130" x2="1440" y2="136" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1440" y1="164" x2="1440" y2="170" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1451" y="148" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">R33</text>
+<text x="1451" y="161" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10k</text>
+<line x1="1440" y1="130" x2="1440" y2="116" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1430" y1="116" x2="1450" y2="116" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1440" y="110" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="1440" y1="170" x2="1440" y2="182" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="1440,182 1448,173 1499.2,173 1499.2,191 1448,191" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1452" y="186" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_CLK</text>
+<rect x="1554" y="201" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1560" y1="195" x2="1560" y2="201" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1560" y1="229" x2="1560" y2="235" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1571" y="213" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">R34</text>
+<text x="1571" y="226" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10k</text>
+<line x1="1560" y1="195" x2="1560" y2="183" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="1560,183 1552,174 1508.0,174 1508.0,192 1552,192" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1548" y="187" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">EE_CS</text>
+<line x1="1560" y1="235" x2="1560" y2="245" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1549" y1="245" x2="1571" y2="245" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1553" y1="249" x2="1567" y2="249" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1557" y1="253" x2="1563" y2="253" stroke="#1a1a1a" stroke-width="2"/>
+<text x="870" y="255" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">x8 required (DS §5.7: 128 × 8 or 256/512 × 8). Map (Table 5-57): 00h = A5h signature,</text>
+<text x="870" y="270" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">01h–06h MAC, 09h config flags. The factory writes only 01h–06h (sheet 9).</text>
 <rect x="850" y="320" width="800" height="290" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="862" y="338" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CLOCK · BIAS · RESET · LINK LED</text>
 <line x1="940" y1="410" x2="950" y2="410" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -312,8 +290,8 @@
 <line x1="913" y1="484" x2="927" y2="484" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="917" y1="488" x2="923" y2="488" stroke="#1a1a1a" stroke-width="2"/>
 <polyline points="920,410 920,388" fill="none" stroke="#1f5f99" stroke-width="1.6" stroke-linejoin="round"/>
-<polygon points="920,388 912,379 868.0,379 868.0,397 912,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="908" y="392" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_XI</text>
+<polygon points="920,388 912,379 860.8,379 860.8,397 912,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="908" y="392" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_XI</text>
 <polyline points="980,410 1000,410" fill="none" stroke="#1f5f99" stroke-width="1.6" stroke-linejoin="round"/>
 <circle cx="1000" cy="410" r="3.2" fill="#1f5f99"/>
 <line x1="1000" y1="430" x2="1000" y2="446" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -328,16 +306,16 @@
 <line x1="993" y1="484" x2="1007" y2="484" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="997" y1="488" x2="1003" y2="488" stroke="#1a1a1a" stroke-width="2"/>
 <polyline points="1000,410 1000,388" fill="none" stroke="#1f5f99" stroke-width="1.6" stroke-linejoin="round"/>
-<polygon points="1000,388 1008,379 1052.0,379 1052.0,397 1008,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="1012" y="392" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_XO</text>
+<polygon points="1000,388 1008,379 1059.2,379 1059.2,397 1008,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1012" y="392" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_XO</text>
 <rect x="1124" y="406" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1130" y1="400" x2="1130" y2="406" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1130" y1="434" x2="1130" y2="440" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1141" y="418" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">R30</text>
-<text x="1141" y="431" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">12.1k 1%</text>
+<text x="1141" y="431" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">12.0k 1%</text>
 <line x1="1130" y1="400" x2="1130" y2="388" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="1130,388 1138,379 1218.0,379 1218.0,397 1138,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="1142" y="392" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RSET_BG</text>
+<polygon points="1130,388 1138,379 1210.8,379 1210.8,397 1138,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1142" y="392" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_EXRES</text>
 <line x1="1130" y1="440" x2="1130" y2="450" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1119" y1="450" x2="1141" y2="450" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1123" y1="454" x2="1137" y2="454" stroke="#1a1a1a" stroke-width="2"/>
@@ -346,10 +324,10 @@
 <line x1="1270" y1="400" x2="1270" y2="406" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1270" y1="434" x2="1270" y2="440" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1281" y="418" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">R32</text>
-<text x="1281" y="431" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">12.1k 1%</text>
+<text x="1281" y="431" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">12.0k 1%</text>
 <line x1="1270" y1="400" x2="1270" y2="388" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="1270,388 1278,379 1336.4,379 1336.4,397 1278,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="1282" y="392" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RREF</text>
+<polygon points="1270,388 1278,379 1372.4,379 1372.4,397 1278,397" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1282" y="392" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_USBRBIAS</text>
 <line x1="1270" y1="440" x2="1270" y2="450" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1259" y1="450" x2="1281" y2="450" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1263" y1="454" x2="1277" y2="454" stroke="#1a1a1a" stroke-width="2"/>
@@ -361,8 +339,8 @@
 <text x="1144" y="538" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C78</text>
 <text x="1144" y="551" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF DNP</text>
 <line x1="1130" y1="520" x2="1130" y2="508" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="1130,508 1138,499 1203.6,499 1203.6,517 1138,517" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="1142" y="512" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RST_N</text>
+<polygon points="1130,508 1138,499 1210.8,499 1210.8,517 1138,517" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1142" y="512" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RST_N</text>
 <line x1="1130" y1="560" x2="1130" y2="570" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1119" y1="570" x2="1141" y2="570" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1123" y1="574" x2="1137" y2="574" stroke="#1a1a1a" stroke-width="2"/>
@@ -370,8 +348,8 @@
 <circle cx="1270" cy="520" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1270" y="509" font-size="10" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">TP10</text>
 <line x1="1276" y1="520" x2="1288" y2="520" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="1288,520 1296,511 1361.6,511 1361.6,529 1296,529" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="1300" y="524" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RST_N</text>
+<polygon points="1288,520 1296,511 1368.8,511 1368.8,529 1296,529" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1300" y="524" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RST_N</text>
 <rect x="1534" y="376" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1540" y1="370" x2="1540" y2="376" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1540" y1="404" x2="1540" y2="410" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -389,19 +367,35 @@
 <text x="1526" y="478" font-size="11" text-anchor="end" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D6</text>
 <text x="1526" y="491" font-size="10" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">green</text>
 <line x1="1540" y1="500" x2="1540" y2="512" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="1540,512 1548,503 1635.2,503 1635.2,521 1548,521" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="1552" y="516" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_LED_LINK</text>
+<polygon points="1540,512 1548,503 1642.4,503 1642.4,521 1548,521" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1552" y="516" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_LED_LINK</text>
 <polyline points="1540,410 1540,460" fill="none" stroke="#1f5f99" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="850" y="630" width="800" height="340" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
-<text x="862" y="648" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SUPPLIES  (on-chip 3.3 → 1.8 V regulator: V18F, ≤ 150 mA)</text>
-<line x1="940" y1="690" x2="950" y2="690" stroke="#1a1a1a" stroke-width="1.6"/>
-<rect x="950" y="684" width="20" height="12" rx="0" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1"/>
-<line x1="970" y1="690" x2="980" y2="690" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="960" y="679" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FB2 120R@100M</text>
-<polygon points="940,690 932,681 895.2,681 895.2,699 932,699" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="928" y="694" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
-<polygon points="980,690 988,681 1060.8,681 1060.8,699 988,699" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
-<text x="992" y="694" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
+<text x="862" y="648" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SUPPLIES  (DS §4 Figure 4-1: internal core regulator → VDDCORE)</text>
+<line x1="965" y1="690" x2="975" y2="690" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="975" y="684" width="20" height="12" rx="0" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="995" y1="690" x2="1005" y2="690" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="985" y="679" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FB2 120R@100M 0.5A</text>
+<polygon points="965,690 957,681 920.2,681 920.2,699 957,699" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="953" y="694" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<polygon points="1005,690 1013,681 1093.0,681 1093.0,699 1013,699" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="1017" y="694" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A</text>
+<line x1="965" y1="760" x2="975" y2="760" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="975" y="754" width="20" height="12" rx="0" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="995" y1="760" x2="1005" y2="760" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="985" y="749" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FB5 120R@100M 0.5A</text>
+<polygon points="965,760 957,751 884.2,751 884.2,769 957,769" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="953" y="764" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE</text>
+<polygon points="1005,760 1013,751 1078.6,751 1078.6,769 1013,769" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="1017" y="764" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VPLL</text>
+<line x1="965" y1="830" x2="975" y2="830" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="975" y="824" width="20" height="12" rx="0" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="995" y1="830" x2="1005" y2="830" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="985" y="819" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">FB6 120R@100M 0.5A</text>
+<polygon points="965,830 957,821 884.2,821 884.2,839 957,839" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="953" y="834" font-size="11" text-anchor="end" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE</text>
+<polygon points="1005,830 1013,821 1100.2,821 1100.2,839 1013,839" fill="#fdecea" stroke="#b3261e" stroke-width="1.2"/>
+<text x="1017" y="834" font-size="11" text-anchor="start" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VUSBPLL</text>
 <line x1="1130" y1="680" x2="1130" y2="696" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="1120" y1="696" x2="1140" y2="696" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1120" y1="704" x2="1140" y2="704" stroke="#1a1a1a" stroke-width="2.2"/>
@@ -454,183 +448,170 @@
 <line x1="1305" y1="730" x2="1327" y2="730" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1309" y1="734" x2="1323" y2="734" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1313" y1="738" x2="1319" y2="738" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="892" y1="785" x2="892" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="882" y1="801" x2="902" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="882" y1="809" x2="902" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="892" y1="809" x2="892" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="906" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C41</text>
-<text x="906" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1µF</text>
-<line x1="892" y1="785" x2="892" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="882" y1="771" x2="902" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="892" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="892" y1="825" x2="892" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="881" y1="835" x2="903" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="885" y1="839" x2="899" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="889" y1="843" x2="895" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="964" y1="785" x2="964" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="954" y1="801" x2="974" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="954" y1="809" x2="974" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="964" y1="809" x2="964" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="978" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C40</text>
-<text x="978" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="964" y1="785" x2="964" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="954" y1="771" x2="974" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="964" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="964" y1="825" x2="964" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="953" y1="835" x2="975" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="957" y1="839" x2="971" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="961" y1="843" x2="967" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1036" y1="785" x2="1036" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1026" y1="801" x2="1046" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1026" y1="809" x2="1046" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1036" y1="809" x2="1036" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1050" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C46</text>
-<text x="1050" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1036" y1="785" x2="1036" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1026" y1="771" x2="1046" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1036" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="1036" y1="825" x2="1036" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1025" y1="835" x2="1047" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1029" y1="839" x2="1043" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1033" y1="843" x2="1039" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1108" y1="785" x2="1108" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1098" y1="801" x2="1118" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1098" y1="809" x2="1118" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1108" y1="809" x2="1108" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1122" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C47</text>
-<text x="1122" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1108" y1="785" x2="1108" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1098" y1="771" x2="1118" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1108" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_AX_A</text>
-<line x1="1108" y1="825" x2="1108" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1097" y1="835" x2="1119" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1101" y1="839" x2="1115" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1105" y1="843" x2="1111" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1190" y1="785" x2="1190" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1180" y1="801" x2="1200" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1180" y1="809" x2="1200" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1190" y1="809" x2="1190" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1204" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C33</text>
-<text x="1204" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">10µF</text>
-<line x1="1190" y1="785" x2="1190" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1180" y1="771" x2="1200" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1190" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1190" y1="825" x2="1190" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1179" y1="835" x2="1201" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1183" y1="839" x2="1197" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1187" y1="843" x2="1193" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1247" y1="785" x2="1247" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1237" y1="801" x2="1257" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1237" y1="809" x2="1257" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1247" y1="809" x2="1247" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1261" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C34</text>
-<text x="1261" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1247" y1="785" x2="1247" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1237" y1="771" x2="1257" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1247" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1247" y1="825" x2="1247" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1236" y1="835" x2="1258" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1240" y1="839" x2="1254" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1244" y1="843" x2="1250" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1304" y1="785" x2="1304" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1294" y1="801" x2="1314" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1294" y1="809" x2="1314" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1304" y1="809" x2="1304" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1318" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C38</text>
-<text x="1318" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1304" y1="785" x2="1304" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1294" y1="771" x2="1314" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1304" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1304" y1="825" x2="1304" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1293" y1="835" x2="1315" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1297" y1="839" x2="1311" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1301" y1="843" x2="1307" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1361" y1="785" x2="1361" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1351" y1="801" x2="1371" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1351" y1="809" x2="1371" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1361" y1="809" x2="1361" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1375" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C58</text>
-<text x="1375" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1361" y1="785" x2="1361" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1351" y1="771" x2="1371" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1361" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1361" y1="825" x2="1361" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1350" y1="835" x2="1372" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1354" y1="839" x2="1368" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1358" y1="843" x2="1364" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1418" y1="785" x2="1418" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1408" y1="801" x2="1428" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1408" y1="809" x2="1428" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1418" y1="809" x2="1418" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1432" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C59</text>
-<text x="1432" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1418" y1="785" x2="1418" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1408" y1="771" x2="1428" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1418" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1418" y1="825" x2="1418" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1407" y1="835" x2="1429" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1411" y1="839" x2="1425" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1415" y1="843" x2="1421" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1475" y1="785" x2="1475" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1465" y1="801" x2="1485" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1465" y1="809" x2="1485" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1475" y1="809" x2="1475" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1489" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C75</text>
-<text x="1489" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1475" y1="785" x2="1475" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1465" y1="771" x2="1485" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1475" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1475" y1="825" x2="1475" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1464" y1="835" x2="1486" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1468" y1="839" x2="1482" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1472" y1="843" x2="1478" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1532" y1="785" x2="1532" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1522" y1="801" x2="1542" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1522" y1="809" x2="1542" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1532" y1="809" x2="1532" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1546" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C76</text>
-<text x="1546" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1532" y1="785" x2="1532" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1522" y1="771" x2="1542" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1532" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1532" y1="825" x2="1532" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1521" y1="835" x2="1543" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1525" y1="839" x2="1539" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1529" y1="843" x2="1535" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1589" y1="785" x2="1589" y2="801" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1579" y1="801" x2="1599" y2="801" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1579" y1="809" x2="1599" y2="809" stroke="#1a1a1a" stroke-width="2.2"/>
-<line x1="1589" y1="809" x2="1589" y2="825" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="1603" y="803" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C77</text>
-<text x="1603" y="816" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<line x1="1589" y1="785" x2="1589" y2="771" stroke="#b3261e" stroke-width="1.6"/>
-<line x1="1579" y1="771" x2="1599" y2="771" stroke="#b3261e" stroke-width="2.4"/>
-<text x="1589" y="765" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">AX_V18</text>
-<line x1="1589" y1="825" x2="1589" y2="835" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="1578" y1="835" x2="1600" y2="835" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1582" y1="839" x2="1596" y2="839" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="1586" y1="843" x2="1592" y2="843" stroke="#1a1a1a" stroke-width="2"/>
-<text x="870" y="905" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">+3V3: C39 bulk, C35 → VCC3R3 52, C36/C37 → VCC3IO 16/44.  +3V3_AX_A: C40/C46/C47 → 60/59/6.</text>
-<text x="870" y="920" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">AX_V18: C33 10 µF on V18F 51 (DS: Cout ≥ 3.3 µF), one 100 nF per 1.8 V pin: VCCK 20/24/36/49,</text>
-<text x="870" y="935" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">VCC18A 1/11, VCC18A_PLL 64. Check the ASIX reference design for beads on VCC18A/_PLL at rev A.</text>
+<line x1="1378" y1="680" x2="1378" y2="696" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1368" y1="696" x2="1388" y2="696" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1368" y1="704" x2="1388" y2="704" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1378" y1="704" x2="1378" y2="720" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1392" y="698" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C38</text>
+<text x="1392" y="711" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1378" y1="680" x2="1378" y2="666" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1368" y1="666" x2="1388" y2="666" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1378" y="660" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="1378" y1="720" x2="1378" y2="730" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1367" y1="730" x2="1389" y2="730" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1371" y1="734" x2="1385" y2="734" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1375" y1="738" x2="1381" y2="738" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1440" y1="680" x2="1440" y2="696" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1430" y1="696" x2="1450" y2="696" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1430" y1="704" x2="1450" y2="704" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1440" y1="704" x2="1440" y2="720" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1454" y="698" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C34</text>
+<text x="1454" y="711" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1440" y1="680" x2="1440" y2="666" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1430" y1="666" x2="1450" y2="666" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1440" y="660" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
+<line x1="1440" y1="720" x2="1440" y2="730" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1429" y1="730" x2="1451" y2="730" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1433" y1="734" x2="1447" y2="734" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1437" y1="738" x2="1443" y2="738" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1130" y1="800" x2="1130" y2="816" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1120" y1="816" x2="1140" y2="816" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1120" y1="824" x2="1140" y2="824" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1130" y1="824" x2="1130" y2="840" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1144" y="818" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C41</text>
+<text x="1144" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1µF</text>
+<line x1="1130" y1="800" x2="1130" y2="786" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1120" y1="786" x2="1140" y2="786" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1130" y="780" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A</text>
+<line x1="1130" y1="840" x2="1130" y2="850" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1119" y1="850" x2="1141" y2="850" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1123" y1="854" x2="1137" y2="854" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1127" y1="858" x2="1133" y2="858" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1225" y1="800" x2="1225" y2="816" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1215" y1="816" x2="1235" y2="816" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1215" y1="824" x2="1235" y2="824" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1225" y1="824" x2="1225" y2="840" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1239" y="818" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C40</text>
+<text x="1239" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1225" y1="800" x2="1225" y2="786" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1215" y1="786" x2="1235" y2="786" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1225" y="780" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A</text>
+<line x1="1225" y1="840" x2="1225" y2="850" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1214" y1="850" x2="1236" y2="850" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1218" y1="854" x2="1232" y2="854" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1222" y1="858" x2="1228" y2="858" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1320" y1="800" x2="1320" y2="816" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1310" y1="816" x2="1330" y2="816" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1310" y1="824" x2="1330" y2="824" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1320" y1="824" x2="1320" y2="840" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1334" y="818" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C46</text>
+<text x="1334" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1320" y1="800" x2="1320" y2="786" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1310" y1="786" x2="1330" y2="786" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1320" y="780" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A</text>
+<line x1="1320" y1="840" x2="1320" y2="850" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1309" y1="850" x2="1331" y2="850" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1313" y1="854" x2="1327" y2="854" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1317" y1="858" x2="1323" y2="858" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1415" y1="800" x2="1415" y2="816" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1405" y1="816" x2="1425" y2="816" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1405" y1="824" x2="1425" y2="824" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1415" y1="824" x2="1415" y2="840" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1429" y="818" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C47</text>
+<text x="1429" y="831" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1415" y1="800" x2="1415" y2="786" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1405" y1="786" x2="1425" y2="786" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1415" y="780" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_ETH_A</text>
+<line x1="1415" y1="840" x2="1415" y2="850" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1404" y1="850" x2="1426" y2="850" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1408" y1="854" x2="1422" y2="854" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1412" y1="858" x2="1418" y2="858" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1130" y1="900" x2="1130" y2="916" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1120" y1="916" x2="1140" y2="916" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1120" y1="924" x2="1140" y2="924" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1130" y1="924" x2="1130" y2="940" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1144" y="918" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C33</text>
+<text x="1144" y="931" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1µF</text>
+<line x1="1130" y1="900" x2="1130" y2="886" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1120" y1="886" x2="1140" y2="886" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1130" y="880" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE</text>
+<line x1="1130" y1="940" x2="1130" y2="950" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1119" y1="950" x2="1141" y2="950" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1123" y1="954" x2="1137" y2="954" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1127" y1="958" x2="1133" y2="958" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1220" y1="900" x2="1220" y2="916" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1210" y1="916" x2="1230" y2="916" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1210" y1="924" x2="1230" y2="924" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1220" y1="924" x2="1220" y2="940" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1234" y="918" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C58</text>
+<text x="1234" y="931" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1220" y1="900" x2="1220" y2="886" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1210" y1="886" x2="1230" y2="886" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1220" y="880" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE</text>
+<line x1="1220" y1="940" x2="1220" y2="950" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1209" y1="950" x2="1231" y2="950" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1213" y1="954" x2="1227" y2="954" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1217" y1="958" x2="1223" y2="958" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1310" y1="900" x2="1310" y2="916" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1300" y1="916" x2="1320" y2="916" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1300" y1="924" x2="1320" y2="924" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1310" y1="924" x2="1310" y2="940" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1324" y="918" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C59</text>
+<text x="1324" y="931" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1310" y1="900" x2="1310" y2="886" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1300" y1="886" x2="1320" y2="886" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1310" y="880" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VCORE</text>
+<line x1="1310" y1="940" x2="1310" y2="950" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1299" y1="950" x2="1321" y2="950" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1303" y1="954" x2="1317" y2="954" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1307" y1="958" x2="1313" y2="958" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1430" y1="900" x2="1430" y2="916" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1420" y1="916" x2="1440" y2="916" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1420" y1="924" x2="1440" y2="924" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1430" y1="924" x2="1430" y2="940" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1444" y="918" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C75</text>
+<text x="1444" y="931" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1430" y1="900" x2="1430" y2="886" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1420" y1="886" x2="1440" y2="886" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1430" y="880" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VPLL</text>
+<line x1="1430" y1="940" x2="1430" y2="950" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1419" y1="950" x2="1441" y2="950" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1423" y1="954" x2="1437" y2="954" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1427" y1="958" x2="1433" y2="958" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1560" y1="900" x2="1560" y2="916" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1550" y1="916" x2="1570" y2="916" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1550" y1="924" x2="1570" y2="924" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="1560" y1="924" x2="1560" y2="940" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1574" y="918" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C76</text>
+<text x="1574" y="931" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
+<line x1="1560" y1="900" x2="1560" y2="886" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="1550" y1="886" x2="1570" y2="886" stroke="#b3261e" stroke-width="2.4"/>
+<text x="1560" y="880" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">ETH_VUSBPLL</text>
+<line x1="1560" y1="940" x2="1560" y2="950" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1549" y1="950" x2="1571" y2="950" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1553" y1="954" x2="1567" y2="954" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1557" y1="958" x2="1563" y2="958" stroke="#1a1a1a" stroke-width="2"/>
+<text x="1500" y="690" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">C35–C38, C34 → VDD33IO</text>
+<text x="1500" y="705" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">25/35/48/51/52; C39 bulk.</text>
+<text x="1500" y="810" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">C40/C46/C47 → VDD33A</text>
+<text x="1500" y="825" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4/9/15; C41 bulk.</text>
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
-<text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. AX88772C uses its INTERNAL PHY (pin 19 strap = 1). Reverse-RMII MAC-to-MAC does not work with the</text>
-<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   in-kernel asix driver (6.1/6.6: ax88772_init_phy() needs a PHY on MDIO; carrier follows it) — R-E1.</text>
-<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. Rev 0.4 symbol from the datasheet (R-E7): one EEDIO pin, TWO 12.1 kΩ bias resistors (RSET_BG 5,</text>
-<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   RREF 58), a 1.8 V rail (V18F 51 → VCCK/VCC18A, Cout ≥ 3.3 µF), V_BUS sense 50, LQFP-64 without EP.</text>
-<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. U4 93LC56C x16 (ORG high). Map: MAC words 04h–06h; checksum word 18h covers words 07h–0Eh only, so</text>
-<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   writing a MAC does not change it. A blank image falls back to ROM defaults (sheet 9).</text>
-<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. Carrier in Linux = the on-board PHY link (up once both PHYs negotiate 100FD, sheet 6). Nessum link</text>
-<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   state: still read over /dev/nessum-mgmt.</text>
+<text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. CHANGED in rev 0.7: the AX88772CLF exists only as a 0…70 °C part (DS V1.31 §8), so it cannot meet</text>
+<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   −40…+70 °C. U1 is now the Microchip LAN9500Ai (−40…+85 °C, DS00001875D), in-kernel smsc95xx (0424:9e00).</text>
+<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. It uses its INTERNAL PHY (PHY_SEL = 0): smsc95xx (6.6) connects it via phylib at address 1 and refuses</text>
+<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   to bind without a PHY — the same reason as R-E1, so the PHY-to-PHY link to U11 stays (sheet 6).</text>
+<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. U4 93LC56A x8 (DS: x8 organisation required). smsc95xx reads the MAC from bytes 01h–06h at bind and</text>
+<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   writes it to the chip; the factory writes only those bytes (sheet 9). No A5h signature → HW defaults.</text>
+<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. Carrier in Linux = the on-board PHY link (up once both PHYs negotiate 100FD, sheet 6).</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — USB-Ethernet bridge (AX88772C)</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.7 — USB-Ethernet bridge (LAN9500Ai)</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC · −40…+70 °C · hub + LAN9500Ai + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
 <text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 5 / 9</text>

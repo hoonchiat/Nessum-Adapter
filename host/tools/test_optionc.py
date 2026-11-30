@@ -60,8 +60,8 @@ class DiscoveryTest(Base):
 
     def test_ignores_other_devices(self):
         self.sys.add_root_hub("usb1")
-        # A stray ASIX dongle and a CP2102N gadget on root ports are not an adapter.
-        self.sys.add_device("usb1/1-3", *optionc.AX88772C_ID, net="eth9")
+        # A stray USB-Ethernet dongle and a CP2102N gadget on root ports are not an adapter.
+        self.sys.add_device("usb1/1-3", *optionc.LAN9500A_ID, net="eth9")
         self.sys.add_device("usb1/1-4", *optionc.CP2102N_ID, serial="X", tty="ttyUSB5")
         self.assertEqual(optionc.find_adapters(self.sys.root), [])
 
@@ -72,18 +72,30 @@ class DiscoveryTest(Base):
         with self.assertRaises(optionc.NotReady):
             self.backend().open_unit()
 
+    def test_hw_version_selects_bridge(self):
+        # v2 (default) boards carry a LAN9500Ai, v1 boards an AX88772C; each backend sees only its own.
+        self.sys.add_adapter("1-1", serial="V2", iface="eth2", tty="ttyUSB0")
+        self.sys.add_adapter("1-2", serial="V1", iface="eth3", tty="ttyUSB1", hw="v1")
+        self.assertEqual([a.serial for a in optionc.find_adapters(self.sys.root)], ["V2"])
+        self.assertEqual([a.serial for a in optionc.find_adapters(self.sys.root, optionc.AX88772C)], ["V1"])
+        self.assertIs(optionc.BackendC(sysfs=self.sys.root).bridge, optionc.LAN9500A)
+        self.assertIs(optionc.BackendC(sysfs=self.sys.root, hw="v1").bridge, optionc.AX88772C)
+        self.assertEqual(optionc.LAN9500A.usb_id, ("0424", "9e00"))
+
     def test_none(self):
         self.assertFalse(self.backend().present())
         with self.assertRaisesRegex(optionc.NotReady, "exactly one"):
             self.backend().open_unit()
 
     def test_udev_helper(self):
-        self.sys.add_adapter()
+        self.sys.add_adapter()                                   # v2: LAN9500Ai
+        self.sys.add_adapter("1-2", serial="V1", iface="eth3", tty="ttyUSB1", hw="v1")  # v1: AX88772C
         self.sys.add_root_hub("usb2")
         self.sys.add_device("usb2/2-1", *optionc.AX88772C_ID, net="eth9")
         env = dict(os.environ, NESSUM_SYSFS=self.sys.root)
         for devpath, expect in (("/devices/usb1/1-1/1-1.1/1-1.1:1.0/net/eth2", True),
                                 ("/devices/usb1/1-1/1-1.2/1-1.2:1.0/ttyUSB0", True),
+                                ("/devices/usb1/1-2/1-2.1/1-2.1:1.0/net/eth3", True),
                                 ("/devices/usb2/2-1/2-1:1.0/net/eth9", False)):
             with self.subTest(devpath=devpath):
                 out = subprocess.run(["sh", HELPER, devpath], env=env, capture_output=True, text=True,
@@ -106,6 +118,17 @@ class EepromTest(unittest.TestCase):
         ax.write_mac("00:50:c2:aa:00:07")
         self.assertEqual(e.data[4:10].hex(), "5000aac20700")
         self.assertEqual(ax.read_mac(), "00:50:c2:aa:00:07")
+
+    def test_lan9500a_layout(self):
+        # DS00001875D Table 5-57 + smsc95xx EEPROM_MAC_OFFSET: MAC at 01h-06h, first octet first.
+        e = fk.FakeEeprom()
+        lan = optionc.Lan9500aEeprom(e)
+        self.assertIsNone(lan.read_mac())
+        lan.write_mac("00:50:c2:aa:00:07")
+        self.assertEqual(e.data[1:7].hex(), "0050c2aa0007")
+        self.assertEqual(e.data[0], 0xFF)        # signature byte untouched: no autoload, HW defaults
+        self.assertEqual(lan.read_mac(), "00:50:c2:aa:00:07")
+        self.assertIsNone(optionc.Ax88772cEeprom(e).read_mac())   # v1 offset 0x08 still blank
 
     def test_readback_mismatch(self):
         e = fk.FakeEeprom()
@@ -131,7 +154,7 @@ class ProgramTest(Base):
         self.assertEqual(rc, 0, msg)
         self.assertEqual(res["outcome"], "ok")
         self.assertIn("replug", msg)
-        self.assertEqual(optionc.Ax88772cEeprom(self.eeproms["eth2"]).read_mac(), "00:50:c2:aa:00:00")
+        self.assertEqual(optionc.Lan9500aEeprom(self.eeproms["eth2"]).read_mac(), "00:50:c2:aa:00:00")
         self.assertEqual(self.chips["/dev/ttyUSB0"], {"key": KEY, "locked": True})
         self.assertEqual([(r["status"], r["serial"]) for r in self.unit_rows()],
                          [("reserved", "CP0001"), ("locked", "CP0001")])

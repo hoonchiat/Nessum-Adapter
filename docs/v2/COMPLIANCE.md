@@ -1,6 +1,6 @@
 # v2.0 Compliance Review: UL 60730-1 and CE
 
-**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.6 ([spec](SPECIFICATION.md),
+**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.7 ([spec](SPECIFICATION.md),
 [schematic set](../../hardware/v2/sheets/), [assumption review](REVIEW.md))
 
 This is a **design review against the requirements of the standards**. It is not a test
@@ -30,7 +30,8 @@ levels with the lab before pre-compliance testing.
 - **D8 → SMCJ40CA** (1500 W) on the 24 V input (C-E3).
 - **New L7** common-mode choke on J5 (C-E2).
 - **L4 line common-mode choke fitted by default.** R94/R95 become the DNP bypass (C-E1).
-- **U7 → USB2422-I/MJ** (industrial grade, C-S5).
+- **U7 → USB2422-I/MJ** (industrial grade, C-S5). Rev 0.7 also replaced U1 (AX88772CLF →
+  LAN9500Ai) for the −40…+70 °C rating.
 - Supply source, ambient rating and label content defined (sheets 2 and 9, C-S1/C-S5/C-S8).
 
 ## Which rules apply
@@ -62,10 +63,10 @@ layout or test) · **Risk** (may fail without further work).
 | C-S2 | Insulation between circuits | OK | Both sides of T1 and T2 are SELV, so only functional insulation is required. The ≥ 1.5 kVrms barriers (T1, T2, the slot) are an EMC and ground-loop choice, not a safety barrier. Keep them: they also carry the common-mode surge (C-E3). |
 | C-S3 | Abnormal operation / fault tests (component shorts and opens, no fire, no hazard) | **Open** | **Host side:** U12 limits the energy, LM5180 hiccup current limit, ≤ 7 W max per its datasheet. **Field side:** limited only by the supply and F2. A Class 2 supply gives ≤ 100 VA, and a 0.5 A-hold PTC trips near 1 A, so ~26 W can flow until it trips. **Action:** size F2 so the field side meets the standard's limited/low-power criterion, or prove it by fault tests. Reference points: IEC 62368-1 PS1 is ≤ 15 W after 3 s; IEC 60335-1 defines a low-power circuit as ≤ 15 W after 5 s. Use a UL 1434-recognised PTC. Include C80 (electrolytic) and the bridge diodes in the fault list. |
 | C-S4 | Materials: PWB and enclosure flammability | Open | PWB UL 796 recognised, V-0. The enclosure rating depends on the C-S3 outcome; V-0/V-1 is the safe default. |
-| C-S5 | Heating test / declared ambient (Tmax) | **Applied** | AX88772CLF is **commercial only**, 0–70 °C ambient (DS V1.31 §6, §8). U7 is now USB2422-**I**/MJ. The other ICs are −40…+85 °C or wider. **Declared rating: 0–50 °C**, which leaves margin for internal rise. C80 is rated 105 °C. Verify with the heating test in the final enclosure. |
+| C-S5 | Heating test / declared ambient (Tmin/Tmax) | **Applied (rev 0.7)** | **Declared rating: −40…+70 °C.** The commercial-only AX88772CLF was replaced by the LAN9500Ai; every IC is now rated −40…+85 °C or wider (checked by the generator; REVIEW.md R-T1). Passives are X7R/X7S; C80 is a −55…+105 °C polymer. Verify with the heating test at +70 °C in the final enclosure: internal rise must stay ≤ 15 K. |
 | C-S6 | Terminals for external conductors (clause 10) | Open | J2 and J5 are 5.08 mm pluggable blocks. Choose UL 1059 / IEC 60999 rated parts for the HVAC wire sizes in use (typically 18–22 AWG), with legible marking. Keep field-wiring terminals away from the USB connector. |
 | C-S7 | Software class (Annex H) | **OK, with a condition** | No firmware of our own. The MLKHN2601DM firmware only communicates, so the adapter is **class A**, provided the thermostat never relies on it for safety: on loss of the link the thermostat must stay in a safe state. Record this in the control classification. |
-| C-S8 | Marking and documentation (clause 7, Table 1) | **Applied (content)** | Label (sheet 9 note 6): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only; Tamb 0–50 °C; software class A; model, serial, MAC; CE and WEEE marks; UL mark once listed. The full Table 1 declaration is still to be written: type of action, pollution degree 2, rated impulse voltage, purpose of control, EMC classes. |
+| C-S8 | Marking and documentation (clause 7, Table 1) | **Applied (content)** | Label (sheet 9 note 6): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only; Tamb −40…+70 °C; software class A; model, serial, MAC; CE and WEEE marks; UL mark once listed. The full Table 1 declaration is still to be written: type of action, pollution degree 2, rated impulse voltage, purpose of control, EMC classes. |
 | C-S9 | Creepage / clearance | OK | Functional insulation only (SELV, pollution degree 2). Normal PCB spacings suffice; keep the 2 mm barrier spacing from C-S2. |
 
 ### EMC: Directive 2014/30/EU (and UL 60730-1 Annex H immunity in the US)
@@ -87,7 +88,7 @@ layout or test) · **Risk** (may fail without further work).
 | ID | Item | Status | Action |
 |---|---|---|---|
 | C-R1 | EU Declaration of Conformity, technical file, CE mark | Open | **DoC:** EMC + RoHS now; CRA from Dec 2027. **Technical file:** schematics (this set), BOM, test reports, risk assessment, standards list. CE on the product or the packaging. |
-| C-R2 | RoHS | Open | All parts chosen are RoHS versions (AX88772CLF is "Green"). Collect supplier declarations for every BOM line; use a lead-free assembly. |
+| C-R2 | RoHS | Open | All parts chosen are RoHS versions. Collect supplier declarations for every BOM line; use a lead-free assembly. |
 | C-R3 | WEEE | Open | Crossed-out-bin mark; producer registration in each country of sale |
 | C-R4 | REACH | Open | SVHC statements from suppliers (Art. 33) |
 | C-R5 | GPSR | Open | Risk assessment against EN 60730-1; manufacturer (and importer) name, postal address and contact on the product or packaging; instructions and safety information in the user's language |

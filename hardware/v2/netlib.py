@@ -24,8 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import schlib as S  # noqa: E402
 
-POWER_NETS = {"VBUS", "+5V", "VPRI", "+3V3", "+3V3_AX_A", "+3V3_PHY_A", "+3V3_NS_A", "NS_1V8", "NS_0V9",
-              "AX_V18", "PHY_VDDCR", "HUB_CRFILT", "HUB_PLLFILT"}
+POWER_NETS = {"VBUS", "+5V", "VPRI", "+3V3", "+3V3_ETH_A", "+3V3_PHY_A", "+3V3_NS_A", "NS_1V8", "NS_0V9",
+              "ETH_VCORE", "ETH_VPLL", "ETH_VUSBPLL", "PHY_VDDCR", "HUB_CRFILT", "HUB_PLLFILT"}
 GROUND_NETS = {"GND", "PGND", "CHASSIS"}
 # Nets that must never be DC-connected to the host GND (field side of the isolation barrier).
 FIELD_NETS = {"PGND", "VPRI", "LINE_A", "LINE_B"}

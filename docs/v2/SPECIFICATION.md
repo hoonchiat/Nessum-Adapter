@@ -1,6 +1,6 @@
 # USB 2.0 ↔ Nessum Adapter — v2.0 Specification (MegaChips MLKHN2601DM)
 
-**Document status:** Draft v2.0-0.6, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
+**Document status:** Draft v2.0-0.7, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
 **Based on:** [v1 specification](../SPECIFICATION.md) (Draft v0.6, option C)
 
 > **Checked against MegaChips' public Gen4-BPL product brief, not the full datasheet.**
@@ -34,24 +34,33 @@
 > conducted emissions under the EMC Directive, since no harmonised standard covers PLC on
 > non-mains wiring (C-E1), and the EU Cyber Resilience Act, which needs a field firmware
 > update path (M10) and key protection (M1/M2). Fixed in the design: SMCJ40CA input TVS,
-> L7 CM choke on J5, L4 line CM choke fitted, USB2422-I; ratings 0–50 °C, SELV/Class 2 supply.
+> L7 CM choke on J5, L4 line CM choke fitted, USB2422-I; SELV/Class 2 supply.
+>
+> **Rev 0.7: −40…+70 °C ambient.** The AX88772CLF is a 0…70 °C part only (DS V1.31 §8), so
+> the USB-Ethernet bridge is now the **Microchip LAN9500Ai** (−40…+85 °C, in-kernel
+> `smsc95xx`, 0424:9e00). Every IC is now rated −40…+85 °C or wider, checked on every
+> generation. Passives are specified for the range: X7R/X7S instead of X5R, a hybrid-polymer
+> bulk capacitor, and −40 °C crystals, oscillator and connectors ([review](REVIEW.md) R-T1).
 
 ---
 
 ## 1. What changes from v1
 
 v2.0 is **option C with the MegaChips MLKHN2601DM in place of the Socionext SC1320A**.
-Option C is a USB2422 hub plus an ASIX AX88772C and a Silicon Labs CP2102N, with no
-microcontroller and no firmware of our own. Since rev 0.3 the AX88772C reaches the
+Option C is a USB2422 hub plus a USB-Ethernet bridge and a Silicon Labs CP2102N, with no
+microcontroller and no firmware of our own. v1 uses the ASIX AX88772C; v2.0 uses the
+Microchip LAN9500Ai since rev 0.7 (−40…+70 °C). Since rev 0.3 the bridge reaches the
 Nessum IC through its own PHY and a LAN8720AI RMII PHY, instead of Reverse-RMII.
 
 | Area | v1 | v2.0 |
 |---|---|---|
 | Nessum IC | Socionext SC1320A | **MegaChips MLKHN2601DM**: Gen4-BPL, IEEE 1901-2020, **Multihop**, **800 Ω RX** (daisy chain) |
-| Bridge ↔ Nessum IC | AX88772C Reverse-RMII, MAC-to-MAC | **AX88772C internal PHY ↔ PHY-to-PHY (AC-coupled) ↔ U11 LAN8720AI ↔ RMII** (R-E1) |
+| USB-Ethernet bridge | ASIX AX88772C (0…70 °C), `asix` | **Microchip LAN9500Ai** (−40…+85 °C), `smsc95xx` (R-T1) |
+| Bridge ↔ Nessum IC | AX88772C Reverse-RMII, MAC-to-MAC | **LAN9500Ai internal PHY ↔ PHY-to-PHY (AC-coupled) ↔ U11 LAN8720AI ↔ RMII** (R-E1) |
+| Operating temperature | not specified | **−40…+70 °C ambient**; every IC rated ≥ −40…+85 °C (R-T1) |
 | `eth2` carrier | "always up" (in fact never up, R-E1) | follows the on-board PHY link: up when powered |
 | Board power | USB VBUS (bus-powered) | **external 24 V AC or DC** (J5, either polarity) → isolated LM5180 flyback → +5V → +3V3; USB VBUS sensed only (R-P4) |
-| USB power descriptors | not specified | **self-powered**, and now true: the hub, AX88772C and CP2102N all report self-powered (R-U1 closed) |
+| USB power descriptors | not specified | **self-powered**, and now true: the hub, LAN9500Ai (PWR_SEL strap) and CP2102N all report self-powered (R-U1 closed) |
 | RMII REF_CLK | — | **Y2 50 MHz oscillator** → U11 CLKIN and U2 REF_CLK (REF_CLK In mode, R-E6) |
 | Line TVS | 36–40 V standoff | **40 V** (SMBJ40CA; 24 V AC +10 % peaks at 37.3 V, R-L1) |
 | Package | 7×7 mm QFN | **QFN64**: 4-layer board as before |
@@ -63,13 +72,14 @@ Nessum IC through its own PHY and a LAN8720AI RMII PHY, instead of Reverse-RMII.
 | Nessum command set (factory key, link status) | SC1320A, from Socionext (v1 S4) | MLKHN2601DM, from MegaChips (M4) |
 | Factory tool | `--backend c` | `--backend c --hw v2` (**v2 is the default**; v1 boards use `--hw v1`) |
 
-**Unchanged:**
-- **Linux host side:** `asix` → `eth2`, `cp210x` → `/dev/nessum-mgmt`, the udev rules
-  and the network config ([v1 §7–8](../SPECIFICATION.md#7-usb-device-definition)).
-- **USB topology and IDs:** the hub, AX88772C and CP2102N with the vendors' default
-  VID:PIDs and our product strings.
-- **MAC handling:** in the AX88772C EEPROM, programmed per production run, and not
-  hardware-lockable (v1's accepted trade-off).
+**Unchanged in principle:**
+- **Linux host side:** bridge driver → `eth2` (`smsc95xx` on v2.0, `asix` on v1),
+  `cp210x` → `/dev/nessum-mgmt`, the udev rules (they match both bridges) and the network
+  config ([v1 §7–8](../SPECIFICATION.md#7-usb-device-definition)).
+- **USB topology and IDs:** the hub, bridge and CP2102N with the vendors' default VID:PIDs
+  (LAN9500Ai 0424:9e00).
+- **MAC handling:** in the bridge's EEPROM (LAN9500Ai: bytes 01h–06h), programmed per
+  production run, and not hardware-lockable (v1's accepted trade-off).
 - **Line interface concept:** functional isolation, DC blocking and TVS
   ([v1 §6](../SPECIFICATION.md#6-line-interface--safety)).
 - **Factory procedures:** run/block/quantity logging, labelling only after VERIFIED,
@@ -184,7 +194,7 @@ not planned.
 ## 6. Datapath
 
 ```
-Linux ─USB HS─► [USB2422 hub] ─┬─► [AX88772C + PHY] ═PHY-to-PHY═ [LAN8720AI] ─RMII+MDIO─► [MLKHN2601DM] ─► AFE + line driver ─► medium
+Linux ─USB HS─► [USB2422 hub] ─┬─► [LAN9500Ai + PHY] ═PHY-to-PHY═ [LAN8720AI] ─RMII+MDIO─► [MLKHN2601DM] ─► AFE + line driver ─► medium
                                └─► [CP2102N] ──────────────UART + RST/INT──────────────► [MLKHN2601DM]
                                                                                         [U10 SPI flash 2–4 MB: IC firmware]
 ```
@@ -194,14 +204,14 @@ magnetics (C42–C45, bias R40–R47). Validate the link margin on the eval set-
 
 **Throughput:** Multihop reaches up to 320 Mbit/s PHY (240 Mbit/s on the ×1 2–28 MHz
 channel). On good lines the **100 Mbit/s RMII link can become the ceiling**; on long or
-noisy RS-485 and 24 V runs the line still dominates. Every other v2.0 change keeps the
-100 Mbit/s AX88772C. If measured throughput sits at the RMII limit, a gigabit bridge
+noisy RS-485 and 24 V runs the line still dominates. The bridge is 100 Mbit/s too
+(LAN9500Ai). If measured throughput sits at the RMII limit, a gigabit bridge
 with an RGMII port is a later option, but only if the MLKHN2601DM's MAC supports RGMII,
 which the brief does not show.
 
 ## 7. Hardware
 
-**Schematic set rev 0.6** (9 sheets), generated with BOM, netlist and pin table from one
+**Schematic set rev 0.7** (9 sheets), generated with BOM, netlist and pin table from one
 model by [`../../hardware/v2/gen_board.py`](../../hardware/v2/gen_board.py). An
 electrical-rule check runs on every generation. It includes pin coverage (every pin of
 every numbered IC on its symbol exactly once) and the isolation barrier (no DC path from
@@ -213,7 +223,7 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 | [2](../../hardware/v2/sheets/sheet2-power-input.svg) | **24 V AC/DC input** (J5, PTC, RF chokes, TVS, Schottky bridge, bulk) and **isolated LM5180 flyback** → +5V |
 | [3](../../hardware/v2/sheets/sheet3-usb-3v3.svg) | USB-C (VBUS sensed only), ESD, TLV62569 buck +5V → +3V3, power LED, test points |
 | [4](../../hardware/v2/sheets/sheet4-usb-hub-mgmt.svg) | USB2422 hub (straps, crystal, reset) and CP2102N management UART |
-| [5](../../hardware/v2/sheets/sheet5-usb-ethernet.svg) | AX88772C (all 64 pins), 93LC56C EEPROM, 25 MHz crystal, bias, 1.8 V rail, link LED |
+| [5](../../hardware/v2/sheets/sheet5-usb-ethernet.svg) | LAN9500Ai (all 56 pins + EP), straps, 93LC56A x8 EEPROM, 25 MHz crystal, bias, core regulator, link LED |
 | [6](../../hardware/v2/sheets/sheet6-rmii-phy.svg) | PHY-to-PHY link, LAN8720AI RMII PHY, 50 MHz REF_CLK oscillator |
 | [7](../../hardware/v2/sheets/sheet7-nessum.svg) | MLKHN2601DM (functional symbol), 31.25 MHz crystal, DC-DC parts, W25Q32JV firmware flash |
 | [8](../../hardware/v2/sheets/sheet8-line.svg) | AFE coupling (placeholder), T1, DC block, TVS, CM-choke and GDT options, J2 |
@@ -221,7 +231,7 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 
 - **All sheets in one PDF:** [`schematic-v2.pdf`](../../hardware/v2/schematic-v2.pdf)
   (A3, from `make_pdf.sh`).
-- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 187 fitted and 14 DNP parts.
+- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 190 fitted and 14 DNP parts.
 - **Netlist:** [`netlist-v2.csv`](../../hardware/v2/netlist-v2.csv), keyed by pin number.
 - **Pin numbers:** from the downloaded datasheets on every IC (list on sheet 9 and in
   [`pins-v2.csv`](../../hardware/v2/pins-v2.csv)), except the MLKHN2601DM: its datasheet
@@ -235,7 +245,7 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 | Load | Estimate |
 |---|---|
 | MLKHN2601DM | **0.27 W** typical (brief) |
-| AX88772C incl. its PHY | ~0.45 W (estimate) |
+| LAN9500Ai incl. its PHY | ~0.55 W (estimate) |
 | LAN8720AI + 50 MHz oscillator | ~0.17 W (estimate) |
 | USB2422 | ~0.15 W (estimate) |
 | CP2102N, U10 flash, U4 EEPROM | ~0.05 W |
@@ -254,18 +264,20 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 | Isolation | field side (J5, VPRI, PGND) ↔ host GND ≥ 1.5 kVrms functional, through T2 (same as T1 for the line) |
 | Protection | F2 PTC 0.5 A (UL 1434), L7 CM + L5/L6 DM chokes, D8 SMCJ40CA 1500 W (clamp < 65 V = LM5180 VIN max) |
 | Source | SELV only; US: NEC Class 2 (≤ 30 V rms, ≤ 100 VA) |
-| Ambient | 0–50 °C declared (AX88772CLF is a 0–70 °C part); see [COMPLIANCE.md](COMPLIANCE.md) C-S5 |
+| Ambient | **−40…+70 °C**; every IC rated −40…+85 °C or wider (R-T1); see [COMPLIANCE.md](COMPLIANCE.md) C-S5 |
 | Shared pair | if the 24 V cable is also the Nessum medium, J5 and J2 may sit on one pair: L5/L6 must stay high-impedance over 2–28 MHz (R-L7) |
 
 **Why isolated:** 24 V AC transformers, HVAC ones especially, often earth one leg, and the
 host earths the USB ground. A non-isolated bridge would short one rectifier diode through
 the USB cable, and it would tie the field wiring to the host ground. The isolated flyback
 also keeps T1's line isolation meaningful. USB VBUS only feeds sense inputs (~0.2 mA), so
-the hub, AX88772C and CP2102N "self-powered" descriptors are now correct (R-U1 closed).
+the hub, LAN9500Ai and CP2102N "self-powered" descriptors are now correct (R-U1 closed).
 
 ## 9. Host software and factory tooling
 
-- **Linux:** no change: `asix`, `cp210x`, the same udev rules and `eth2`.
+- **Linux:** `smsc95xx` (v2.0; `CONFIG_USB_NET_SMSC95XX`, in
+  [`kernel.config`](../../host/linux/options-bc/kernel.config)) or `asix` (v1), `cp210x`, the same
+  udev rules (they match both) and `eth2`. Check that the TI SDK image ships `smsc95xx`.
 - **Factory tools:** `factory_program.py` and `factory_ui.py` take `--hw v1|v2`, with
   **v2 as the default**. With v2 the station drives the MLKHN2601DM through
   `Mlkhn2601Uart`. Until MegaChips provides the command set (M4), it stops with a clear
@@ -288,10 +300,10 @@ the hub, AX88772C and CP2102N "self-powered" descriptors are now correct (R-U1 c
    the datasheet, reference design, command set and supported PHYs (M4, M8, M9).
 2. **Eval set-up:**
    - a Gen4-BPL EVK pair;
-   - a LAN8720A board on the EVK's RMII, linked PHY-to-PHY to an AX88772C board;
+   - a LAN8720A board on the EVK's RMII, linked PHY-to-PHY to a LAN9500Ai board (EVB-LAN9500A);
    - a CP2102N on its UART, all behind a USB2422;
    - an LM5180 EVM on 24 V AC and DC, including a 24 V cable that also carries Nessum (R-L7).
-   Verify `asix` → `eth2` on the AM62x, and run `iperf3` across a Nessum link on a real
+   Verify `smsc95xx` → `eth2` on the AM62x, and run `iperf3` across a Nessum link on a real
    RS-485 pair (daisy chain, 800 Ω) and on a 24 V cable. Note whether that 24 V wiring is
    daisy-chain or free topology (M3).
 3. **Factory backend:** implement `Mlkhn2601Uart` from the M4 command set. Decide how

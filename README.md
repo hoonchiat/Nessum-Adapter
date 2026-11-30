@@ -12,6 +12,8 @@ wiring: an **RS-485 twisted pair** or a **low-power 24 V AC/DC cable**.
 > MLKHN2601DM (NDA), with the fixes the datasheets called for. **Rev 0.5** powers the
 > adapter from an **external 24 V AC or DC supply** through an isolated flyback; USB VBUS
 > is only sensed. **Rev 0.6** adds a [UL 60730-1 / CE compliance review](docs/v2/COMPLIANCE.md).
+> **Rev 0.7** rates the board for **−40…+70 °C**: the AX88772C (0…70 °C only) is replaced
+> by the Microchip **LAN9500Ai** (in-kernel `smsc95xx`).
 > The full **9-sheet schematic set** is in [`hardware/v2/`](hardware/v2/)
 > ([PDF](hardware/v2/schematic-v2.pdf)). The MLKHN2601DM is
 > Gen4-BPL Nessum, IEEE 1901-2020, Multihop, 800 Ω RX for daisy-chained wiring, QFN64,
@@ -88,7 +90,7 @@ recorded in the [spec §2](docs/SPECIFICATION.md#2-assumptions--clarifications):
 
 ## Schematic
 
-**v2.0 rev 0.6:** 9 sheets in [`hardware/v2/sheets/`](hardware/v2/sheets/) (all in one
+**v2.0 rev 0.7:** 9 sheets in [`hardware/v2/sheets/`](hardware/v2/sheets/) (all in one
 [PDF](hardware/v2/schematic-v2.pdf)), with BOM [`bom-v2.csv`](hardware/v2/bom-v2.csv),
 netlist [`netlist-v2.csv`](hardware/v2/netlist-v2.csv) and pin table
 [`pins-v2.csv`](hardware/v2/pins-v2.csv). Every IC except the MLKHN2601DM (NDA) carries
@@ -133,8 +135,8 @@ through the browser to any printer, or as ZPL straight to a Zebra-compatible the
 printer (`--printer zpl:tcp://HOST`). Every print and reprint is logged. `--hw v2` (the default) targets v2.0 boards with the
 MLKHN2601DM; `--hw v1` targets the SC1320A. Still pending before production: the Nessum
 IC's key/lock commands (v2: [M4](docs/v2/SPECIFICATION.md#4-questions-for-megachips);
-v1: spec S4), and confirming the AX88772C EEPROM layout. Until the layout is
-confirmed the tools only run with `--engineering`. See
+v1: spec S4). The bridge EEPROM layouts (AX88772C on v1, LAN9500Ai on v2) are
+confirmed against the datasheets and the kernel drivers. See
 [`docs/ALTERNATIVES.md` §4](docs/ALTERNATIVES.md#4-factory-programming-changes-b-and-c).
 
 ## Layout

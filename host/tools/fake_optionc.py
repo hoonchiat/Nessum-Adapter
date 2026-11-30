@@ -1,7 +1,8 @@
 """Test doubles for the option C backend (optionc.py).
 
-FakeSysfs builds a /sys-like tree (USB devices under a hub, the asix net interface,
-the cp210x tty) in a temporary directory. FakeEeprom is the AX88772C's 93C56.
+FakeSysfs builds a /sys-like tree (USB devices under a hub, the bridge's net interface,
+the cp210x tty) in a temporary directory. FakeEeprom is the bridge's 93C56 (x16 behind
+the v1 AX88772C, x8 behind the v2 LAN9500Ai; both 256 bytes).
 FakeNessumIc stands in for the Nessum IC (SC1320A on v1, MLKHN2601DM on v2) until
 its command set is known.
 """
@@ -45,11 +46,13 @@ class FakeSysfs:
     def add_root_hub(self, bus="usb1"):
         return self.add_device(bus, "1d6b", "0002")
 
-    def add_adapter(self, port="1-1", serial="CP0001", iface="eth2", tty="ttyUSB0", bus="usb1"):
+    def add_adapter(self, port="1-1", serial="CP0001", iface="eth2", tty="ttyUSB0", bus="usb1", hw=None):
+        """An adapter of hardware version hw (default optionc.HW_DEFAULT)."""
+        bridge = optionc.BRIDGES[hw or optionc.HW_DEFAULT]
         if not os.path.isdir(os.path.join(self.root, "devices", bus)):
             self.add_root_hub(bus)
         self.add_device(f"{bus}/{port}", *HUB_ID)
-        self.add_device(f"{bus}/{port}/{port}.1", *optionc.AX88772C_ID, net=iface)
+        self.add_device(f"{bus}/{port}/{port}.1", *bridge.usb_id, net=iface)
         self.add_device(f"{bus}/{port}/{port}.2", *optionc.CP2102N_ID, serial=serial, tty=tty)
         return port
 
@@ -61,12 +64,12 @@ class FakeSysfs:
         shutil.rmtree(os.path.join(self.root, "devices", bus, port), ignore_errors=True)
 
     def set_address(self, port, iface, mac, bus="usb1"):
-        ax = os.path.join(self.root, "devices", bus, port, f"{port}.1")
-        _write(os.path.join(ax, f"{port}.1:1.0", "net", iface, "address"), mac)
+        eth = os.path.join(self.root, "devices", bus, port, f"{port}.1")
+        _write(os.path.join(eth, f"{port}.1:1.0", "net", iface, "address"), mac)
 
 
 class FakeEeprom:
-    """93C56 behind the AX88772C: 256 bytes, blank = 0xff."""
+    """93C56 behind the bridge: 256 bytes, blank = 0xff."""
 
     def __init__(self, size=256):
         self.data = bytearray(b"\xff" * size)
@@ -106,7 +109,7 @@ class FakeNessumIc(optionc.NessumIc):
         self.chip["locked"] = True
 
 
-def replug(sysfs, port, iface, eeprom, bus="usb1"):
-    """Simulate a power cycle: the AX88772C loads its MAC from the EEPROM."""
-    mac = optionc.Ax88772cEeprom(eeprom).read_mac() or "00:00:00:00:00:00"
+def replug(sysfs, port, iface, eeprom, bus="usb1", hw=None):
+    """Simulate a power cycle: the driver (asix / smsc95xx) reads the MAC from the EEPROM."""
+    mac = optionc.BRIDGES[hw or optionc.HW_DEFAULT].eeprom(eeprom).read_mac() or "00:00:00:00:00:00"
     sysfs.set_address(port, iface, mac, bus=bus)

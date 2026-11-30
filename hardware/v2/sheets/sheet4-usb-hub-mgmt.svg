@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.6 - sheet 4: USB hub and management UART</title>
+<title>Nessum Adapter v2.0 rev 0.7 - sheet 4: USB hub and management UART</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1000" height="930" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
-<text x="42" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 HUB  (U7 USB2422: port 1 → AX88772C, port 2 → CP2102N)</text>
+<text x="42" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 HUB  (U7 USB2422-I: port 1 → LAN9500Ai, port 2 → CP2102N)</text>
 <rect x="330" y="100" width="300" height="366" rx="4" fill="#fff8dc" stroke="#1a1a1a" stroke-width="2"/>
 <text x="480.0" y="78" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U7</text>
 <text x="480.0" y="93" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">USB2422-I/MJ</text>
@@ -325,7 +325,7 @@
 <line x1="320" y1="904" x2="340" y2="904" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="330" y1="904" x2="330" y2="920" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="344" y="898" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C16</text>
-<text x="344" y="911" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF</text>
+<text x="344" y="911" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF 10V</text>
 <line x1="330" y1="880" x2="330" y2="866" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="320" y1="866" x2="340" y2="866" stroke="#b3261e" stroke-width="2.4"/>
 <text x="330" y="860" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
@@ -509,7 +509,7 @@
 <line x1="1100" y1="884" x2="1120" y2="884" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1110" y1="884" x2="1110" y2="900" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1124" y="878" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C20</text>
-<text x="1124" y="891" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF</text>
+<text x="1124" y="891" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF 10V</text>
 <line x1="1110" y1="860" x2="1110" y2="846" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1100" y1="846" x2="1120" y2="846" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1110" y="840" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
@@ -535,7 +535,7 @@
 <line x1="1250" y1="884" x2="1270" y2="884" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1260" y1="884" x2="1260" y2="900" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1274" y="878" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C25</text>
-<text x="1274" y="891" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF</text>
+<text x="1274" y="891" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF 10V</text>
 <line x1="1260" y1="860" x2="1260" y2="846" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1250" y1="846" x2="1270" y2="846" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1260" y="840" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
@@ -576,8 +576,8 @@
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — USB hub and management UART</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.7 — USB hub and management UART</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC · −40…+70 °C · hub + LAN9500Ai + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
 <text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 4 / 9</text>

@@ -1,6 +1,6 @@
 # v2.0 Assumption Review
 
-**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.6 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
+**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.7 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
 
 Every assumption in the repository was reviewed: the specs, the schematics and BOMs,
 the factory tools and the Linux host files. For each one this records whether it holds,
@@ -16,6 +16,10 @@ not needed (see [What changed in rev 0.4](#what-changed-in-rev-04)).
 DC supply**. An isolated flyback (TI LM5180) makes +5V. USB VBUS is only sensed, so the
 board really is a self-powered USB device. That closes R-U1, R-P2 and R-P3 and adds
 R-P4 and R-L7 (see [What changed in rev 0.5](#what-changed-in-rev-05)).
+
+**Rev 0.7** sets the operating range to **−40…+70 °C** and replaces every part that cannot
+meet it (R-T1, [What changed in rev 0.7](#what-changed-in-rev-07)). The main change is the
+USB-Ethernet bridge: AX88772C → LAN9500Ai.
 
 **Rev 0.6** adds the UL 60730-1 / CE review in [COMPLIANCE.md](COMPLIANCE.md). Its findings
 use C-* IDs: the PLC line-port emissions (C-E1) and the EU Cyber Resilience Act (C-Y1) are
@@ -93,9 +97,9 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 | R-E2 | MLKHN2601DM RMII works MAC-to-MAC without a PHY (v2 M9) | **Resolved by R-E1** | The brief's block diagram connects the RMII MAC to an "Ether PHY" | U11 answers MDIO. REF_CLK: see R-E6. |
 | R-E3 | Two PHYs can be linked on the board without magnetics | **Risk** | Common practice with AC coupling. Drive types differ: the LAN8720A is current-mode; the AX88772C PHY type is not known. | **Applied:** C42–C45 100 nF coupling, R40–R47 49.9 Ω bias (DNP for a voltage-mode PHY). Validate link margin on the eval set-up. Fallback: a small dual 10/100 transformer between the PHYs. |
 | R-E4 | Linux carrier reflects the Nessum link | **Open** (trade-off) | With PHY-to-PHY the carrier is the on-board link, up whenever the board is powered | Improvement: if the MegaChips firmware can drop the U11 link (MDIO power-down, or NESSUM_PHY_RST_N via R51) while the PLC link is down, the Linux carrier would follow Nessum. Ask with M5. |
-| R-E5 | MAC sits at EEPROM byte offset 0x08, bytes in order (`optionc.LAYOUT`) | **OK (kernel + datasheet)** | Kernel: for 0b95:772b the driver sets `FLAG_EEPROM_MAC` and reads words 04h–06h; ethtool maps word *i* to bytes 2*i*, 2*i*+1. Datasheet §4.1.3, Table 5: MAC0 is the low byte of word 04h. The checksum (word 18h, low byte) covers words 07h–0Eh only, so a MAC write leaves it valid. | **Applied:** `LAYOUT_VERIFIED = True` in `optionc.py` (R-F2). |
+| R-E5 | MAC sits at EEPROM byte offset 0x08, bytes in order (`optionc.LAYOUT`; v1 AX88772C since rev 0.7, v2 see R-T1) | **OK (kernel + datasheet)** | Kernel: for 0b95:772b the driver sets `FLAG_EEPROM_MAC` and reads words 04h–06h; ethtool maps word *i* to bytes 2*i*, 2*i*+1. Datasheet §4.1.3, Table 5: MAC0 is the low byte of word 04h. The checksum (word 18h, low byte) covers words 07h–0Eh only, so a MAC write leaves it valid. | **Applied:** `LAYOUT_VERIFIED = True` in `optionc.py` (R-F2). |
 | **R-E6** | LAN8720A sources the 50 MHz REF_CLK from a 25 MHz crystal (rev 0.3, nINTSEL = 0) | **Wrong** | DS00002165B §3.7.4.2: "REF_CLK Out Mode is not part of the RMII Specification. Timing in this mode is not compliant"; it needs a timing analysis with the MAC, and we have no MLKHN2601DM timing data | **Applied:** REF_CLK In mode (nINTSEL = 1, R53 pull-up). Y2 50 MHz oscillator fitted, star-fed to U11 XTAL1/CLKIN (R55) and U2 REF_CLK (R56). XTAL2 NC (DS). Y5, C48/C49 removed. |
-| **R-E7** | AX88772C functional pinout (rev 0.3 symbol) | **Wrong in five places** | Datasheet V1.31 Table 1 | **Applied** (sheet 5, all 64 pins): (1) one EEDIO pin (40) drives U4 DI and reads U4 DO, not separate EEDI/EEDO; (2) two 12.1 kΩ 1 % bias resistors, RSET_BG (5) and RREF (58); (3) the on-chip regulator makes 1.8 V on V18F (51), which feeds VCCK, VCC18A and VCC18A_PLL and needs ≥ 3.3 µF (§6.1); (4) V_BUS (50) must see bus power; (5) SD, TEST0/1 and X1 to GND, X2 and TCLK_* NC. The link LED sits on MFA2/RMII_N (19), which is also the mode strap: it must read high at reset, so the LED hangs from +3V3. LQFP-64 has no exposed pad. |
+| **R-E7** | AX88772C functional pinout (rev 0.3 symbol; the AX88772C left the v2 board in rev 0.7, R-T1) | **Wrong in five places** | Datasheet V1.31 Table 1 | **Applied** (sheet 5, all 64 pins): (1) one EEDIO pin (40) drives U4 DI and reads U4 DO, not separate EEDI/EEDO; (2) two 12.1 kΩ 1 % bias resistors, RSET_BG (5) and RREF (58); (3) the on-chip regulator makes 1.8 V on V18F (51), which feeds VCCK, VCC18A and VCC18A_PLL and needs ≥ 3.3 µF (§6.1); (4) V_BUS (50) must see bus power; (5) SD, TEST0/1 and X1 to GND, X2 and TCLK_* NC. The link LED sits on MFA2/RMII_N (19), which is also the mode strap: it must read high at reset, so the LED hangs from +3V3. LQFP-64 has no exposed pad. |
 
 ### USB, hub and power
 
@@ -136,7 +140,8 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 | R-N5 | Firmware in U10 at production | **Fixed** | Needed by the 2–4 MB external flash | **Applied:** J3 pogo pads (SPI + reset hold), R63 keeps /CS high in reset, R64 clock series resistor. Alternative: pre-programmed flash. |
 | R-N6 | Boot-mode straps | **Open** | No pinout | R65/R66 DNP placeholders |
 | R-N7 | v1 (SC1320A) and v2 units interoperate (M6) | **Open** | Both IEEE 1901-2020, different vendors | Don't mix on one cable until confirmed |
-| R-N8 | Operating temperature (never specified) | **Fixed in part** | MLKHN2601DM −40…+85 °C; AX88772CLF 0…70 °C | **Applied:** industrial grades (LAN8720AI, 93LC56C-I, W25Q32JV-IQ; specify USB2422-I). Open: the AX88772C industrial variant, and a temperature requirement in the spec. |
+| R-N8 | Operating temperature (never specified) | **Closed by R-T1** | MLKHN2601DM −40…+85 °C; AX88772CLF 0…70 °C | Requirement set in rev 0.7: −40…+70 °C ambient. See R-T1. |
+| **R-T1** | Every part handles −40…+70 °C (new requirement, rev 0.7) | **Wrong for U1; unspecified for several passives** | **U1:** AX88772C datasheet V1.31 §8 lists only AX88772CLF, "Commercial grade 0 °C to +70 °C". An "AX88772CLI" appears in one aggregator listing only ("Contact Mfr"), with no datasheet and no stock. **The rest:** grades confirmed in each datasheet (table below). Crystals, the oscillator, USB-C receptacles and LEDs are often sold in −20/−30 °C grades, and X5R is rated only to +85 °C. With ~15 K internal rise at +70 °C, parts need ≥ +85 °C. | **Applied:** U1 → **Microchip LAN9500AI-ABZJ** (−40…+85 °C, DS00001875D; active at distributors; in-kernel `smsc95xx` 0424:9e00, which reads the MAC from EEPROM 01h–06h and needs its internal PHY: same PHY-to-PHY design). U4 → 93LC56A (x8, required by the LAN9500A). All X5R → X7R/X7S. C80 → hybrid polymer −55…+105 °C. Crystals, Y2, J1, J2/J5, LEDs, PTC, chokes and transformers specified −40 °C or lower. A new generator check fails if any IC's recorded grade does not cover −40…+85 °C. Factory tool: `optionc` handles both bridges (v1 AX88772C, v2 LAN9500Ai); udev rules, check script and kernel config match `smsc95xx`. Open: thermal check of the enclosure at +70 °C (internal rise ≤ 15 K); whether the TI SDK image ships `smsc95xx`. |
 
 ### Factory tooling and documentation
 
@@ -189,13 +194,46 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 - **Datasheet:** TI LM5180 SNVSB06D (pin numbers, Design 1 values). The T2 transformer
   datasheet could not be downloaded, so its pins are symbolic.
 
+## What changed in rev 0.7
+
+- **Requirement:** −40…+70 °C ambient. Every IC must be rated −40…+85 °C or wider,
+  leaving ~15 K for internal rise.
+- **U1 AX88772CLF → LAN9500AI-ABZJ** (R-T1). New sheet 5 covers all 56 pins and the EP,
+  with these items from the datasheet:
+  - straps PHY_SEL (internal PHY), PWR_SEL (self-powered via R33), EEP_SIZE;
+  - EECS pull-down;
+  - VBUS_DET to +3V3;
+  - 12.0 kΩ EXRES and USBRBIAS;
+  - core regulator with ferrite-fed VDDPLL and VDDUSBPLL.
+- **U4 93LC56C (x16) → 93LC56A (x8).** The factory writes the MAC at bytes 01h–06h.
+- **Passives:** X7R/X7S instead of X5R, a polymer bulk capacitor, and −40 °C ratings on the
+  crystals, oscillator, connectors, LEDs, PTC, chokes and transformers.
+- **Generator:** temperature-grade check, plus a grade column in the sheet 9 datasheet table.
+- **Host:**
+  - `optionc` bridges per hardware version;
+  - tests for both bridges (107 pass);
+  - udev helper and rules, `check-adapter.sh` and `kernel.config` updated for `smsc95xx`.
+
+| IC | Part | Rated (datasheet) |
+|---|---|---|
+| U1 | LAN9500AI-ABZJ | −40…+85 °C (DS00001875D) |
+| U2 | MLKHN2601DM | −40…+85 °C (Gen4-BPL brief) |
+| U4 | 93LC56A-I/SN | −40…+85 °C (DS21794G) |
+| U5 | TLV62569 | TJ −40…+125 °C (SLVSDG1C) |
+| U7 | USB2422-I/MJ | −40…+85 °C (DS00001726B) |
+| U8 | CP2102N-A02-GQFN24 | −40…+85 °C (grade G) |
+| U10 | W25Q32JVSSIQ | −40…+85 °C (I grade, rev G) |
+| U11 | LAN8720AI | −40…+85 °C (DS00002165B) |
+| U12 | LM5180 | TJ −40…+150 °C (SNVSB06D) |
+| D2 | USBLC6-2SC6 | TJ −55…+125 °C |
+
 ## Next steps (in order)
 
 1. **MegaChips:** M1/M2 (key storage and lock, incl. U10 and JTAG), M4 (management path,
    possibly over Ethernet), M8 (datasheet, reference design), M10 (field firmware update,
    needed for the EU CRA).
    **Test lab:** the standard route for the PLC line port ([COMPLIANCE.md](COMPLIANCE.md)).
-2. **Eval set-up:** MegaChips EVK + a LAN8720A board + an AX88772C board linked PHY-to-PHY
+2. **Eval set-up:** MegaChips EVK + a LAN8720A board + a LAN9500A board (EVB-LAN9500A) linked PHY-to-PHY
    (R-E3), on an AM62x with the stock kernel. Check that `eth2` binds, that the children
    configure behind the USB2422, and that `iperf3` runs over a real RS-485 pair. Add an
    LM5180 EVM on 24 V AC and DC, and on a 24 V cable that also carries the Nessum signal
@@ -204,5 +242,5 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
    - U2 pin numbers and the MegaChips coupling network (M8, R-L2);
    - footprints, and the parts for Y2, L4 and D3;
    - T2 pin numbers, and the L5/L6 choke choice for a shared 24 V / PLC pair (R-L7);
-   - surge levels (R-L6) and a temperature requirement (R-N8);
+   - surge levels (R-L6); a thermal check at +70 °C ambient in the enclosure (R-T1);
    - W25Q32JV availability (some distributors list the SSIQ as NRND).

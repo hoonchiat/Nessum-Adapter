@@ -20,8 +20,8 @@ Safety rules, all enforced from the append-only CSV log:
   * Every unit must get the same key (one common key). A key file whose fingerprint
     differs from earlier units is refused unless --new-key is given.
 
-Backends: ``--backend c`` (selected design: hub + AX88772C + CP2102N, see
-optionc.py) or ``--backend a`` (RT1062 MCU console protocol, see MANAGEMENT.md).
+Backends: ``--backend c`` (selected design: hub + USB-Ethernet bridge + CP2102N, see
+optionc.py; the bridge is an AX88772C on v1 and a LAN9500Ai on v2) or ``--backend a`` (RT1062 MCU console protocol, see MANAGEMENT.md).
 
 Keep ONE log for all runs (back it up; it is the only record of used addresses).
 The key file holds the key as hex and must be mode 600. The log records only the
@@ -377,14 +377,14 @@ def make_backend(args):
 
 def add_backend_args(p):
     p.add_argument("--backend", choices=("c", "a"), default="c",
-                   help="c = hub + AX88772C + CP2102N (selected design, default); a = RT1062 MCU")
+                   help="c = hub + USB-Ethernet bridge + CP2102N (selected design, default); a = RT1062 MCU")
     p.add_argument("-d", "--device", default=os.environ.get("NESSUM_DEVICE", nessumctl.DEFAULT_DEVICE),
                    help="option A: the MCU console tty")
     p.add_argument("--hw", choices=sorted(optionc.NESSUM_ICS), default=optionc.HW_DEFAULT,
-                   help="option C hardware version: v1 = Socionext SC1320A, v2 = MegaChips MLKHN2601DM "
-                        f"(default {optionc.HW_DEFAULT})")
+                   help="option C hardware version: v1 = Socionext SC1320A + AX88772C, "
+                        f"v2 = MegaChips MLKHN2601DM + LAN9500Ai (default {optionc.HW_DEFAULT})")
     p.add_argument("--engineering", action="store_true",
-                   help="option C: allow the not-yet-verified AX88772C EEPROM layout (engineering units)")
+                   help="option C: allow a not-yet-verified bridge EEPROM layout (engineering units)")
     p.add_argument("--sysfs", default="/sys", help=argparse.SUPPRESS)
 
 

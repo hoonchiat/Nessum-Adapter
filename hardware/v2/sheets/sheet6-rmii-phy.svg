@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.6 - sheet 6: PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK</title>
+<title>Nessum Adapter v2.0 rev 0.7 - sheet 6: PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="700" height="600" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -10,8 +10,8 @@
 <line x1="384" y1="120" x2="400" y2="120" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="380" y="105" font-size="11" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C42</text>
 <text x="380" y="144" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<polygon points="360,120 352,111 300.8,111 300.8,129 352,129" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="348" y="124" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_TXP</text>
+<polygon points="360,120 352,111 293.6,111 293.6,129 352,129" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="348" y="124" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_TXP</text>
 <polygon points="400,120 408,111 466.4,111 466.4,129 408,129" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="412" y="124" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PHY_RXP</text>
 <line x1="360" y1="190" x2="376" y2="190" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -20,8 +20,8 @@
 <line x1="384" y1="190" x2="400" y2="190" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="380" y="175" font-size="11" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C43</text>
 <text x="380" y="214" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<polygon points="360,190 352,181 300.8,181 300.8,199 352,199" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="348" y="194" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_TXN</text>
+<polygon points="360,190 352,181 293.6,181 293.6,199 352,199" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="348" y="194" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_TXN</text>
 <polygon points="400,190 408,181 466.4,181 466.4,199 408,199" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="412" y="194" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PHY_RXN</text>
 <line x1="360" y1="260" x2="376" y2="260" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -30,8 +30,8 @@
 <line x1="384" y1="260" x2="400" y2="260" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="380" y="245" font-size="11" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C44</text>
 <text x="380" y="284" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<polygon points="360,260 352,251 300.8,251 300.8,269 352,269" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="348" y="264" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RXP</text>
+<polygon points="360,260 352,251 293.6,251 293.6,269 352,269" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="348" y="264" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RXP</text>
 <polygon points="400,260 408,251 466.4,251 466.4,269 408,269" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="412" y="264" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PHY_TXP</text>
 <line x1="360" y1="330" x2="376" y2="330" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -40,8 +40,8 @@
 <line x1="384" y1="330" x2="400" y2="330" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="380" y="315" font-size="11" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C45</text>
 <text x="380" y="354" font-size="10" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">100nF</text>
-<polygon points="360,330 352,321 300.8,321 300.8,339 352,339" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="348" y="334" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RXN</text>
+<polygon points="360,330 352,321 293.6,321 293.6,339 352,339" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="348" y="334" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RXN</text>
 <polygon points="400,330 408,321 466.4,321 466.4,339 408,339" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="412" y="334" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PHY_TXN</text>
 <rect x="104" y="426" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -53,8 +53,8 @@
 <line x1="100" y1="406" x2="120" y2="406" stroke="#b3261e" stroke-width="2.4"/>
 <text x="110" y="400" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
 <line x1="110" y1="460" x2="110" y2="472" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="110,472 118,463 169.2,463 169.2,481 118,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="122" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_TXP</text>
+<polygon points="110,472 118,463 176.4,463 176.4,481 118,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="122" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_TXP</text>
 <rect x="254" y="426" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="260" y1="420" x2="260" y2="426" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="260" y1="454" x2="260" y2="460" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -64,8 +64,8 @@
 <line x1="250" y1="406" x2="270" y2="406" stroke="#b3261e" stroke-width="2.4"/>
 <text x="260" y="400" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
 <line x1="260" y1="460" x2="260" y2="472" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="260,472 268,463 319.2,463 319.2,481 268,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="272" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_TXN</text>
+<polygon points="260,472 268,463 326.4,463 326.4,481 268,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="272" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_TXN</text>
 <rect x="404" y="426" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="410" y1="420" x2="410" y2="426" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="410" y1="454" x2="410" y2="460" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -75,8 +75,8 @@
 <line x1="400" y1="406" x2="420" y2="406" stroke="#b3261e" stroke-width="2.4"/>
 <text x="410" y="400" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
 <line x1="410" y1="460" x2="410" y2="472" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="410,472 418,463 469.2,463 469.2,481 418,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="422" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RXP</text>
+<polygon points="410,472 418,463 476.4,463 476.4,481 418,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="422" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RXP</text>
 <rect x="554" y="426" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="560" y1="420" x2="560" y2="426" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="560" y1="454" x2="560" y2="460" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -86,8 +86,8 @@
 <line x1="550" y1="406" x2="570" y2="406" stroke="#b3261e" stroke-width="2.4"/>
 <text x="560" y="400" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3</text>
 <line x1="560" y1="460" x2="560" y2="472" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="560,472 568,463 619.2,463 619.2,481 568,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="572" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">AX_RXN</text>
+<polygon points="560,472 568,463 626.4,463 626.4,481 568,481" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="572" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">ETH_RXN</text>
 <rect x="104" y="546" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="110" y1="540" x2="110" y2="546" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="110" y1="574" x2="110" y2="580" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -489,7 +489,7 @@
 <line x1="1230" y1="914" x2="1250" y2="914" stroke="#1a1a1a" stroke-width="2.2"/>
 <line x1="1240" y1="914" x2="1240" y2="930" stroke="#1a1a1a" stroke-width="1.6"/>
 <text x="1254" y="908" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">C54</text>
-<text x="1254" y="921" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF</text>
+<text x="1254" y="921" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4.7µF 10V</text>
 <line x1="1240" y1="890" x2="1240" y2="876" stroke="#b3261e" stroke-width="1.6"/>
 <line x1="1230" y1="876" x2="1250" y2="876" stroke="#b3261e" stroke-width="2.4"/>
 <text x="1240" y="870" font-size="11" text-anchor="middle" font-weight="bold" fill="#b3261e" font-family="DejaVu Sans, Arial, sans-serif">+3V3_PHY_A</text>
@@ -508,8 +508,8 @@
 <text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   answers MDIO at address 0. The MLKHN2601DM is the RMII MAC and MDIO master (sheet 7).</text>
 <text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. CHANGED in rev 0.4: REF_CLK In mode. Y2 50 MHz feeds U11 XTAL1/CLKIN (R55) and U2 REF_CLK (R56).</text>
 <text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   The datasheet flags REF_CLK Out mode (rev 0.3) as not RMII-compliant (DS §3.7.4.2) — R-E6.</text>
-<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. PHY-to-PHY without magnetics: C42–C45 AC coupling, R40–R47 bias for current-mode drivers.</text>
-<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Validate eye/link on the eval set-up; for a voltage-mode PHY fit 0 Ω/DNP per its app note.</text>
+<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. PHY-to-PHY without magnetics: C42–C45 AC coupling, R40–R47 bias. Since rev 0.7 both ends are</text>
+<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Microchip current-mode PHYs (LAN9500Ai internal, LAN8720AI). Validate the link on the eval set-up (R-E3).</text>
 <text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. NESSUM_PHY_RST_N → R51 (DNP): lets the MLKHN2601DM firmware reset U11 if it needs to.</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
@@ -517,8 +517,8 @@
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK</text>
-<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.7 — PHY-to-PHY link, RMII PHY, 50 MHz REF_CLK</text>
+<text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC · −40…+70 °C · hub + LAN9500Ai + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>
 <text x="1404" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Sheet 6 / 9</text>
