@@ -1,6 +1,6 @@
 # USB 2.0 ↔ Nessum Adapter — v2.0 Specification (MegaChips MLKHN2601DM)
 
-**Document status:** Draft v2.0-0.5, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
+**Document status:** Draft v2.0-0.6, 2026-11-30 (Gen4-BPL brief + [assumption review](REVIEW.md) + component datasheets)
 **Based on:** [v1 specification](../SPECIFICATION.md) (Draft v0.6, option C)
 
 > **Checked against MegaChips' public Gen4-BPL product brief, not the full datasheet.**
@@ -28,6 +28,13 @@
 > isolated LM5180 flyback makes +5V, so the field side stays isolated from the host's USB
 > ground. USB VBUS is only sensed. The board is now truly self-powered, which closes
 > R-U1 (§8, [review](REVIEW.md#what-changed-in-rev-05)).
+>
+> **Rev 0.6: UL 60730-1 / CE review** ([COMPLIANCE.md](COMPLIANCE.md)). Electrical safety is
+> low risk: everything is SELV, Class III. The high risks are the PLC line port's
+> conducted emissions under the EMC Directive, since no harmonised standard covers PLC on
+> non-mains wiring (C-E1), and the EU Cyber Resilience Act, which needs a field firmware
+> update path (M10) and key protection (M1/M2). Fixed in the design: SMCJ40CA input TVS,
+> L7 CM choke on J5, L4 line CM choke fitted, USB2422-I; ratings 0–50 °C, SELV/Class 2 supply.
 
 ---
 
@@ -171,6 +178,7 @@ not planned.
 | M6 | Interoperability with Socionext SC1320A nodes (also IEEE 1901-2020) and with MLKHN150x (HD-PLC3) nodes | Mixing v1 and v2 units |
 | M7 | Price at our volume, distribution, lead time, low-volume support, EVK | Go/no-go |
 | M8 | Full datasheet (pinout, I/O levels, DC-DC parts), reference design (coupling, T1), approved SPI flash list | Rev A schematic |
+| **M10** | How is the firmware in U10 updated in the field: over UART or Ethernet, authenticated? Band notching and TX-power control? Has any reference design passed EN 55032 on non-mains wiring? | EU CRA security updates (C-Y2); CE line-port emissions (C-E1) |
 | ~~M9~~ | ~~MAC-to-MAC RMII without a PHY~~ **Designed out in rev 0.3:** U11 LAN8720AI is a real RMII PHY (MDIO; REF_CLK from Y2 since rev 0.4). Still worth asking which PHYs the MegaChips firmware supports. | Confirm LAN8720A support |
 
 ## 6. Datapath
@@ -193,7 +201,7 @@ which the brief does not show.
 
 ## 7. Hardware
 
-**Schematic set rev 0.5** (9 sheets), generated with BOM, netlist and pin table from one
+**Schematic set rev 0.6** (9 sheets), generated with BOM, netlist and pin table from one
 model by [`../../hardware/v2/gen_board.py`](../../hardware/v2/gen_board.py). An
 electrical-rule check runs on every generation. It includes pin coverage (every pin of
 every numbered IC on its symbol exactly once) and the isolation barrier (no DC path from
@@ -213,7 +221,7 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 
 - **All sheets in one PDF:** [`schematic-v2.pdf`](../../hardware/v2/schematic-v2.pdf)
   (A3, from `make_pdf.sh`).
-- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 187 fitted and 13 DNP parts.
+- **BOM:** [`bom-v2.csv`](../../hardware/v2/bom-v2.csv) — 187 fitted and 14 DNP parts.
 - **Netlist:** [`netlist-v2.csv`](../../hardware/v2/netlist-v2.csv), keyed by pin number.
 - **Pin numbers:** from the downloaded datasheets on every IC (list on sheet 9 and in
   [`pins-v2.csv`](../../hardware/v2/pins-v2.csv)), except the MLKHN2601DM: its datasheet
@@ -244,7 +252,9 @@ the field nets VPRI, PGND and LINE_* to the host GND).
 | AC range | 20.4–26.4 V rms (−15 / +10 %); 37.3 V peak at +10 % |
 | DC range | 12–36 V (U12 UVLO 9.5 V on, 6.5 V off) |
 | Isolation | field side (J5, VPRI, PGND) ↔ host GND ≥ 1.5 kVrms functional, through T2 (same as T1 for the line) |
-| Protection | F2 PTC 0.5 A, D8 SMBJ40CA (clamp < 65 V = LM5180 VIN max) |
+| Protection | F2 PTC 0.5 A (UL 1434), L7 CM + L5/L6 DM chokes, D8 SMCJ40CA 1500 W (clamp < 65 V = LM5180 VIN max) |
+| Source | SELV only; US: NEC Class 2 (≤ 30 V rms, ≤ 100 VA) |
+| Ambient | 0–50 °C declared (AX88772CLF is a 0–70 °C part); see [COMPLIANCE.md](COMPLIANCE.md) C-S5 |
 | Shared pair | if the 24 V cable is also the Nessum medium, J5 and J2 may sit on one pair: L5/L6 must stay high-impedance over 2–28 MHz (R-L7) |
 
 **Why isolated:** 24 V AC transformers, HVAC ones especially, often earth one leg, and the

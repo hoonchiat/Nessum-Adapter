@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.5 - sheet 9: Test, programming, mechanical, configuration</title>
+<title>Nessum Adapter v2.0 rev 0.6 - sheet 9: Test, programming, mechanical, configuration</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="560" height="500" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -213,7 +213,7 @@
 <text x="636" y="629" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NS_1V8, NS_0V9</text>
 <text x="896" y="629" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MLKHN2601DM on-chip DC-DC outputs (L2/L3)</text>
 <text x="630" y="672" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Datasheets behind the pin numbers (pins-v2.csv)</text>
-<rect x="630" y="680" width="1020" height="261" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<rect x="630" y="680" width="1020" height="278" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
 <text x="636" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Ref</text>
 <text x="706" y="695" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Pin numbers from</text>
 <line x1="630" y1="700" x2="1650" y2="700" stroke="#9aa4b1" stroke-width="1"/>
@@ -241,10 +241,12 @@
 <text x="706" y="882" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
 <text x="636" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D3</text>
 <text x="706" y="899" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 3-electrode SMD GDT (confirm with the chosen part)</text>
-<text x="636" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U2</text>
-<text x="706" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">none: MLKHN2601DM pinout under NDA (functional symbol)</text>
-<text x="636" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">T2</text>
-<text x="706" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable</text>
+<text x="636" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L7</text>
+<text x="706" y="916" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">generic 4-pin SMD common-mode choke (confirm with the chosen part)</text>
+<text x="636" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">U2</text>
+<text x="706" y="933" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">none: MLKHN2601DM pinout under NDA (functional symbol)</text>
+<text x="636" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">T2</text>
+<text x="706" y="950" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">symbolic P1/P2/S1/S2: Würth 750317605 sheet not downloadable</text>
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. J3: program U10 in circuit with NESSUM_RST_N held low, or fit pre-programmed flash.</text>
@@ -253,13 +255,15 @@
 <text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. H1/H2 bond CHASSIS (USB shield, GDT) to the enclosure; H3/H4 NPTH. PGND is never bonded to CHASSIS.</text>
 <text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. The configuration checklist is what the factory station must write and verify per unit.</text>
 <text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. pins-v2.csv lists every IC pin: number, datasheet name, net, and the datasheet it came from.</text>
+<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. Rating label (docs/v2/COMPLIANCE.md C-S8): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only;</text>
+<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   Tamb 0–50 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.5 — Test, programming, mechanical, configuration</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — Test, programming, mechanical, configuration</text>
 <text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>

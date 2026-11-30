@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188">
-<title>Nessum Adapter v2.0 rev 0.5 - sheet 2: 24 V AC/DC input, isolated 5 V</title>
+<title>Nessum Adapter v2.0 rev 0.6 - sheet 2: 24 V AC/DC input, isolated 5 V</title>
 <rect x="0" y="0" width="1680" height="1188" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
 <rect x="12" y="12" width="1656" height="1164" rx="0" fill="none" stroke="#1a1a1a" stroke-width="2"/>
 <rect x="30" y="40" width="1150" height="360" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -15,50 +15,73 @@
 <text x="156" y="154" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2  24V~/= B</text>
 <polygon points="184,150 192,141 257.6,141 257.6,159 192,159" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
 <text x="196" y="154" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_IN_B</text>
-<line x1="410" y1="128" x2="418" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
-<rect x="418" y="122" width="24" height="12" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="414" y1="137" x2="446" y2="119" stroke="#1a1a1a" stroke-width="1.2"/>
-<line x1="442" y1="128" x2="450" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="430" y="115" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">F2 PTC 0.5 A hold, 60 V</text>
-<polygon points="410,128 402,119 336.4,119 336.4,137 402,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="398" y="132" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_IN_A</text>
-<polygon points="450,128 458,119 516.4,119 516.4,137 458,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="462" y="132" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_F</text>
-<line x1="616" y1="128" x2="624" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M624,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M632,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M640,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M648,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="656" y1="128" x2="664" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="640" y="118" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L5 100µH</text>
-<polygon points="616,128 608,119 549.6,119 549.6,137 608,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="604" y="132" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_F</text>
-<polygon points="664,128 672,119 730.4,119 730.4,137 672,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="676" y="132" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_L</text>
-<line x1="616" y1="200" x2="624" y2="200" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M624,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M632,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M640,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<path d="M648,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="656" y1="200" x2="664" y2="200" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="640" y="190" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L6 100µH</text>
-<polygon points="616,200 608,191 542.4,191 542.4,209 608,209" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="604" y="204" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_IN_B</text>
-<polygon points="664,200 672,191 730.4,191 730.4,209 672,209" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="676" y="204" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_B_L</text>
-<line x1="830" y1="146" x2="830" y2="158" stroke="#1a1a1a" stroke-width="1.6"/>
-<polygon points="822,158 838,158 830,170" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<polygon points="822,182 838,182 830,170" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
-<line x1="820" y1="170" x2="840" y2="170" stroke="#1a1a1a" stroke-width="2"/>
-<line x1="830" y1="182" x2="830" y2="194" stroke="#1a1a1a" stroke-width="1.6"/>
-<text x="844" y="168" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D8</text>
-<text x="844" y="181" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SMBJ40CA</text>
-<line x1="830" y1="146" x2="830" y2="134" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="830,134 838,125 896.4,125 896.4,143 838,143" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="842" y="138" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_L</text>
-<line x1="830" y1="194" x2="830" y2="206" stroke="#1f5f99" stroke-width="1.6"/>
-<polygon points="830,206 838,197 896.4,197 896.4,215 838,215" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
-<text x="842" y="210" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_B_L</text>
+<line x1="360" y1="128" x2="368" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
+<rect x="368" y="122" width="24" height="12" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="364" y1="137" x2="396" y2="119" stroke="#1a1a1a" stroke-width="1.2"/>
+<line x1="392" y1="128" x2="400" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="380" y="115" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">F2 PTC 0.5 A hold, 60 V</text>
+<polygon points="360,128 352,119 286.4,119 286.4,137 352,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="348" y="132" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_IN_A</text>
+<polygon points="400,128 408,119 466.4,119 466.4,137 408,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="412" y="132" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_F</text>
+<rect x="570" y="108" width="110" height="80" rx="4" fill="#fff8dc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="625.0" y="86" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L7</text>
+<text x="625.0" y="101" font-size="12" text-anchor="middle" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">CM choke</text>
+<line x1="548" y1="138" x2="570" y2="138" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="576" y="142" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">A in</text>
+<text x="566" y="134" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">1</text>
+<polygon points="548,138 540,129 481.6,129 481.6,147 540,147" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="536" y="142" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_F</text>
+<line x1="548" y1="160" x2="570" y2="160" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="576" y="164" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">B in</text>
+<text x="566" y="156" font-size="9" text-anchor="end" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">3</text>
+<polygon points="548,160 540,151 474.4,151 474.4,169 540,169" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="536" y="164" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_IN_B</text>
+<line x1="680" y1="138" x2="702" y2="138" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="674" y="142" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">A out</text>
+<text x="684" y="134" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">2</text>
+<polygon points="702,138 710,129 768.4,129 768.4,147 710,147" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="714" y="142" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_C</text>
+<line x1="680" y1="160" x2="702" y2="160" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="674" y="164" font-size="11" text-anchor="end" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">B out</text>
+<text x="684" y="156" font-size="9" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">4</text>
+<polygon points="702,160 710,151 768.4,151 768.4,169 710,169" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="714" y="164" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_B_C</text>
+<line x1="876" y1="128" x2="884" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M884,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M892,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M900,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M908,128 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="916" y1="128" x2="924" y2="128" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="900" y="118" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L5 100µH</text>
+<polygon points="876,128 868,119 809.6,119 809.6,137 868,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="864" y="132" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_C</text>
+<polygon points="924,128 932,119 990.4,119 990.4,137 932,137" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="936" y="132" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_L</text>
+<line x1="876" y1="200" x2="884" y2="200" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M884,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M892,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M900,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<path d="M908,200 a4,4 0 0 1 8,0" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="916" y1="200" x2="924" y2="200" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="900" y="190" font-size="10" text-anchor="middle" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">L6 100µH</text>
+<polygon points="876,200 868,191 809.6,191 809.6,209 868,209" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="864" y="204" font-size="11" text-anchor="end" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_B_C</text>
+<polygon points="924,200 932,191 990.4,191 990.4,209 932,209" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="936" y="204" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_B_L</text>
+<line x1="1080" y1="146" x2="1080" y2="158" stroke="#1a1a1a" stroke-width="1.6"/>
+<polygon points="1072,158 1088,158 1080,170" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<polygon points="1072,182 1088,182 1080,170" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+<line x1="1070" y1="170" x2="1090" y2="170" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="1080" y1="182" x2="1080" y2="194" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="1094" y="168" font-size="11" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">D8</text>
+<text x="1094" y="181" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SMCJ40CA</text>
+<line x1="1080" y1="146" x2="1080" y2="134" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="1080,134 1088,125 1146.4,125 1146.4,143 1088,143" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1092" y="138" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_A_L</text>
+<line x1="1080" y1="194" x2="1080" y2="206" stroke="#1f5f99" stroke-width="1.6"/>
+<polygon points="1080,206 1088,197 1146.4,197 1146.4,215 1088,215" fill="#eef4fb" stroke="#1f5f99" stroke-width="1.2"/>
+<text x="1092" y="210" font-size="11" text-anchor="start" font-weight="normal" fill="#123f6b" font-family="DejaVu Sans, Arial, sans-serif">PWR_B_L</text>
 <line x1="110" y1="285" x2="110" y2="297" stroke="#1a1a1a" stroke-width="1.6"/>
 <line x1="110" y1="313" x2="110" y2="325" stroke="#1a1a1a" stroke-width="1.6"/>
 <polygon points="102,297 118,297 110,313" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -151,14 +174,15 @@
 <line x1="796" y1="340" x2="808" y2="340" stroke="#1f5f99" stroke-width="1.6"/>
 <polygon points="808,340 816,331 852.8,331 852.8,349 816,349" fill="#ececec" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="820" y="344" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">PGND</text>
-<text x="920" y="250" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">C80 holds VPRI ≥ 12 V between 100 Hz</text>
-<text x="920" y="265" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">peaks (2.5 W at 20.4 V rms).</text>
-<text x="920" y="280" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">D8 clamps &lt; 65 V (LM5180 VIN max);</text>
-<text x="920" y="295" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">C80 63 V (surge 79 V).</text>
-<text x="920" y="310" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PGND ≠ host GND: no DC path (ERC).</text>
+<text x="890" y="250" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">C80 keeps VPRI ≥ 12 V between 100 Hz</text>
+<text x="890" y="265" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">peaks (2.5 W, 20.4 V rms) and rides</text>
+<text x="890" y="280" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">through ~30 ms dips at 2 W.</text>
+<text x="890" y="295" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">D8 1500 W (surge, C-E3) clamps &lt; 65 V</text>
+<text x="890" y="310" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">= LM5180 VIN max; C80 63 V.</text>
+<text x="890" y="325" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">PGND ≠ host GND: no DC path (ERC).</text>
 <rect x="1200" y="40" width="450" height="360" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="1212" y="58" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SUPPLY SPECIFICATION</text>
-<rect x="1215" y="80" width="420" height="204" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
+<rect x="1215" y="80" width="420" height="248" rx="3" fill="#fff" stroke="#9aa4b1" stroke-width="1"/>
 <text x="1221" y="95" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Item</text>
 <text x="1316" y="95" font-size="10" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Value</text>
 <line x1="1215" y1="100" x2="1635" y2="100" stroke="#9aa4b1" stroke-width="1"/>
@@ -178,6 +202,10 @@
 <text x="1316" y="249" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">sensed only: hub, CP2102N, AX88772C</text>
 <text x="1221" y="271" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Shared pair</text>
 <text x="1316" y="271" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">J5 may sit on the PLC pair: L5/L6 (R-L7)</text>
+<text x="1221" y="293" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Source</text>
+<text x="1316" y="293" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">SELV only; US: NEC Class 2 (≤ 30 V rms, 100 VA)</text>
+<text x="1221" y="315" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Ambient</text>
+<text x="1316" y="315" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">0–50 °C declared (AX88772CLF is 0–70 °C)</text>
 <rect x="30" y="420" width="1620" height="550" rx="8" fill="none" stroke="#9aa4b1" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="42" y="438" font-size="12" text-anchor="start" font-weight="bold" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">ISOLATED FLYBACK  (U12 LM5180, TI Design 1: 24 V → 5 V 1 A, no optocoupler)  ·  isolation barrier at T2</text>
 <rect x="94" y="506" width="12" height="28" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
@@ -409,21 +437,22 @@
 <rect x="30" y="990" width="1080" height="180" rx="6" fill="#fbfbfb" stroke="#9aa4b1" stroke-width="1.2"/>
 <text x="42" y="1010" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">NOTES</text>
 <text x="42" y="1030" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">1. CHANGED in rev 0.5: the adapter runs from an external 24 V AC or DC supply at J5 (either polarity),</text>
-<text x="42" y="1045" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   ~1.8 W typical. USB VBUS is only sensed (sheet 3), so the board is a genuinely self-powered device.</text>
-<text x="42" y="1060" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. The field side (VPRI, PGND) is isolated from the host GND by T2, as T1 isolates the line. 24 V AC</text>
-<text x="42" y="1075" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   transformers often earth one leg and the host earths USB GND: a non-isolated bridge would short a</text>
-<text x="42" y="1090" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   rectifier diode through the USB cable. The ERC rejects any DC path from PGND/VPRI to GND (R-P4).</text>
-<text x="42" y="1105" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. L5/L6 + C80/C81 filter the input. If J5 shares the PLC pair (24 V cable as the medium), L5/L6 must</text>
-<text x="42" y="1120" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   stay high-impedance over 2–28 MHz and keep U12's switching noise off the wiring (R-L7).</text>
-<text x="42" y="1135" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. U12 per TI LM5180 Design 1; D17 clamps +5V at 5.6 V, under the TLV62569's 6 V maximum.</text>
-<text x="42" y="1150" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. C85 (DNP): Y-capacitor across the barrier, fit only if EMC tests need it.</text>
+<text x="42" y="1043" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   ~1.8 W typical. USB VBUS is only sensed (sheet 3), so the board is a genuinely self-powered device.</text>
+<text x="42" y="1056" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">2. The field side (VPRI, PGND) is isolated from the host GND by T2, as T1 isolates the line. 24 V AC</text>
+<text x="42" y="1069" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   transformers often earth one leg and the host earths USB GND: a non-isolated bridge would short a</text>
+<text x="42" y="1082" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   rectifier diode through the USB cable. The ERC rejects any DC path from PGND/VPRI to GND (R-P4).</text>
+<text x="42" y="1095" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">3. L7 (common mode) + L5/L6 (differential) + C80/C81 filter the input (CE conducted emissions, C-E2).</text>
+<text x="42" y="1108" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">   If J5 shares the PLC pair, L5/L6 must stay high-impedance over 2–28 MHz (R-L7).</text>
+<text x="42" y="1121" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">4. U12 per TI LM5180 Design 1; D17 clamps +5V at 5.6 V, under the TLV62569's 6 V maximum.</text>
+<text x="42" y="1134" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">5. C85 (DNP): Y-capacitor across the barrier, fit only if EMC tests need it. D8 SMCJ40CA for surge (C-E3).</text>
+<text x="42" y="1147" font-size="10" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">6. Supply only from a SELV source (US: NEC Class 2). All circuits are SELV: Class III, no PE (C-S1).</text>
 <rect x="1130" y="990" width="520" height="180" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1130" y1="1050" x2="1650" y2="1050" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1130" y1="1110" x2="1650" y2="1110" stroke="#1a1a1a" stroke-width="1.2"/>
 <line x1="1390" y1="1110" x2="1390" y2="1170" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="1144" y="1016" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">USB 2.0 ↔ Nessum Adapter</text>
 <text x="1144" y="1038" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">hoonchiat/Nessum-Adapter · Apache-2.0</text>
-<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.5 — 24 V AC/DC input, isolated 5 V</text>
+<text x="1144" y="1074" font-size="13" text-anchor="start" font-weight="bold" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">v2.0 rev 0.6 — 24 V AC/DC input, isolated 5 V</text>
 <text x="1144" y="1094" font-size="11" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">MegaChips MLKHN2601DM · 24 V AC/DC powered · hub + AX88772C + LAN8720A</text>
 <text x="1144" y="1134" font-size="11" text-anchor="start" font-weight="normal" fill="#1a1a1a" font-family="DejaVu Sans, Arial, sans-serif">Date: 2026-11-30</text>
 <text x="1144" y="1154" font-size="10" text-anchor="start" font-weight="normal" fill="#5b6470" font-family="DejaVu Sans, Arial, sans-serif">Generated by hardware/v2/gen_board.py</text>

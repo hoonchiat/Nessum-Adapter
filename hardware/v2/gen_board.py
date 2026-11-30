@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the v2.0 board schematic set, BOM, netlist and pin table (rev 0.5).
+"""Generate the v2.0 board schematic set, BOM, netlist and pin table (rev 0.6).
 
     python3 hardware/v2/gen_board.py
 
@@ -29,7 +29,7 @@ import schlib as S  # noqa: E402
 from netlib import D, chip, connector, crystal, decaps, flag, mech, notes_box, series, single, table, two  # noqa: E402
 
 DATE = "2026-11-30"
-REV = "rev 0.5"
+REV = "rev 0.6"
 OUT = os.path.join(HERE, "sheets")
 SHEETS = [
     ("1", "overview", "Overview, block diagram, sheet index"),
@@ -58,6 +58,7 @@ DATASHEETS = {
     "Y2": "generic 4-pad 2520 CMOS oscillator (confirm with the chosen part)",
     "L4": "generic 4-pin SMD common-mode choke (confirm with the chosen part)",
     "D3": "generic 3-electrode SMD GDT (confirm with the chosen part)",
+    "L7": "generic 4-pin SMD common-mode choke (confirm with the chosen part)",
 }
 
 
@@ -85,14 +86,17 @@ def sheet_power_input():
     connector(70, 110, "J5", "2-pin 5.08 mm pluggable", "5.08 mm terminal block", "24 V AC/DC supply input", [
         ("1", "24V~/= A", "PWR_IN_A"), ("2", "24V~/= B", "PWR_IN_B"),
     ])
-    two("F", 430, 128, "F2", "PTC 0.5 A hold, 60 V", "1812", "Input fault limit", "PWR_IN_A", "PWR_A_F",
+    two("F", 380, 128, "F2", "PTC 0.5 A hold, 60 V", "1812, UL 1434", "Input fault limit", "PWR_IN_A", "PWR_A_F",
         vertical=False)
-    two("L", 640, 128, "L5", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line A)",
-        "PWR_A_F", "PWR_A_L")
-    two("L", 640, 200, "L6", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line B)",
-        "PWR_IN_B", "PWR_B_L")
-    two("TVS", 830, 170, "D8", "SMBJ40CA", "SMB", "Input TVS, 40 V standoff, bidirectional", "PWR_A_L", "PWR_B_L",
-        side_a="right", side_b="right")
+    ic(570, 108, 110, "L7", "CM choke", "SMD common-mode choke, ≥ 1 A", "Input common-mode choke (EMC, C-E2)",
+       [("A in", "PWR_A_F", "1"), ("B in", "PWR_IN_B", "3")], [("A out", "PWR_A_C", "2"), ("B out", "PWR_B_C", "4")],
+       pins=4, name="CM choke")
+    two("L", 900, 128, "L5", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line A)",
+        "PWR_A_C", "PWR_A_L")
+    two("L", 900, 200, "L6", "100µH", "SMD power inductor, Isat ≥ 1 A", "Input RF/EMI choke (line B)",
+        "PWR_B_C", "PWR_B_L")
+    two("TVS", 1080, 170, "D8", "SMCJ40CA", "SMC", "Input TVS, 40 V standoff, 1500 W, bidirectional", "PWR_A_L",
+        "PWR_B_L", side_a="right", side_b="right")
     for i, (ref, a, k) in enumerate([("D10", "PWR_A_L", "VPRI"), ("D11", "PWR_B_L", "VPRI"),
                                      ("D12", "PGND", "PWR_A_L"), ("D13", "PGND", "PWR_B_L")]):
         two("SD", 110 + i * 95, 305, ref, "100V 1A", "SMA Schottky", "Input bridge rectifier", a, k)
@@ -103,10 +107,10 @@ def sheet_power_input():
         "VPRI", "PGND")
     single("TP12", "test point", "TP 1.0 mm pad", "Test point", "VPRI", 790, 290)
     single("TP13", "test point", "TP 1.0 mm pad", "Test point", "PGND", 790, 340)
-    for i, t in enumerate(["C80 holds VPRI ≥ 12 V between 100 Hz", "peaks (2.5 W at 20.4 V rms).",
-                           "D8 clamps < 65 V (LM5180 VIN max);", "C80 63 V (surge 79 V).",
-                           "PGND ≠ host GND: no DC path (ERC)."]):
-        S.text(920, 250 + i * 15, t, size=10, fill=S.MUTED)
+    for i, t in enumerate(["C80 keeps VPRI ≥ 12 V between 100 Hz", "peaks (2.5 W, 20.4 V rms) and rides",
+                           "through ~30 ms dips at 2 W.", "D8 1500 W (surge, C-E3) clamps < 65 V",
+                           "= LM5180 VIN max; C80 63 V.", "PGND ≠ host GND: no DC path (ERC)."]):
+        S.text(890, 250 + i * 15, t, size=10, fill=S.MUTED)
 
     S.section(1200, 40, 450, 360, "SUPPLY SPECIFICATION")
     table(1215, 80, [95, 325], [
@@ -119,6 +123,8 @@ def sheet_power_input():
         ["Isolation", "T2 + slot ≥ 1.5 kVrms functional (as T1)"],
         ["USB VBUS", "sensed only: hub, CP2102N, AX88772C"],
         ["Shared pair", "J5 may sit on the PLC pair: L5/L6 (R-L7)"],
+        ["Source", "SELV only; US: NEC Class 2 (≤ 30 V rms, 100 VA)"],
+        ["Ambient", "0–50 °C declared (AX88772CLF is 0–70 °C)"],
     ], size=10, row_h=22)
 
     S.section(30, 420, 1620, 550, "ISOLATED FLYBACK  (U12 LM5180, TI Design 1: 24 V → 5 V 1 A, no optocoupler)  ·  "
@@ -236,7 +242,7 @@ def sheet_usb_3v3():
 # ============================================================================ sheet 4
 def sheet_hub():
     S.section(30, 40, 1000, 930, "USB 2.0 HUB  (U7 USB2422: port 1 → AX88772C, port 2 → CP2102N)")
-    ic(330, 100, 300, "U7", "USB2422", "SQFN-24 4×4, EP", "2-port USB 2.0 HS hub", [
+    ic(330, 100, 300, "U7", "USB2422-I/MJ", "SQFN-24 4×4, EP", "2-port USB 2.0 HS hub (industrial)", [
         ("USBDP_UP", "USB_DP", "20"), ("USBDM_UP", "USB_DN", "19"), None,
         ("VBUS_DET", "HUB_VBUS_DET", "16"), ("RESET_N", "HUB_RESET_N", "15"), None,
         ("XTALIN/CLKIN", "HUB_XI", "22"), ("XTALOUT", "HUB_XO", "21"), None,
@@ -536,11 +542,14 @@ def sheet_line():
         vertical=False)
     two("C", 1030, 365, "C4", "100nF 100V", "1206 X7R", "DC block (24 V DC / 50–60 Hz AC)", "XFMR_S2", "LINE_B_C",
         vertical=False)
-    ic(1180, 560, 120, "L4", "CM choke", "SMD common-mode choke", "EMC option (fit instead of R94/R95)",
+    ic(1180, 560, 120, "L4", "CM choke", "SMD common-mode choke, low DM leakage 2–28 MHz",
+       "Line common-mode choke (CE line-port emissions, C-E1)",
        [("A in", "LINE_A_C", "1"), ("B in", "LINE_B_C", "3")], [("A out", "LINE_A", "2"), ("B out", "LINE_B", "4")],
-       pins=4, fitted=False, name="CM choke (option)")
-    two("R", 1260, 305, "R94", "0R", "1206", "Bypass of L4 (line A)", "LINE_A_C", "LINE_A", vertical=False)
-    two("R", 1260, 365, "R95", "0R", "1206", "Bypass of L4 (line B)", "LINE_B_C", "LINE_B", vertical=False)
+       pins=4, name="CM choke")
+    two("R", 1260, 305, "R94", "0R", "1206", "Bypass of L4 (line A), if L4 not needed", "LINE_A_C", "LINE_A",
+        vertical=False, fitted=False)
+    two("R", 1260, 365, "R95", "0R", "1206", "Bypass of L4 (line B), if L4 not needed", "LINE_B_C", "LINE_B",
+        vertical=False, fitted=False)
     two("TVS", 1420, 450, "D1", "SMBJ40CA", "SMB", "Line TVS, 40 V standoff, bidirectional", "LINE_A",
         "LINE_B", side_a="right", side_b="right")
     ic(1180, 720, 110, "D3", "GDT 3-electrode", "3-electrode GDT, 90 V", "Line surge to chassis (outdoor runs)",
@@ -714,6 +723,9 @@ def sheet_overview():
         ["0.5", "2026-11-30", "external 24 V AC/DC supply (J5), isolated"],
         ["", "", "LM5180 flyback, VBUS sensed only, R-U1"],
         ["", "", "closed, isolation ERC; 9 sheets"],
+        ["0.6", "2026-11-30", "UL 60730-1 / CE review (COMPLIANCE.md):"],
+        ["", "", "SMCJ40CA input TVS, L7 CM choke, L4 fitted,"],
+        ["", "", "USB2422-I, ratings and label defined"],
     ], size=10, row_h=20)
 
 
@@ -725,10 +737,11 @@ def main():
         "2. The field side (VPRI, PGND) is isolated from the host GND by T2, as T1 isolates the line. 24 V AC",
         "   transformers often earth one leg and the host earths USB GND: a non-isolated bridge would short a",
         "   rectifier diode through the USB cable. The ERC rejects any DC path from PGND/VPRI to GND (R-P4).",
-        "3. L5/L6 + C80/C81 filter the input. If J5 shares the PLC pair (24 V cable as the medium), L5/L6 must",
-        "   stay high-impedance over 2–28 MHz and keep U12's switching noise off the wiring (R-L7).",
+        "3. L7 (common mode) + L5/L6 (differential) + C80/C81 filter the input (CE conducted emissions, C-E2).",
+        "   If J5 shares the PLC pair, L5/L6 must stay high-impedance over 2–28 MHz (R-L7).",
         "4. U12 per TI LM5180 Design 1; D17 clamps +5V at 5.6 V, under the TLV62569's 6 V maximum.",
-        "5. C85 (DNP): Y-capacitor across the barrier, fit only if EMC tests need it.",
+        "5. C85 (DNP): Y-capacitor across the barrier, fit only if EMC tests need it. D8 SMCJ40CA for surge (C-E3).",
+        "6. Supply only from a SELV source (US: NEC Class 2). All circuits are SELV: Class III, no PE (C-S1).",
     ], sheet_power_input)
     frame("3", "USB-C, ESD, 3.3 V buck", [
         "1. Self-powered USB device: +5V comes from the isolated flyback (sheet 2). USB VBUS only feeds the sense",
@@ -787,7 +800,7 @@ def main():
         "2. T1: 2–28 MHz signal transformer, ratio per reference design, ≥ 1.5 kVrms between windings.",
         "3. C3/C4 100 nF ≥ 100 V block 24 V DC and 50/60 Hz and must survive the D1 clamp (~65 V).",
         "4. D1 SMBJ40CA: 40 V standoff. 24 V AC +10 % peaks at 37.3 V, so a 36 V part would leak (R-L1).",
-        "5. L4 CM choke (DNP, R94/R95 fitted) for EMC tuning; D3 3-electrode GDT (DNP) for outdoor runs.",
+        "5. Rev 0.6: L4 CM choke FITTED (CE line-port emissions, C-E1); R94/R95 bypass DNP. D3 GDT (DNP) outdoors.",
         "   L4/D3 pin numbers are generic: confirm against the chosen parts.",
         "6. Use the ×1 channel (2–28 MHz). EN50561-1 (brief) covers in-home mains PLC; field wiring needs its own",
         "   EMC plan (CISPR 32 conducted on the line port) — R-L3.",
@@ -799,6 +812,8 @@ def main():
         "3. H1/H2 bond CHASSIS (USB shield, GDT) to the enclosure; H3/H4 NPTH. PGND is never bonded to CHASSIS.",
         "4. The configuration checklist is what the factory station must write and verify per unit.",
         "5. pins-v2.csv lists every IC pin: number, datasheet name, net, and the datasheet it came from.",
+        "6. Rating label (docs/v2/COMPLIANCE.md C-S8): 24 V~ 50/60 Hz / 24 V⎓, 2 W; Class III, SELV/Class 2 supply only;",
+        "   Tamb 0–50 °C; software class A; model, serial, MAC; CE + WEEE marks; UL mark once listed.",
     ], sheet_test)
     frame("1", "Overview", [
         "1. 9 sheets generated from one model (hardware/v2/netlib.py): sheets, BOM, netlist and pin table.",
@@ -807,7 +822,7 @@ def main():
         "   barrier (field nets VPRI/PGND/LINE_A/LINE_B vs. host GND; only T1, T2, C85, D3 may cross).",
         "3. Pin numbers from the downloaded datasheets on all ICs (sheet 9 lists them) except U2 MLKHN2601DM,",
         "   whose pinout is under NDA (functional symbol).",
-        "4. Review of every assumption, with the fixes applied here: docs/v2/REVIEW.md.",
+        "4. Review of every assumption: docs/v2/REVIEW.md. UL 60730-1 / CE review: docs/v2/COMPLIANCE.md.",
         "5. Not for layout until rev A (U2 pinout, footprints, MegaChips reference design).",
     ], sheet_overview)
     D.barrier("T1", "T2", "C85", "D3")   # parts that cross the isolation barrier on purpose

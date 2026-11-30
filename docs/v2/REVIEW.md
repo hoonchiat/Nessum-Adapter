@@ -1,6 +1,6 @@
 # v2.0 Assumption Review
 
-**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.5 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
+**Date:** 2026-11-30 · **Applies to:** v2.0 rev 0.6 ([spec](SPECIFICATION.md), [schematic set](../../hardware/v2/sheets/))
 
 Every assumption in the repository was reviewed: the specs, the schematics and BOMs,
 the factory tools and the Linux host files. For each one this records whether it holds,
@@ -16,6 +16,10 @@ not needed (see [What changed in rev 0.4](#what-changed-in-rev-04)).
 DC supply**. An isolated flyback (TI LM5180) makes +5V. USB VBUS is only sensed, so the
 board really is a self-powered USB device. That closes R-U1, R-P2 and R-P3 and adds
 R-P4 and R-L7 (see [What changed in rev 0.5](#what-changed-in-rev-05)).
+
+**Rev 0.6** adds the UL 60730-1 / CE review in [COMPLIANCE.md](COMPLIANCE.md). Its findings
+use C-* IDs: the PLC line-port emissions (C-E1) and the EU Cyber Resilience Act (C-Y1) are
+the high risks. The design changes it made are listed there.
 
 ## Summary
 
@@ -115,10 +119,10 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 |---|---|---|---|---|
 | **R-L1** | TVS "36–40 V standoff" (v1 spec §6, sheets) | **Wrong at the low end** | 24 V AC +10 % = 26.4 V rms → 37.3 V peak, above a 36 V standoff | **Applied:** SMBJ40CA (40 V standoff). C3/C4 rated 100 V, above its ~65 V clamp. |
 | R-L2 | AFE → transformer coupling "per vendor reference" | **Open** | The brief: line driver, band-pass filter and 800 Ω RX termination are on-chip; no reference schematic | Placeholder network R90–R93, C90/C91 (sheet 8). Replace with the MegaChips reference design (M8). |
-| R-L3 | EMC: "stay out of amateur/broadcast bands, pre-compliance" | **Open** | The brief cites EN 50561-1, which covers in-home power-line PLC, not RS-485 pairs or 24 V wiring | Use the ×1 channel (2–28 MHz) and plan conducted emissions on the line port (CISPR 32 route) for the target region. Fit L4 (CM choke, DNP) if needed. |
+| R-L3 | EMC: "stay out of amateur/broadcast bands, pre-compliance" | **Open → [C-E1](COMPLIANCE.md)** | The brief cites EN 50561-1, which covers in-home power-line PLC, not RS-485 pairs or 24 V wiring | Use the ×1 channel (2–28 MHz) and plan conducted emissions on the line port (CISPR 32 route) for the target region. Fit L4 (CM choke, DNP) if needed. |
 | R-L4 | "Functional isolation" via T1 (no rating) | **Fixed** | Field wiring picks up surges and ground offsets | **Applied:** T1 ≥ 1.5 kV rms between windings, ≥ 2 mm creepage, copper-free slot under T1. |
 | R-L5 | One board variant for both media | **Open** | Brief: 800 Ω RX "mainly used in daisy chain networks", 200 Ω "for free topology" | MLKHN2601DM (800 Ω) for RS-485 pairs. A MLKHN2501DM (200 Ω) BOM variant for free-topology 24 V wiring; confirm pin compatibility and mixing rules (M3). |
-| R-L6 | Surge protection adequate for long runs | **Open** | No surge levels defined | D3 3-electrode GDT (DNP) drawn. Define IEC 61000-4-5 levels per installation class. Rev 0.5: the 24 V input (J5) needs the same levels; D8 + F2 + L5/L6 are its first stage. |
+| R-L6 | Surge protection adequate for long runs | **Open** | No surge levels defined | D3 3-electrode GDT (DNP) drawn. Define IEC 61000-4-5 levels per installation class. Rev 0.5: the 24 V input (J5) needs the same levels. Rev 0.6: D8 is now an SMCJ40CA (1500 W); see [COMPLIANCE.md](COMPLIANCE.md) C-E3. |
 | **R-L7** | The supply does not disturb the PLC signal (rev 0.5) | **Risk** | When the 24 V cable is also the Nessum medium, J5 sits on the PLC pair. A rectifier and bulk capacitor there short the 2–28 MHz signal, and the flyback's switching harmonics land on the same wiring. | **Applied:** L5/L6 in series with J5, ahead of D8, the bridge and C80. Open: L5/L6 must stay high-impedance (≫ the line impedance) over 2–28 MHz while carrying ≥ 1 A peak. One 100 µH part may self-resonate in the band, so a two-stage choke may be needed. Measure the conducted noise on J5 and the PLC throughput with J2 and J5 on one pair. Check against the MegaChips reference design (M8). |
 
 ### Nessum IC
@@ -188,7 +192,9 @@ Status: **Wrong** (disproved) · **Risk** (plausible failure) · **Open** (unver
 ## Next steps (in order)
 
 1. **MegaChips:** M1/M2 (key storage and lock, incl. U10 and JTAG), M4 (management path,
-   possibly over Ethernet), M8 (datasheet, reference design).
+   possibly over Ethernet), M8 (datasheet, reference design), M10 (field firmware update,
+   needed for the EU CRA).
+   **Test lab:** the standard route for the PLC line port ([COMPLIANCE.md](COMPLIANCE.md)).
 2. **Eval set-up:** MegaChips EVK + a LAN8720A board + an AX88772C board linked PHY-to-PHY
    (R-E3), on an AM62x with the stock kernel. Check that `eth2` binds, that the children
    configure behind the USB2422, and that `iperf3` runs over a real RS-485 pair. Add an
